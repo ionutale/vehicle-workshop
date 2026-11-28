@@ -352,7 +352,14 @@ export type PartId =
 	| 'realMilkFloatBody'
 	| 'realMilkFloatWindows'
 	| 'realMilkFloatCrates'
-	| 'realMilkFloatWheel';
+	| 'realMilkFloatWheel'
+	| 'realVanWindscreen'
+	| 'realVanSideGlass'
+	| 'realVanRearDoors'
+	| 'realVanBumpers'
+	| 'realVanBadge'
+	| 'realVanWheelFront'
+	| 'realVanWheelRear';
 
 export type Role = 'shell' | 'glass' | 'rubber' | 'trim' | 'lamp';
 
@@ -2523,8 +2530,8 @@ export const PARTS: Record<PartId, PartShape> = {
 		'shell',
 		'body',
 		'van',
-		'M46,204 L46,158 Q46,146 52,138 L64,130 Q72,126 80,120 L134,64 Q138,56 148,56 L520,56 Q532,56 532,68 L532,196 Q532,204 524,204 Z M280,56 L285,46 L325,46 L330,56 Z M50,92 L70,92 L70,120 L50,120 Z M32,184 L46,184 L46,208 L32,208 Z M532,188 L546,188 L546,204 L532,204 Z M190,204 L380,204 L380,210 L190,210 Z',
-		{ x: 32, y: 46, w: 514, h: 164 }
+		'M46,204 L46,158 Q46,146 52,138 L64,130 Q72,126 80,120 L134,64 Q138,56 148,56 L520,56 Q532,56 532,68 L532,196 Q532,204 524,204 Z M280,56 L285,46 L325,46 L330,56 Z M50,92 L70,92 L70,120 L50,120 Z M86,114 L134,66 L146,77 L98,125 Z M156,76 L194,76 Q200,76 200,82 L200,112 Q200,118 194,118 L156,118 Q150,118 150,112 L150,82 Q150,76 156,76 Z M212,76 L356,76 L356,198 L212,198 Z M452,66 L524,66 L524,200 L452,200 Z M372,108 L438,108 L438,136 L372,136 Z',
+		{ x: 46, y: 46, w: 486, h: 158 }
 	),
 	realVanWindows: realPart(
 		'realVanWindows',
@@ -3190,6 +3197,62 @@ export const PARTS: Record<PartId, PartShape> = {
 		'M102,236 A28,28 0 1 1 158,236 A28,28 0 1 1 102,236 Z',
 		{ x: 102, y: 208, w: 56, h: 56 }
 	),
+	realVanWindscreen: realPart(
+		'realVanWindscreen',
+		'glass',
+		'face',
+		'van',
+		'M86,114 L134,66 L146,77 L98,125 Z',
+		{ x: 86, y: 66, w: 60, h: 59 }
+	),
+	realVanSideGlass: realPart(
+		'realVanSideGlass',
+		'glass',
+		'face',
+		'van',
+		'M156,76 L194,76 Q200,76 200,82 L200,112 Q200,118 194,118 L156,118 Q150,118 150,112 L150,82 Q150,76 156,76 Z',
+		{ x: 150, y: 76, w: 50, h: 42 }
+	),
+	realVanRearDoors: realPart(
+		'realVanRearDoors',
+		'trim',
+		'detail',
+		'van',
+		'M452,66 L524,66 L524,200 L452,200 Z',
+		{ x: 452, y: 66, w: 72, h: 134 }
+	),
+	realVanBumpers: realPart(
+		'realVanBumpers',
+		'trim',
+		'detail',
+		'van',
+		'M32,184 L46,184 L46,208 L32,208 Z M532,188 L546,188 L546,204 L532,204 Z M190,204 L380,204 L380,210 L190,210 Z',
+		{ x: 32, y: 184, w: 514, h: 26 }
+	),
+	realVanBadge: realPart(
+		'realVanBadge',
+		'lamp',
+		'detail',
+		'van',
+		'M372,108 L438,108 L438,136 L372,136 Z',
+		{ x: 372, y: 108, w: 66, h: 28 }
+	),
+	realVanWheelFront: realPart(
+		'realVanWheelFront',
+		'rubber',
+		'locomotion',
+		'van',
+		'M108,188 A32,32 0 1 1 172,188 A32,32 0 1 1 108,188 Z',
+		{ x: 108, y: 156, w: 64, h: 64 }
+	),
+	realVanWheelRear: realPart(
+		'realVanWheelRear',
+		'rubber',
+		'locomotion',
+		'van',
+		'M388,188 A32,32 0 1 1 452,188 A32,32 0 1 1 388,188 Z',
+		{ x: 388, y: 156, w: 64, h: 64 }
+	),
 
 };
 
@@ -3459,9 +3522,9 @@ export const PART_NAMES: Record<PartId, string> = {
 	realMiniDumperSkip: 'Skip',
 	realMiniDumperSeat: 'Seat and roll bar',
 	realMiniDumperWheel: 'Wheel',
-	realVanBody: 'Panel van',
+	realVanBody: 'Van body',
 	realVanWindows: 'Windows',
-	realVanDoor: 'Sliding side door',
+	realVanDoor: 'Cargo door',
 	realVanWheel: 'Wheel',
 	realSkipLoaderBody: 'Skip-loader truck',
 	realSkipLoaderWindows: 'Windows',
@@ -3543,6 +3606,13 @@ export const PART_NAMES: Record<PartId, string> = {
 	realMilkFloatWindows: 'Windows',
 	realMilkFloatCrates: 'Milk crates',
 	realMilkFloatWheel: 'Wheel',
+	realVanWindscreen: 'Windscreen',
+	realVanSideGlass: 'Side window',
+	realVanRearDoors: 'Rear doors',
+	realVanBumpers: 'Bumpers',
+	realVanBadge: 'Van plate',
+	realVanWheelFront: 'Front wheel',
+	realVanWheelRear: 'Rear wheel',
 
 };
 

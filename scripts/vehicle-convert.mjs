@@ -231,7 +231,8 @@ const slots = spec.vehicle.slots
 	.map((slot) => {
 		const extras = [
 			slot.scale !== undefined ? `scale: ${slot.scale}` : null,
-			slot.flip ? 'flip: true' : null
+			slot.flip ? 'flip: true' : null,
+			slot.cue ? 'cue: true' : null
 		].filter(Boolean);
 		const tail = extras.length ? `, ${extras.join(', ')}` : '';
 		return `\t\t\t{ id: '${slot.id}', part: '${slot.part}', x: ${slot.x}, y: ${slot.y}, z: ${slot.z}${tail} }`;
@@ -253,16 +254,21 @@ ${slots}
 
 const start = source.indexOf(`\t\tid: '${spec.id}',`);
 const blockStart = source.lastIndexOf('\n\t{', start);
-const commaClose = source.indexOf('\n\t},', start);
-const finalClose = source.indexOf('\n\t}\n', start);
-const isLast = commaClose < 0 || (finalClose >= 0 && finalClose < commaClose);
-const blockEnd = isLast ? finalClose + '\n\t}\n'.length : commaClose + '\n\t},'.length;
+// The block can end with `},`, `}\n` or the array's last `}];`; take the nearest.
+const endings = ['\n\t},', '\n\t}\n', '\n\t}];']
+	.map((token) => ({ token, at: source.indexOf(token, start) }))
+	.filter((entry) => entry.at >= 0)
+	.sort((a, b) => a.at - b.at);
+const blockEnd = endings.length > 0 ? endings[0].at + endings[0].token.length : -1;
+const isLast = endings.length > 0 && endings[0].token === '\n\t}];';
 if (start < 0 || blockStart < 0 || blockEnd <= start) {
 	console.error(`could not isolate the ${spec.id} vehicle block`);
 	process.exit(1);
 }
 const entryText = isLast ? entry.replace(/,$/, '') : entry;
-source = source.slice(0, blockStart + 1) + entryText + source.slice(blockEnd);
+// When the array closes on the same line as the object, the match swallowed `];`.
+const tail = endings.length > 0 && endings[0].token === '\n\t}];' ? '];' : '';
+source = source.slice(0, blockStart + 1) + entryText + tail + source.slice(blockEnd);
 write(target, source);
 
 console.log(

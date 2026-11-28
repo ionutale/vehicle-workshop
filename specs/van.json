@@ -1,55 +1,202 @@
 {
-	"id": "van",
-	"name": "Panel van",
-	"module": "realVan",
-	"artWidth": 560,
-	"artHeight": 260,
-	"parts": [
-		{
-			"id": "realVanBody",
-			"role": "shell",
-			"kind": "body",
-			"mask": "M46,204 L46,158 Q46,146 52,138 L64,130 Q72,126 80,120 L134,64 Q138,56 148,56 L520,56 Q532,56 532,68 L532,196 Q532,204 524,204 Z M280,56 L285,46 L325,46 L330,56 Z M50,92 L70,92 L70,120 L50,120 Z M32,184 L46,184 L46,208 L32,208 Z M532,188 L546,188 L546,204 L532,204 Z M190,204 L380,204 L380,210 L190,210 Z",
-			"bounds": { "x": 32, "y": 46, "w": 514, "h": 164 },
-			"name": "Panel van"
-		},
-		{
-			"id": "realVanWindows",
-			"role": "glass",
-			"kind": "face",
-			"mask": "M86,114 L134,66 L146,77 L98,125 Z M156,76 L194,76 Q200,76 200,82 L200,112 Q200,118 194,118 L156,118 Q150,118 150,112 L150,82 Q150,76 156,76 Z",
-			"bounds": { "x": 86, "y": 66, "w": 114, "h": 59 },
-			"name": "Windows"
-		},
-		{
-			"id": "realVanDoor",
-			"role": "trim",
-			"kind": "detail",
-			"mask": "M212,76 L356,76 L356,198 L212,198 Z",
-			"bounds": { "x": 212, "y": 76, "w": 144, "h": 122 },
-			"name": "Sliding side door"
-		},
-		{
-			"id": "realVanWheel",
-			"role": "rubber",
-			"kind": "locomotion",
-			"mask": "M108,188 A32,32 0 1 1 172,188 A32,32 0 1 1 108,188 Z",
-			"bounds": { "x": 108, "y": 156, "w": 64, "h": 64 },
-			"name": "Wheel"
-		}
-	],
-	"vehicle": {
-		"width": 560,
-		"height": 260,
-		"groundY": 220,
-		"colors": ["#5AA9E6", "#FFD166"],
-		"chassis": "slab(560, 220, 150)",
-		"slots": [
-			{ "id": "body", "part": "realVanBody", "x": 289, "y": 128, "z": 0 },
-			{ "id": "windows", "part": "realVanWindows", "x": 143, "y": 95.5, "z": 1 },
-			{ "id": "door", "part": "realVanDoor", "x": 284, "y": 137, "z": 2 },
-			{ "id": "wheel-l", "part": "realVanWheel", "x": 140, "y": 188, "z": 4 },
-			{ "id": "wheel-r", "part": "realVanWheel", "x": 420, "y": 188, "z": 4, "flip": true }
-		]
-	}
+  "id": "van",
+  "name": "Panel van",
+  "module": "realVan",
+  "artWidth": 560,
+  "artHeight": 260,
+  "parts": [
+    {
+      "id": "realVanBody",
+      "role": "shell",
+      "kind": "body",
+      "mask": "M46,204 L46,158 Q46,146 52,138 L64,130 Q72,126 80,120 L134,64 Q138,56 148,56 L520,56 Q532,56 532,68 L532,196 Q532,204 524,204 Z M280,56 L285,46 L325,46 L330,56 Z M50,92 L70,92 L70,120 L50,120 Z M86,114 L134,66 L146,77 L98,125 Z M156,76 L194,76 Q200,76 200,82 L200,112 Q200,118 194,118 L156,118 Q150,118 150,112 L150,82 Q150,76 156,76 Z M212,76 L356,76 L356,198 L212,198 Z M452,66 L524,66 L524,200 L452,200 Z M372,108 L438,108 L438,136 L372,136 Z",
+      "bounds": {
+        "x": 46,
+        "y": 46,
+        "w": 486,
+        "h": 158
+      },
+      "name": "Van body"
+    },
+    {
+      "id": "realVanWindscreen",
+      "role": "glass",
+      "kind": "face",
+      "mask": "M86,114 L134,66 L146,77 L98,125 Z",
+      "bounds": {
+        "x": 86,
+        "y": 66,
+        "w": 60,
+        "h": 59
+      },
+      "name": "Windscreen"
+    },
+    {
+      "id": "realVanSideGlass",
+      "role": "glass",
+      "kind": "face",
+      "mask": "M156,76 L194,76 Q200,76 200,82 L200,112 Q200,118 194,118 L156,118 Q150,118 150,112 L150,82 Q150,76 156,76 Z",
+      "bounds": {
+        "x": 150,
+        "y": 76,
+        "w": 50,
+        "h": 42
+      },
+      "name": "Side window"
+    },
+    {
+      "id": "realVanDoor",
+      "role": "trim",
+      "kind": "detail",
+      "mask": "M212,76 L356,76 L356,198 L212,198 Z",
+      "bounds": {
+        "x": 212,
+        "y": 76,
+        "w": 144,
+        "h": 122
+      },
+      "name": "Cargo door"
+    },
+    {
+      "id": "realVanRearDoors",
+      "role": "trim",
+      "kind": "detail",
+      "mask": "M452,66 L524,66 L524,200 L452,200 Z",
+      "bounds": {
+        "x": 452,
+        "y": 66,
+        "w": 72,
+        "h": 134
+      },
+      "name": "Rear doors"
+    },
+    {
+      "id": "realVanBumpers",
+      "role": "trim",
+      "kind": "detail",
+      "mask": "M32,184 L46,184 L46,208 L32,208 Z M532,188 L546,188 L546,204 L532,204 Z M190,204 L380,204 L380,210 L190,210 Z",
+      "bounds": {
+        "x": 32,
+        "y": 184,
+        "w": 514,
+        "h": 26
+      },
+      "name": "Bumpers"
+    },
+    {
+      "id": "realVanBadge",
+      "role": "lamp",
+      "kind": "detail",
+      "mask": "M372,108 L438,108 L438,136 L372,136 Z",
+      "bounds": {
+        "x": 372,
+        "y": 108,
+        "w": 66,
+        "h": 28
+      },
+      "name": "Van plate"
+    },
+    {
+      "id": "realVanWheelFront",
+      "role": "rubber",
+      "kind": "locomotion",
+      "mask": "M108,188 A32,32 0 1 1 172,188 A32,32 0 1 1 108,188 Z",
+      "bounds": {
+        "x": 108,
+        "y": 156,
+        "w": 64,
+        "h": 64
+      },
+      "name": "Front wheel"
+    },
+    {
+      "id": "realVanWheelRear",
+      "role": "rubber",
+      "kind": "locomotion",
+      "mask": "M388,188 A32,32 0 1 1 452,188 A32,32 0 1 1 388,188 Z",
+      "bounds": {
+        "x": 388,
+        "y": 156,
+        "w": 64,
+        "h": 64
+      },
+      "name": "Rear wheel"
+    }
+  ],
+  "vehicle": {
+    "width": 560,
+    "height": 260,
+    "groundY": 220,
+    "colors": [
+      "#5AA9E6",
+      "#FFD166"
+    ],
+    "chassis": "slabPath(560, 220, 150)",
+    "slots": [
+      {
+        "id": "body",
+        "part": "realVanBody",
+        "x": 289,
+        "y": 125,
+        "z": 0
+      },
+      {
+        "id": "windscreen",
+        "part": "realVanWindscreen",
+        "x": 116,
+        "y": 95.5,
+        "z": 1
+      },
+      {
+        "id": "side-glass",
+        "part": "realVanSideGlass",
+        "x": 175,
+        "y": 97,
+        "z": 1
+      },
+      {
+        "id": "door",
+        "part": "realVanDoor",
+        "x": 284,
+        "y": 137,
+        "z": 2
+      },
+      {
+        "id": "rear-doors",
+        "part": "realVanRearDoors",
+        "x": 488,
+        "y": 133,
+        "z": 2
+      },
+      {
+        "id": "bumpers",
+        "part": "realVanBumpers",
+        "x": 289,
+        "y": 197,
+        "z": 3
+      },
+      {
+        "id": "badge",
+        "part": "realVanBadge",
+        "x": 405,
+        "y": 122,
+        "cue": true,
+        "z": 3
+      },
+      {
+        "id": "wheel-l",
+        "part": "realVanWheelFront",
+        "x": 140,
+        "y": 188,
+        "z": 4
+      },
+      {
+        "id": "wheel-r",
+        "part": "realVanWheelRear",
+        "x": 420,
+        "y": 188,
+        "z": 4
+      }
+    ]
+  }
 }

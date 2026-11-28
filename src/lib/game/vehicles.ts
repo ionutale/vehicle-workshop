@@ -139,11 +139,15 @@ export const VEHICLES: Vehicle[] = [
 		chassisPath: slabPath(560, 220, 150),
 		realistic: true,
 		slots: [
-			{ id: 'body', part: 'realVanBody', x: 289, y: 128, z: 0 },
-			{ id: 'windows', part: 'realVanWindows', x: 143, y: 95.5, z: 1 },
+			{ id: 'body', part: 'realVanBody', x: 289, y: 125, z: 0 },
+			{ id: 'windscreen', part: 'realVanWindscreen', x: 116, y: 95.5, z: 1 },
+			{ id: 'side-glass', part: 'realVanSideGlass', x: 175, y: 97, z: 1 },
 			{ id: 'door', part: 'realVanDoor', x: 284, y: 137, z: 2 },
-			{ id: 'wheel-l', part: 'realVanWheel', x: 140, y: 188, z: 4 },
-			{ id: 'wheel-r', part: 'realVanWheel', x: 420, y: 188, z: 4, flip: true }
+			{ id: 'rear-doors', part: 'realVanRearDoors', x: 488, y: 133, z: 2 },
+			{ id: 'bumpers', part: 'realVanBumpers', x: 289, y: 197, z: 3 },
+			{ id: 'badge', part: 'realVanBadge', x: 405, y: 122, z: 3, cue: true },
+			{ id: 'wheel-l', part: 'realVanWheelFront', x: 140, y: 188, z: 4 },
+			{ id: 'wheel-r', part: 'realVanWheelRear', x: 420, y: 188, z: 4 }
 		]
 	}];
 
