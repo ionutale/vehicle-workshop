@@ -191,10 +191,14 @@ VEHICLES.push(
 		realistic: true,
 		slots: [
 			{ id: 'body', part: 'realTaxiBody', x: 325, y: 162, z: 0 },
-			{ id: 'windows', part: 'realTaxiWindows', x: 337, y: 144, z: 1 },
-			{ id: 'door', part: 'realTaxiDoor', x: 267, y: 213, z: 2 },
-			{ id: 'wheel-l', part: 'realTaxiWheel', x: 140, y: 240, z: 4 },
-			{ id: 'wheel-r', part: 'realTaxiWheel', x: 500, y: 240, z: 4, flip: true }
+			{ id: 'windscreen', part: 'realTaxiWindscreen', x: 255.5, y: 144, z: 1 },
+			{ id: 'rear-windows', part: 'realTaxiRearWindows', x: 386.5, y: 144, z: 1 },
+			{ id: 'front-door', part: 'realTaxiFrontDoor', x: 267, y: 213, z: 2 },
+			{ id: 'rear-door', part: 'realTaxiRearDoor', x: 398, y: 213, z: 2 },
+			{ id: 'bumpers', part: 'realTaxiBumpers', x: 325, y: 231, z: 3 },
+			{ id: 'sign', part: 'realTaxiRoofSign', x: 328, y: 92, z: 3, cue: true },
+			{ id: 'wheel-l', part: 'realTaxiWheelFront', x: 140, y: 240, z: 4 },
+			{ id: 'wheel-r', part: 'realTaxiWheelRear', x: 500, y: 240, z: 4, flip: true }
 		]
 	},
 	{

@@ -19,12 +19,30 @@ describe('assembly reducer', () => {
 	});
 
 	it('snaps to the nearest empty slot of the same part', () => {
-		const state = base();
-		const wheel = state.anchors.find((a) => a.part.endsWith('Wheel'))!;
-		const nearOther = { x: wheel.x + 30, y: wheel.y };
-		const picked = reduce(state, { type: 'pick', slotId: wheel.slotId, at: nearOther, now: 10 });
-		const dropped = reduce(picked, { type: 'drop', at: nearOther, now: 20, shelfCenters: {} });
-		expect(dropped.placed).toHaveLength(1);
+		// Both wheels wear the same part, as most vehicles did before the split; the reducer
+		// must choose the empty slot nearer the drop, not simply the first one.
+		const twin = {
+			...car,
+			slots: car.slots.map((slot) =>
+				slot.id === 'wheel-r' ? { ...slot, part: 'realTaxiWheelFront' as const } : slot
+			)
+		};
+		const state = createAssembly(twin, 0.8, 60, 0);
+		const front = state.anchors.find((a) => a.slotId === 'wheel-l')!;
+		const target = state.anchors.find((a) => a.slotId === 'wheel-r')!;
+		const picked = reduce(state, {
+			type: 'pick',
+			slotId: front.slotId,
+			at: { x: front.x, y: front.y },
+			now: 10
+		});
+		const dropped = reduce(picked, {
+			type: 'drop',
+			at: { x: target.x + 10, y: target.y },
+			now: 20,
+			shelfCenters: {}
+		});
+		expect(dropped.placed).toEqual(['wheel-r']);
 		expect(dropped.drag).toBeNull();
 		expect(dropped.settle?.duration).toBe(150);
 	});

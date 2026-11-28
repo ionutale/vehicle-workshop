@@ -359,7 +359,15 @@ export type PartId =
 	| 'realVanBumpers'
 	| 'realVanBadge'
 	| 'realVanWheelFront'
-	| 'realVanWheelRear';
+	| 'realVanWheelRear'
+	| 'realTaxiWindscreen'
+	| 'realTaxiRearWindows'
+	| 'realTaxiFrontDoor'
+	| 'realTaxiRearDoor'
+	| 'realTaxiBumpers'
+	| 'realTaxiRoofSign'
+	| 'realTaxiWheelFront'
+	| 'realTaxiWheelRear';
 
 export type Role = 'shell' | 'glass' | 'rubber' | 'trim' | 'lamp';
 
@@ -1770,7 +1778,7 @@ export const PARTS: Record<PartId, PartShape> = {
 		'shell',
 		'body',
 		'taxi',
-		'M16,244 L16,220 L34,220 L34,206 Q34,193 46,189 L148,174 Q180,170 196,166 L248,116 Q254,108 266,108 L292,108 L292,80 Q292,76 296,76 L360,76 Q364,76 364,80 L364,108 L398,107 Q412,107 420,115 L474,168 Q484,175 498,177 L582,181 Q616,183 616,199 L616,218 L634,218 L634,244 L616,244 L616,248 L540,248 A40,40 0 0 0 460,248 L180,248 A40,40 0 0 0 100,248 L34,248 L34,244 Z M182,140 Q182,138 184,138 L197,138 Q199,138 199,140 L199,160 Q199,162 197,162 L184,162 Q182,162 182,160 Z M199,148 L207,148 L207,152 L199,152 Z',
+		'M16,244 L16,220 L34,220 L34,206 Q34,193 46,189 L148,174 Q180,170 196,166 L248,116 Q254,108 266,108 L292,108 L292,80 Q292,76 296,76 L360,76 Q364,76 364,80 L364,108 L398,107 Q412,107 420,115 L474,168 Q484,175 498,177 L582,181 Q616,183 616,199 L616,218 L634,218 L634,244 L616,244 L616,248 L540,248 A40,40 0 0 0 460,248 L180,248 A40,40 0 0 0 100,248 L34,248 L34,244 Z M182,140 Q182,138 184,138 L197,138 Q199,138 199,140 L199,160 Q199,162 197,162 L184,162 Q182,162 182,160 Z M199,148 L207,148 L207,152 L199,152 Z M211,164 L252,120 L300,120 L300,164 Q300,168 296,168 L215,168 Q211,168 211,164 Z M315,120 L389,120 Q394,120 394,125 L394,163 Q394,168 389,168 L315,168 Q310,168 310,163 L310,125 Q310,120 315,120 Z M402,168 L402,128 L426,128 L463,168 Z M200,182 L334,182 L334,244 L200,244 Z M334,182 L462,182 L462,244 L334,244 Z M292,76 L364,76 L364,108 L292,108 Z M16,220 L34,220 L34,244 L16,244 Z M616,218 L634,218 L634,244 L616,244 Z',
 		{ x: 16, y: 76, w: 618, h: 172 }
 	),
 	realTaxiWindows: realPart(
@@ -3253,6 +3261,70 @@ export const PARTS: Record<PartId, PartShape> = {
 		'M388,188 A32,32 0 1 1 452,188 A32,32 0 1 1 388,188 Z',
 		{ x: 388, y: 156, w: 64, h: 64 }
 	),
+	realTaxiWindscreen: realPart(
+		'realTaxiWindscreen',
+		'glass',
+		'face',
+		'taxi',
+		'M211,164 L252,120 L300,120 L300,164 Q300,168 296,168 L215,168 Q211,168 211,164 Z',
+		{ x: 211, y: 120, w: 89, h: 48 }
+	),
+	realTaxiRearWindows: realPart(
+		'realTaxiRearWindows',
+		'glass',
+		'face',
+		'taxi',
+		'M315,120 L389,120 Q394,120 394,125 L394,163 Q394,168 389,168 L315,168 Q310,168 310,163 L310,125 Q310,120 315,120 Z M402,168 L402,128 L426,128 L463,168 Z',
+		{ x: 310, y: 120, w: 153, h: 48 }
+	),
+	realTaxiFrontDoor: realPart(
+		'realTaxiFrontDoor',
+		'trim',
+		'detail',
+		'taxi',
+		'M200,182 L334,182 L334,244 L200,244 Z',
+		{ x: 200, y: 182, w: 134, h: 62 }
+	),
+	realTaxiRearDoor: realPart(
+		'realTaxiRearDoor',
+		'trim',
+		'detail',
+		'taxi',
+		'M334,182 L462,182 L462,244 L334,244 Z',
+		{ x: 334, y: 182, w: 128, h: 62 }
+	),
+	realTaxiBumpers: realPart(
+		'realTaxiBumpers',
+		'trim',
+		'detail',
+		'taxi',
+		'M16,220 L34,220 L34,244 L16,244 Z M616,218 L634,218 L634,244 L616,244 Z',
+		{ x: 16, y: 218, w: 618, h: 26 }
+	),
+	realTaxiRoofSign: realPart(
+		'realTaxiRoofSign',
+		'lamp',
+		'detail',
+		'taxi',
+		'M292,76 L364,76 L364,108 L292,108 Z',
+		{ x: 292, y: 76, w: 72, h: 32 }
+	),
+	realTaxiWheelFront: realPart(
+		'realTaxiWheelFront',
+		'rubber',
+		'locomotion',
+		'taxi',
+		'M108,240 A32,32 0 1 1 172,240 A32,32 0 1 1 108,240 Z',
+		{ x: 108, y: 208, w: 64, h: 64 }
+	),
+	realTaxiWheelRear: realPart(
+		'realTaxiWheelRear',
+		'rubber',
+		'locomotion',
+		'taxi',
+		'M468,240 A32,32 0 1 1 532,240 A32,32 0 1 1 468,240 Z',
+		{ x: 468, y: 208, w: 64, h: 64 }
+	),
 
 };
 
@@ -3427,7 +3499,7 @@ export const PART_NAMES: Record<PartId, string> = {
 	realPoliceCarWindows: 'Windows',
 	realPoliceCarDoor: 'Front door',
 	realPoliceCarWheel: 'Wheel',
-	realTaxiBody: 'Taxi',
+	realTaxiBody: 'Taxi body',
 	realTaxiWindows: 'Windows',
 	realTaxiDoor: 'Front door',
 	realTaxiWheel: 'Wheel',
@@ -3613,6 +3685,14 @@ export const PART_NAMES: Record<PartId, string> = {
 	realVanBadge: 'Van plate',
 	realVanWheelFront: 'Front wheel',
 	realVanWheelRear: 'Rear wheel',
+	realTaxiWindscreen: 'Windscreen',
+	realTaxiRearWindows: 'Rear windows',
+	realTaxiFrontDoor: 'Front door',
+	realTaxiRearDoor: 'Rear door',
+	realTaxiBumpers: 'Bumpers',
+	realTaxiRoofSign: 'Roof sign',
+	realTaxiWheelFront: 'Front wheel',
+	realTaxiWheelRear: 'Rear wheel',
 
 };
 
