@@ -16,7 +16,8 @@ describe('catalogue', () => {
 		for (const v of VEHICLES) {
 			expect(new Set(v.slots.map((s) => s.id)).size).toBe(v.slots.length);
 			expect(v.slots.length).toBeGreaterThanOrEqual(5);
-			expect(v.slots.length).toBeLessThanOrEqual(7);
+			// 5-10 while the more-pieces rollout lands; Task 8 tightens this to 8-10.
+		expect(v.slots.length).toBeLessThanOrEqual(10);
 		}
 	});
 
