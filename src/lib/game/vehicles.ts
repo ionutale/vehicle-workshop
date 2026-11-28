@@ -10,6 +10,8 @@ export interface Slot {
 	flip?: boolean;
 	/** Per-slot size multiplier; the tractor's rear wheels use this. */
 	scale?: number;
+	/** The piece that names the vehicle; always in the four-piece start. */
+	cue?: boolean;
 	z: number;
 }
 
@@ -68,7 +70,7 @@ export const VEHICLES: Vehicle[] = [
 		realistic: true,
 		slots: [
 			{ id: 'body', part: 'realFireBody', x: 359.5, y: 174, z: 0 },
-			{ id: 'ladder', part: 'realFireLadder', x: 426.5, y: 125, z: 1 },
+			{ id: 'ladder', part: 'realFireLadder', x: 426.5, y: 125, cue: true, z: 1 },
 			{ id: 'pump', part: 'realFirePump', x: 605, y: 194, z: 2 },
 			{ id: 'wheel-l', part: 'realFireWheel', x: 145, y: 249, z: 4 },
 			{ id: 'wheel-r', part: 'realFireWheel', x: 545, y: 249, z: 4, flip: true }
@@ -124,7 +126,7 @@ export const VEHICLES: Vehicle[] = [
 			{ id: 'house', part: 'realDiggerHouse', x: 225, y: 171, z: 1 },
 			{ id: 'beacon', part: 'realDiggerBeacon', x: 201, y: 92, z: 2 },
 			{ id: 'boom', part: 'realDiggerBoom', x: 434, y: 179, z: 3 },
-			{ id: 'bucket', part: 'realDiggerBucket', x: 574, y: 261, z: 3 }
+			{ id: 'bucket', part: 'realDiggerBucket', x: 574, y: 261, cue: true, z: 3 }
 		]
 	},
 	{

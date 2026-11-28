@@ -738,7 +738,7 @@ export const FLEET: Vehicle[] = [
 		realistic: true,
 		slots: [
 			{ id: 'body', part: 'realScissorLiftBody', x: 265, y: 265, z: 0 },
-			{ id: 'scissor', part: 'realScissorLiftScissor', x: 265, y: 186, z: 1 },
+			{ id: 'scissor', part: 'realScissorLiftScissor', x: 265, y: 186, cue: true, z: 1 },
 			{ id: 'platform', part: 'realScissorLiftPlatform', x: 265, y: 84, z: 2 },
 			{ id: 'wheel-l', part: 'realScissorLiftWheel', x: 150, y: 294, z: 4 },
 			{ id: 'wheel-r', part: 'realScissorLiftWheel', x: 380, y: 294, z: 4, flip: true }
@@ -858,7 +858,7 @@ export const FLEET: Vehicle[] = [
 		slots: [
 			{ id: 'body', part: 'realSteamRollerBody', x: 431, y: 155, z: 0 },
 			{ id: 'canopy', part: 'realSteamRollerCanopy', x: 544, y: 153, z: 2 },
-			{ id: 'drum', part: 'realSteamRollerDrum', x: 160, y: 224, z: 4 },
+			{ id: 'drum', part: 'realSteamRollerDrum', x: 160, y: 224, cue: true, z: 4 },
 			{ id: 'wheel-near', part: 'realSteamRollerWheel', x: 560, y: 242, z: 4 },
 			{ id: 'wheel-far', part: 'realSteamRollerWheel', x: 592, y: 245, z: 3, scale: 0.9 }
 		]

@@ -9,17 +9,42 @@ import {
 import { PARTS } from '#lib/game/parts';
 import { VEHICLES, getVehicle } from '#lib/game/vehicles';
 
-const kindOf = (part: string): string => {
-	const kind = PARTS[part as keyof typeof PARTS]?.kind;
-	if (kind) return kind;
-	if (['wheel', 'tracks', 'roller'].includes(part)) return 'locomotion';
-	if (['body', 'bodyBox'].includes(part)) return 'body';
-	return 'detail';
-};
+const kindOf = (part: string): string =>
+	PARTS[part as keyof typeof PARTS]?.kind ?? 'detail';
 
 describe('difficulty', () => {
-	it('starts at four pieces and widens to seven', () => {
-		expect([0, 1, 2, 3, 9].map(piecesAtLevel)).toEqual([4, 5, 6, 7, 7]);
+	it('starts at four pieces and widens by two per level', () => {
+		expect([0, 1, 2, 3, 9].map(piecesAtLevel)).toEqual([4, 6, 8, 10, 10]);
+	});
+
+	it('keeps the flagged cue in the four-piece start', () => {
+		for (const id of ['fire-engine', 'digger', 'scissor-lift', 'steam-roller']) {
+			const vehicle = getVehicle(id);
+			const cue = vehicle.slots.find((slot) => slot.cue);
+			expect(cue, id).toBeDefined();
+			const view = vehicleAtLevel(vehicle, 0);
+			expect(
+				view.slots.some((slot) => slot.id === cue!.id),
+				id
+			).toBe(true);
+		}
+	});
+
+	it('keeps at most two locomotion pieces at level zero', () => {
+		for (const vehicle of VEHICLES) {
+			const view = vehicleAtLevel(vehicle, 0);
+			const loco = view.slots.filter((slot) => PARTS[slot.part].kind === 'locomotion');
+			expect(loco.length).toBeLessThanOrEqual(2);
+			expect(view.slots).toHaveLength(4);
+		}
+	});
+
+	it('widens by two up to the slot count without repeating a slot', () => {
+		for (const vehicle of VEHICLES) {
+			const atOne = vehicleAtLevel(vehicle, 1);
+			expect(atOne.slots).toHaveLength(Math.min(6, vehicle.slots.length));
+			expect(new Set(atOne.slots.map((slot) => slot.id)).size).toBe(atOne.slots.length);
+		}
 	});
 
 	it('gives every vehicle exactly four slots at level 0, keeping locomotion and a body', () => {

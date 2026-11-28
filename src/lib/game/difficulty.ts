@@ -23,7 +23,7 @@ const clampLevel = (level: number): number =>
 	Math.max(0, Math.min(MAX_LEVEL, Math.floor(Number.isFinite(level) ? level : 0)));
 
 export function piecesAtLevel(level: number): number {
-	return MIN_PIECES + clampLevel(level);
+	return MIN_PIECES + 2 * clampLevel(level);
 }
 
 const kindOf = (slot: Slot): PartKind => PARTS[slot.part].kind ?? 'detail';
@@ -41,15 +41,29 @@ function selectSlots(slots: Slot[], limit: number): Slot[] {
 	};
 	const byArea = [...slots].sort((a, b) => area(b) - area(a) || a.z - b.z);
 
-	// A child needs the thing that rolls, the thing that holds it together, the part that
-	// says what it is, and a face. Then fill up to the limit with the biggest remainder.
-	// Body first, so a machine with three locomotion slots can never squeeze it out.
+	// A child needs the thing that rolls, the part that names the machine and a body. Two
+	// locomotion pieces cover every real vehicle; a third (the steam roller's far wheel)
+	// would otherwise use the whole four-piece start.
 	add(byArea.find((slot) => kindOf(slot) === 'body'));
-	for (const slot of slots) if (kindOf(slot) === 'locomotion') add(slot);
+	const locomotionCap = limit <= MIN_PIECES ? 2 : Number.POSITIVE_INFINITY;
+	let locomotion = 0;
+	const takeLocomotion = (slot: Slot): boolean => {
+		if (kindOf(slot) !== 'locomotion') return false;
+		if (locomotion < locomotionCap) {
+			add(slot);
+			locomotion += 1;
+		}
+		return true;
+	};
+	for (const slot of byArea) takeLocomotion(slot);
+	add(slots.find((slot) => slot.cue));
 	add(byArea.find((slot) => kindOf(slot) === 'connector'));
 	add(byArea.find((slot) => kindOf(slot) === 'cargo'));
 	add(byArea.find((slot) => kindOf(slot) === 'face'));
-	for (const slot of byArea) add(slot);
+	for (const slot of byArea) {
+		if (takeLocomotion(slot)) continue;
+		add(slot);
+	}
 
 	return slots.filter((slot) => keep.has(slot.id));
 }
