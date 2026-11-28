@@ -40,6 +40,9 @@ function selectSlots(slots: Slot[], limit: number): Slot[] {
 		if (slot && keep.size < limit) keep.add(slot.id);
 	};
 	const byArea = [...slots].sort((a, b) => area(b) - area(a) || a.z - b.z);
+	// Filling order: pieces that sit on the body (low z) before the fittings on top of them
+	// (high z). A missing door is a hole in the side; a missing bumper is a detail.
+	const byLayer = [...slots].sort((a, b) => a.z - b.z || area(b) - area(a));
 
 	// A child needs the thing that rolls, the part that names the machine and a body. Two
 	// locomotion pieces cover every real vehicle; a third (the steam roller's far wheel)
@@ -59,8 +62,10 @@ function selectSlots(slots: Slot[], limit: number): Slot[] {
 	add(slots.find((slot) => slot.cue));
 	add(byArea.find((slot) => kindOf(slot) === 'connector'));
 	add(byArea.find((slot) => kindOf(slot) === 'cargo'));
-	add(byArea.find((slot) => kindOf(slot) === 'face'));
-	for (const slot of byArea) {
+	// Every window before any panel: an empty windscreen or side window reads as a broken
+	// vehicle, while an unfitted door or bumper reads as a detail still to come.
+	for (const slot of byArea) if (kindOf(slot) === 'face') add(slot);
+	for (const slot of byLayer) {
 		if (takeLocomotion(slot)) continue;
 		add(slot);
 	}
