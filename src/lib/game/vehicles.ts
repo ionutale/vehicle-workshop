@@ -393,14 +393,19 @@ VEHICLES.push(
 		height: 340,
 		groundY: 272,
 		palette: palette('#495057', '#CED4DA'),
+		
 		chassisPath: slabPath(720, 272, 200),
 		realistic: true,
 		slots: [
 			{ id: 'body', part: 'realArmouredVanBody', x: 363, y: 154, z: 0 },
-			{ id: 'windows', part: 'realArmouredVanWindows', x: 132, y: 139, z: 1 },
-			{ id: 'door', part: 'realArmouredVanDoor', x: 346, y: 165, z: 2 },
-			{ id: 'wheel-l', part: 'realArmouredVanWheel', x: 150, y: 236, z: 4 },
-			{ id: 'wheel-r', part: 'realArmouredVanWheel', x: 580, y: 236, z: 4, flip: true }
+			{ id: 'windscreen', part: 'realArmouredVanWindscreen', x: 121, y: 141, z: 1 },
+			{ id: 'door', part: 'realArmouredVanDoor', x: 346, y: 165, z: 2, cue: true },
+			{ id: 'rear-door', part: 'realArmouredVanRearDoor', x: 648, y: 167, z: 3 },
+			{ id: 'hatch', part: 'realArmouredVanHatch', x: 450, y: 49, z: 3 },
+			{ id: 'side-board', part: 'realArmouredVanSideBoard', x: 358, y: 254.5, z: 3 },
+			{ id: 'front-lights', part: 'realArmouredVanFrontLights', x: 59, y: 223, z: 4 },
+			{ id: 'wheel-l', part: 'realArmouredVanWheelFront', x: 150, y: 236, z: 4 },
+			{ id: 'wheel-r', part: 'realArmouredVanWheelRear', x: 580, y: 236, z: 4 }
 		]
 	},
 	{
@@ -410,14 +415,19 @@ VEHICLES.push(
 		height: 330,
 		groundY: 272,
 		palette: palette('#BC4749', '#F2E8CF'),
+		
 		chassisPath: slabPath(700, 272, 200),
 		realistic: true,
 		slots: [
 			{ id: 'body', part: 'realPickupBody', x: 351, y: 188, z: 0 },
-			{ id: 'windows', part: 'realPickupWindows', x: 272, y: 145, z: 1 },
-			{ id: 'door', part: 'realPickupDoor', x: 291, y: 206, z: 2 },
-			{ id: 'wheel-l', part: 'realPickupWheel', x: 150, y: 236, z: 4 },
-			{ id: 'wheel-r', part: 'realPickupWheel', x: 560, y: 236, z: 4, flip: true }
+			{ id: 'windscreen', part: 'realPickupWindscreen', x: 232.5, y: 145, z: 1 },
+			{ id: 'door-glass', part: 'realPickupDoorGlass', x: 288, y: 142, z: 2 },
+			{ id: 'quarter-glass', part: 'realPickupQuarterGlass', x: 325.5, y: 142, z: 2 },
+			{ id: 'bed', part: 'realPickupBed', x: 501, y: 172, z: 3, cue: true },
+			{ id: 'tailgate', part: 'realPickupTailgate', x: 665, y: 201, z: 4 },
+			{ id: 'front-lights', part: 'realPickupFrontLights', x: 54, y: 206, z: 4 },
+			{ id: 'wheel-l', part: 'realPickupWheelFront', x: 150, y: 236, z: 4 },
+			{ id: 'wheel-r', part: 'realPickupWheelRear', x: 560, y: 236, z: 4 }
 		]
 	},
 	{
@@ -461,14 +471,19 @@ VEHICLES.push(
 		height: 340,
 		groundY: 272,
 		palette: palette('#F7F9FC', '#457B9D'),
+		
 		chassisPath: slabPath(760, 272, 200),
 		realistic: true,
 		slots: [
 			{ id: 'body', part: 'realMilkTankerBody', x: 370, y: 170, z: 0 },
-			{ id: 'windows', part: 'realMilkTankerWindows', x: 123, y: 146, z: 1 },
+			{ id: 'windscreen', part: 'realMilkTankerWindscreen', x: 86, y: 146, z: 1 },
+			{ id: 'door-glass', part: 'realMilkTankerDoorGlass', x: 173, y: 148, z: 2 },
 			{ id: 'door', part: 'realMilkTankerDoor', x: 124, y: 215, z: 2 },
-			{ id: 'wheel-l', part: 'realMilkTankerWheel', x: 150, y: 236, z: 4 },
-			{ id: 'wheel-r', part: 'realMilkTankerWheel', x: 600, y: 236, z: 4, flip: true }
+			{ id: 'tank', part: 'realMilkTankerTank', x: 459, y: 176, z: 3, cue: true },
+			{ id: 'hatch', part: 'realMilkTankerHatch', x: 350, y: 97, z: 3 },
+			{ id: 'front-lights', part: 'realMilkTankerFrontLights', x: 38, y: 242, z: 4 },
+			{ id: 'wheel-l', part: 'realMilkTankerWheelFront', x: 150, y: 236, z: 4 },
+			{ id: 'wheel-r', part: 'realMilkTankerWheelRear', x: 600, y: 236, z: 4 }
 		]
 	},
 	{
@@ -478,14 +493,19 @@ VEHICLES.push(
 		height: 360,
 		groundY: 272,
 		palette: palette('#E4EBF2', '#1F3448'),
+		
 		chassisPath: slabPath(900, 272, 200),
 		realistic: true,
 		slots: [
 			{ id: 'body', part: 'realFuelTankerBody', x: 446, y: 191, z: 0 },
-			{ id: 'windows', part: 'realFuelTankerWindows', x: 108, y: 153, z: 1 },
+			{ id: 'windscreen', part: 'realFuelTankerWindscreen', x: 78, y: 153, z: 1 },
+			{ id: 'door-glass', part: 'realFuelTankerDoorGlass', x: 155, y: 148, z: 2 },
 			{ id: 'door', part: 'realFuelTankerDoor', x: 152, y: 218, z: 2 },
-			{ id: 'wheel-l', part: 'realFuelTankerWheel', x: 160, y: 236, z: 4 },
-			{ id: 'wheel-r', part: 'realFuelTankerWheel', x: 760, y: 236, z: 4, flip: true }
+			{ id: 'tank', part: 'realFuelTankerTank', x: 521, y: 193, z: 3, cue: true },
+			{ id: 'hatches', part: 'realFuelTankerHatches', x: 492.5, y: 136, z: 3 },
+			{ id: 'front-lights', part: 'realFuelTankerFrontLights', x: 40, y: 240, z: 4 },
+			{ id: 'wheel-l', part: 'realFuelTankerWheelFront', x: 160, y: 236, z: 4 },
+			{ id: 'wheel-r', part: 'realFuelTankerWheelRear', x: 760, y: 236, z: 4 }
 		]
 	},
 	{
@@ -495,14 +515,19 @@ VEHICLES.push(
 		height: 390,
 		groundY: 272,
 		palette: palette('#457B9D', '#E9C46A'),
+		
 		chassisPath: slabPath(780, 272, 200),
 		realistic: true,
 		slots: [
 			{ id: 'body', part: 'realTowTruckBody', x: 383, y: 163, z: 0 },
-			{ id: 'windows', part: 'realTowTruckWindows', x: 117, y: 150, z: 1 },
+			{ id: 'windscreen', part: 'realTowTruckWindscreen', x: 82, y: 150, z: 1 },
+			{ id: 'side-window', part: 'realTowTruckSideWindow', x: 156, y: 148, z: 2 },
 			{ id: 'door', part: 'realTowTruckDoor', x: 156, y: 215, z: 2 },
-			{ id: 'wheel-l', part: 'realTowTruckWheel', x: 150, y: 236, z: 4 },
-			{ id: 'wheel-r', part: 'realTowTruckWheel', x: 600, y: 236, z: 4, flip: true }
+			{ id: 'locker', part: 'realTowTruckLocker', x: 432, y: 212, z: 3 },
+			{ id: 'boom', part: 'realTowTruckBoom', x: 496, y: 119, z: 3, cue: true },
+			{ id: 'front-lights', part: 'realTowTruckFrontLights', x: 48, y: 228, z: 4 },
+			{ id: 'wheel-l', part: 'realTowTruckWheelFront', x: 150, y: 236, z: 4 },
+			{ id: 'wheel-r', part: 'realTowTruckWheelRear', x: 600, y: 236, z: 4 }
 		]
 	},
 	{

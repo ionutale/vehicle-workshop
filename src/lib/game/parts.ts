@@ -435,7 +435,43 @@ export type PartId =
 	| 'realDeliveryVanFrontBumper'
 	| 'realDeliveryVanFrontLights'
 	| 'realDeliveryVanWheelFront'
-	| 'realDeliveryVanWheelRear';
+	| 'realDeliveryVanWheelRear'
+	| 'realArmouredVanWindscreen'
+	| 'realArmouredVanRearDoor'
+	| 'realArmouredVanHatch'
+	| 'realArmouredVanSideBoard'
+	| 'realArmouredVanFrontLights'
+	| 'realArmouredVanWheelFront'
+	| 'realArmouredVanWheelRear'
+	| 'realPickupWindscreen'
+	| 'realPickupDoorGlass'
+	| 'realPickupQuarterGlass'
+	| 'realPickupBed'
+	| 'realPickupTailgate'
+	| 'realPickupFrontLights'
+	| 'realPickupWheelFront'
+	| 'realPickupWheelRear'
+	| 'realMilkTankerWindscreen'
+	| 'realMilkTankerDoorGlass'
+	| 'realMilkTankerTank'
+	| 'realMilkTankerHatch'
+	| 'realMilkTankerFrontLights'
+	| 'realMilkTankerWheelFront'
+	| 'realMilkTankerWheelRear'
+	| 'realFuelTankerWindscreen'
+	| 'realFuelTankerDoorGlass'
+	| 'realFuelTankerTank'
+	| 'realFuelTankerHatches'
+	| 'realFuelTankerFrontLights'
+	| 'realFuelTankerWheelFront'
+	| 'realFuelTankerWheelRear'
+	| 'realTowTruckWindscreen'
+	| 'realTowTruckSideWindow'
+	| 'realTowTruckLocker'
+	| 'realTowTruckBoom'
+	| 'realTowTruckFrontLights'
+	| 'realTowTruckWheelFront'
+	| 'realTowTruckWheelRear';
 
 export type Role = 'shell' | 'glass' | 'rubber' | 'trim' | 'lamp';
 
@@ -1046,7 +1082,7 @@ export const PARTS: Record<PartId, PartShape> = {
 		'shell',
 		'body',
 		'milk-tanker',
-		'M30,258 L30,128 Q30,111 48,105 L198,96 Q208,96 214,100 L216,110 L672,110 C690,110 702,134 702,176 C702,218 690,242 672,242 L700,242 L700,258 L30,258 Z M540,82 L620,82 L620,110 L540,110 Z M316,84 L384,84 L384,110 L316,110 Z M702,106 L730,106 L730,258 L702,258 Z M16,236 L30,236 L30,258 L16,258 Z M10,110 L30,110 L30,146 L10,146 Z M220,258 L536,258 L536,265 L220,265 Z',
+		'M30,258 L30,128 Q30,111 48,105 L198,96 Q208,96 214,100 L216,110 L672,110 C690,110 702,134 702,176 C702,218 690,242 672,242 L700,242 L700,258 L30,258 Z M540,82 L620,82 L620,110 L540,110 Z M316,84 L384,84 L384,110 L316,110 Z M702,106 L730,106 L730,258 L702,258 Z M16,236 L30,236 L30,258 L16,258 Z M10,110 L30,110 L30,146 L10,146 Z M220,258 L536,258 L536,265 L220,265 Z M50,122 L122,122 Q130,122 130,130 L130,162 Q130,170 122,170 L50,170 Q42,170 42,162 L42,130 Q42,122 50,122 Z M147,126 L199,126 Q204,126 204,131 L204,165 Q204,170 199,170 L147,170 Q142,170 142,165 L142,131 Q142,126 147,126 Z M44,178 L204,178 L204,252 L44,252 Z M216,110 L672,110 C690,110 702,134 702,176 C702,218 690,242 672,242 L216,242 Z M26,230 L50,230 L50,254 L26,254 Z',
 		{ x: 10, y: 73, w: 720, h: 194 }
 	),
 	realMilkTankerWindows: realPart(
@@ -1206,7 +1242,7 @@ export const PARTS: Record<PartId, PartShape> = {
 		'shell',
 		'body',
 		'tow-truck',
-		'M22,252 L22,236 L34,236 L34,120 Q34,104 50,98 L184,98 Q196,98 196,110 L196,252 Z M20,110 Q20,106 24,106 L30,106 Q34,106 34,110 L34,146 Q34,150 30,150 L24,150 Q20,150 20,146 Z M76,98 L76,90 Q76,82 84,82 L160,82 Q168,82 168,90 L168,98 Z M208,244 L208,190 Q208,180 218,180 L648,180 Q656,180 656,190 L656,244 Z M656,244 L656,224 Q656,218 662,218 L738,218 Q746,218 746,226 L746,244 Z M232,180 L232,156 Q232,151 237,149 L276,146 L276,180 Z M276,152 L716,58 L716,80 L276,180 Z M709,84 L715,84 L714,164 L708,164 Z M694,164 L720,164 L720,196 Q720,216 704,216 Q694,216 694,204 Z M198,90 L206,90 L206,246 L198,246 Z M192,90 L192,84 Q192,80 196,80 L208,80 Q212,80 212,84 L212,90 Z M236,244 L312,244 L312,260 Q312,264 308,264 L240,264 Q236,264 236,260 Z M700,244 L716,244 L714,262 L702,262 Z M690,262 L726,262 L726,268 L690,268 Z M50,252 L196,252 L196,258 L50,258 Z M196,244 L198,244 L198,258 L196,258 Z M198,246 L206,246 L206,258 L198,258 Z M206,244 L208,244 L208,258 L206,258 Z M208,244 L236,244 L236,258 L208,258 Z M312,244 L656,244 L656,258 L312,258 Z M656,244 L700,244 L700,258 L656,258 Z M716,244 L746,244 L746,258 L716,258 Z',
+		'M22,252 L22,236 L34,236 L34,120 Q34,104 50,98 L184,98 Q196,98 196,110 L196,252 Z M20,110 Q20,106 24,106 L30,106 Q34,106 34,110 L34,146 Q34,150 30,150 L24,150 Q20,150 20,146 Z M76,98 L76,90 Q76,82 84,82 L160,82 Q168,82 168,90 L168,98 Z M208,244 L208,190 Q208,180 218,180 L648,180 Q656,180 656,190 L656,244 Z M656,244 L656,224 Q656,218 662,218 L738,218 Q746,218 746,226 L746,244 Z M232,180 L232,156 Q232,151 237,149 L276,146 L276,180 Z M276,152 L716,58 L716,80 L276,180 Z M709,84 L715,84 L714,164 L708,164 Z M694,164 L720,164 L720,196 Q720,216 704,216 Q694,216 694,204 Z M198,90 L206,90 L206,246 L198,246 Z M192,90 L192,84 Q192,80 196,80 L208,80 Q212,80 212,84 L212,90 Z M236,244 L312,244 L312,260 Q312,264 308,264 L240,264 Q236,264 236,260 Z M700,244 L716,244 L714,262 L702,262 Z M690,262 L726,262 L726,268 L690,268 Z M50,252 L196,252 L196,258 L50,258 Z M196,244 L198,244 L198,258 L196,258 Z M198,246 L206,246 L206,258 L198,258 Z M206,244 L208,244 L208,258 L206,258 Z M208,244 L236,244 L236,258 L208,258 Z M312,244 L656,244 L656,258 L312,258 Z M656,244 L700,244 L700,258 L656,258 Z M716,244 L746,244 L746,258 L716,258 Z M46,184 L46,128 Q46,118 55,116 L110,116 Q118,116 118,124 L118,176 Q118,184 110,184 Z M132,118 L180,118 Q188,118 188,126 L188,170 Q188,178 180,178 L132,178 Q124,178 124,170 L124,126 Q124,118 132,118 Z M124,186 L188,186 L188,244 L124,244 Z M36,216 L60,216 L60,240 L36,240 Z',
 		{ x: 20, y: 58, w: 726, h: 210 }
 	),
 	realTowTruckWindows: realPart(
@@ -1494,7 +1530,7 @@ export const PARTS: Record<PartId, PartShape> = {
 		'shell',
 		'body',
 		'fuel-tanker',
-		'M26,264 L26,142 Q26,124 40,118 L54,112 Q60,110 74,110 L178,110 Q192,110 192,124 L192,242 L236,242 L236,182 Q236,150 264,144 L752,144 Q776,144 790,158 Q806,172 806,196 Q806,220 790,234 Q778,242 764,242 L820,242 L820,176 L866,176 L866,264 L682.6,264 A36,36 0 0 1 637.4,264 L422.6,264 A36,36 0 0 1 377.4,264 L26,264 Z M8,126 L24,126 L24,138 L26,138 L26,146 L24,146 L24,162 L8,162 Z M8,248 L26,248 L26,268 L8,268 Z M866,257 L884,257 L884,264 L866,264 Z M282,144 L282,138 Q282,128 292,128 L308,128 Q318,128 318,138 L318,144 Z M407,144 L407,138 Q407,128 417,128 L433,128 Q443,128 443,138 L443,144 Z M537,144 L537,138 Q537,128 547,128 L563,128 Q573,128 573,138 L573,144 Z M667,144 L667,138 Q667,128 677,128 L693,128 Q703,128 703,138 L703,144 Z',
+		'M26,264 L26,142 Q26,124 40,118 L54,112 Q60,110 74,110 L178,110 Q192,110 192,124 L192,242 L236,242 L236,182 Q236,150 264,144 L752,144 Q776,144 790,158 Q806,172 806,196 Q806,220 790,234 Q778,242 764,242 L820,242 L820,176 L866,176 L866,264 L682.6,264 A36,36 0 0 1 637.4,264 L422.6,264 A36,36 0 0 1 377.4,264 L26,264 Z M8,126 L24,126 L24,138 L26,138 L26,146 L24,146 L24,162 L8,162 Z M8,248 L26,248 L26,268 L8,268 Z M866,257 L884,257 L884,264 L866,264 Z M282,144 L282,138 Q282,128 292,128 L308,128 Q318,128 318,138 L318,144 Z M407,144 L407,138 Q407,128 417,128 L433,128 Q443,128 443,138 L443,144 Z M537,144 L537,138 Q537,128 547,128 L563,128 Q573,128 573,138 L573,144 Z M667,144 L667,138 Q667,128 677,128 L693,128 Q703,128 703,138 L703,144 Z M43,124 L113,124 Q120,124 120,131 L120,175 Q120,182 113,182 L43,182 Q36,182 36,175 L36,131 Q36,124 43,124 Z M135,124 L175,124 Q180,124 180,129 L180,167 Q180,172 175,172 L135,172 Q130,172 130,167 L130,129 Q130,124 135,124 Z M120,186 L184,186 L184,250 L120,250 Z M236,242 L236,182 Q236,150 264,144 L752,144 Q776,144 790,158 Q806,172 806,196 Q806,220 790,234 Q778,242 764,242 Z M282,128 L318,128 L318,144 L282,144 Z M407,128 L443,128 L443,144 L407,144 Z M537,128 L573,128 L573,144 L537,144 Z M667,128 L703,128 L703,144 L667,144 Z M28,228 L52,228 L52,252 L28,252 Z',
 		{ x: 8, y: 110, w: 876, h: 162 }
 	),
 	realFuelTankerWindows: realPart(
@@ -1654,7 +1690,7 @@ export const PARTS: Record<PartId, PartShape> = {
 		'shell',
 		'body',
 		'armoured-van',
-		'M44,250 L44,196 Q44,188 52,184 L88,172 L134,96 Q138,88 148,88 L176,88 L176,64 Q176,56 186,56 L672,56 Q684,56 684,68 L684,250 Z M408,42 L492,42 L492,56 L408,56 Z M22,230 L44,230 L44,264 L22,264 Z M684,238 L704,238 L704,266 L684,266 Z M190,250 L526,250 L526,259 L190,259 Z M92,106 L110,106 L110,132 L92,132 Z M110,117 L121,117 L117.4,123 L110,123 Z',
+		'M44,250 L44,196 Q44,188 52,184 L88,172 L134,96 Q138,88 148,88 L176,88 L176,64 Q176,56 186,56 L672,56 Q684,56 684,68 L684,250 Z M408,42 L492,42 L492,56 L408,56 Z M22,230 L44,230 L44,264 L22,264 Z M684,238 L704,238 L704,266 L684,266 Z M190,250 L526,250 L526,259 L190,259 Z M92,106 L110,106 L110,132 L92,132 Z M110,117 L121,117 L117.4,123 L110,123 Z M92,168 L130,106 L148,114 L110,176 Z M300,92 L392,92 L392,238 L300,238 Z M618,96 L678,96 L678,238 L618,238 Z M46,210 L72,210 L72,236 L46,236 Z',
 		{ x: 22, y: 42, w: 682, h: 224 }
 	),
 	realArmouredVanWindows: realPart(
@@ -1782,7 +1818,7 @@ export const PARTS: Record<PartId, PartShape> = {
 		'shell',
 		'body',
 		'pickup',
-		'M42,244 L42,198 Q42,190 52,186 L62,184 Q68,172 86,170 L198,165 L206,176 L242,118 Q246,112 258,112 L324,112 Q337,112 339,125 L341,190 L654,190 L654,244 Z M24,240 L42,240 L42,252 L24,252 Z M348,154 L654,154 L654,190 L348,190 Z M654,154 L676,154 L676,248 L654,248 Z M654,248 L678,248 L678,260 L654,260 Z M196,146 L208,146 L208,164 L196,164 Z M42,244 L654,244 L654,264 L42,264 Z',
+		'M42,244 L42,198 Q42,190 52,186 L62,184 Q68,172 86,170 L198,165 L206,176 L242,118 Q246,112 258,112 L324,112 Q337,112 339,125 L341,190 L654,190 L654,244 Z M24,240 L42,240 L42,252 L24,252 Z M348,154 L654,154 L654,190 L348,190 Z M654,154 L676,154 L676,248 L654,248 Z M654,248 L678,248 L678,260 L654,260 Z M196,146 L208,146 L208,164 L196,164 Z M42,244 L654,244 L654,264 L42,264 Z M208,171 L244,119 L257,119 L257,171 Z M268,119 L308,119 Q313,119 313,124 L313,160 Q313,165 308,165 L268,165 Q263,165 263,160 L263,124 Q263,119 268,119 Z M320,124 L331,124 Q336,124 336,129 L336,155 Q336,160 331,160 L320,160 Q315,160 315,155 L315,129 Q315,124 320,124 Z M42,194 L66,194 L66,218 L42,218 Z',
 		{ x: 24, y: 112, w: 654, h: 152 }
 	),
 	realPickupWindows: realPart(
@@ -3937,6 +3973,294 @@ export const PARTS: Record<PartId, PartShape> = {
 		'M526,236 A34,34 0 1 1 594,236 A34,34 0 1 1 526,236 Z',
 		{ x: 526, y: 202, w: 68, h: 68 }
 	),
+	realArmouredVanWindscreen: realPart(
+		'realArmouredVanWindscreen',
+		'glass',
+		'face',
+		'armoured-van',
+		'M92,168 L130,106 L148,114 L110,176 Z',
+		{ x: 92, y: 106, w: 58, h: 70 }
+	),
+	realArmouredVanRearDoor: realPart(
+		'realArmouredVanRearDoor',
+		'trim',
+		'detail',
+		'armoured-van',
+		'M618,96 L678,96 L678,238 L618,238 Z',
+		{ x: 618, y: 96, w: 60, h: 142 }
+	),
+	realArmouredVanHatch: realPart(
+		'realArmouredVanHatch',
+		'trim',
+		'detail',
+		'armoured-van',
+		'M408,42 L492,42 L492,56 L408,56 Z',
+		{ x: 408, y: 42, w: 84, h: 14 }
+	),
+	realArmouredVanSideBoard: realPart(
+		'realArmouredVanSideBoard',
+		'trim',
+		'detail',
+		'armoured-van',
+		'M190,250 L526,250 L526,259 L190,259 Z',
+		{ x: 190, y: 250, w: 336, h: 9 }
+	),
+	realArmouredVanFrontLights: realPart(
+		'realArmouredVanFrontLights',
+		'lamp',
+		'detail',
+		'armoured-van',
+		'M46,210 L72,210 L72,236 L46,236 Z',
+		{ x: 46, y: 210, w: 26, h: 26 }
+	),
+	realArmouredVanWheelFront: realPart(
+		'realArmouredVanWheelFront',
+		'rubber',
+		'locomotion',
+		'armoured-van',
+		'M114,236 A36,36 0 1 1 186,236 A36,36 0 1 1 114,236 Z',
+		{ x: 114, y: 200, w: 72, h: 72 }
+	),
+	realArmouredVanWheelRear: realPart(
+		'realArmouredVanWheelRear',
+		'rubber',
+		'locomotion',
+		'armoured-van',
+		'M544,236 A36,36 0 1 1 616,236 A36,36 0 1 1 544,236 Z',
+		{ x: 544, y: 200, w: 72, h: 72 }
+	),
+	realPickupWindscreen: realPart(
+		'realPickupWindscreen',
+		'glass',
+		'face',
+		'pickup',
+		'M208,171 L244,119 L257,119 L257,171 Z',
+		{ x: 208, y: 119, w: 49, h: 52 }
+	),
+	realPickupDoorGlass: realPart(
+		'realPickupDoorGlass',
+		'glass',
+		'detail',
+		'pickup',
+		'M268,119 L308,119 Q313,119 313,124 L313,160 Q313,165 308,165 L268,165 Q263,165 263,160 L263,124 Q263,119 268,119 Z',
+		{ x: 263, y: 119, w: 50, h: 46 }
+	),
+	realPickupQuarterGlass: realPart(
+		'realPickupQuarterGlass',
+		'glass',
+		'detail',
+		'pickup',
+		'M320,124 L331,124 Q336,124 336,129 L336,155 Q336,160 331,160 L320,160 Q315,160 315,155 L315,129 Q315,124 320,124 Z',
+		{ x: 315, y: 124, w: 21, h: 36 }
+	),
+	realPickupBed: realPart(
+		'realPickupBed',
+		'trim',
+		'detail',
+		'pickup',
+		'M348,154 L654,154 L654,190 L348,190 Z',
+		{ x: 348, y: 154, w: 306, h: 36 }
+	),
+	realPickupTailgate: realPart(
+		'realPickupTailgate',
+		'trim',
+		'detail',
+		'pickup',
+		'M654,154 L676,154 L676,248 L654,248 Z',
+		{ x: 654, y: 154, w: 22, h: 94 }
+	),
+	realPickupFrontLights: realPart(
+		'realPickupFrontLights',
+		'lamp',
+		'detail',
+		'pickup',
+		'M42,194 L66,194 L66,218 L42,218 Z',
+		{ x: 42, y: 194, w: 24, h: 24 }
+	),
+	realPickupWheelFront: realPart(
+		'realPickupWheelFront',
+		'rubber',
+		'locomotion',
+		'pickup',
+		'M116,236 A34,34 0 1 1 184,236 A34,34 0 1 1 116,236 Z',
+		{ x: 116, y: 202, w: 68, h: 68 }
+	),
+	realPickupWheelRear: realPart(
+		'realPickupWheelRear',
+		'rubber',
+		'locomotion',
+		'pickup',
+		'M526,236 A34,34 0 1 1 594,236 A34,34 0 1 1 526,236 Z',
+		{ x: 526, y: 202, w: 68, h: 68 }
+	),
+	realMilkTankerWindscreen: realPart(
+		'realMilkTankerWindscreen',
+		'glass',
+		'face',
+		'milk-tanker',
+		'M50,122 L122,122 Q130,122 130,130 L130,162 Q130,170 122,170 L50,170 Q42,170 42,162 L42,130 Q42,122 50,122 Z',
+		{ x: 42, y: 122, w: 88, h: 48 }
+	),
+	realMilkTankerDoorGlass: realPart(
+		'realMilkTankerDoorGlass',
+		'glass',
+		'detail',
+		'milk-tanker',
+		'M147,126 L199,126 Q204,126 204,131 L204,165 Q204,170 199,170 L147,170 Q142,170 142,165 L142,131 Q142,126 147,126 Z',
+		{ x: 142, y: 126, w: 62, h: 44 }
+	),
+	realMilkTankerTank: realPart(
+		'realMilkTankerTank',
+		'trim',
+		'detail',
+		'milk-tanker',
+		'M216,110 L672,110 C690,110 702,134 702,176 C702,218 690,242 672,242 L216,242 Z',
+		{ x: 216, y: 110, w: 486, h: 132 }
+	),
+	realMilkTankerHatch: realPart(
+		'realMilkTankerHatch',
+		'trim',
+		'detail',
+		'milk-tanker',
+		'M316,84 L384,84 L384,110 L316,110 Z',
+		{ x: 316, y: 84, w: 68, h: 26 }
+	),
+	realMilkTankerFrontLights: realPart(
+		'realMilkTankerFrontLights',
+		'lamp',
+		'detail',
+		'milk-tanker',
+		'M26,230 L50,230 L50,254 L26,254 Z',
+		{ x: 26, y: 230, w: 24, h: 24 }
+	),
+	realMilkTankerWheelFront: realPart(
+		'realMilkTankerWheelFront',
+		'rubber',
+		'locomotion',
+		'milk-tanker',
+		'M114,236 A36,36 0 1 1 186,236 A36,36 0 1 1 114,236 Z',
+		{ x: 114, y: 200, w: 72, h: 72 }
+	),
+	realMilkTankerWheelRear: realPart(
+		'realMilkTankerWheelRear',
+		'rubber',
+		'locomotion',
+		'milk-tanker',
+		'M564,236 A36,36 0 1 1 636,236 A36,36 0 1 1 564,236 Z',
+		{ x: 564, y: 200, w: 72, h: 72 }
+	),
+	realFuelTankerWindscreen: realPart(
+		'realFuelTankerWindscreen',
+		'glass',
+		'face',
+		'fuel-tanker',
+		'M43,124 L113,124 Q120,124 120,131 L120,175 Q120,182 113,182 L43,182 Q36,182 36,175 L36,131 Q36,124 43,124 Z',
+		{ x: 36, y: 124, w: 84, h: 58 }
+	),
+	realFuelTankerDoorGlass: realPart(
+		'realFuelTankerDoorGlass',
+		'glass',
+		'detail',
+		'fuel-tanker',
+		'M135,124 L175,124 Q180,124 180,129 L180,167 Q180,172 175,172 L135,172 Q130,172 130,167 L130,129 Q130,124 135,124 Z',
+		{ x: 130, y: 124, w: 50, h: 48 }
+	),
+	realFuelTankerTank: realPart(
+		'realFuelTankerTank',
+		'trim',
+		'detail',
+		'fuel-tanker',
+		'M236,242 L236,182 Q236,150 264,144 L752,144 Q776,144 790,158 Q806,172 806,196 Q806,220 790,234 Q778,242 764,242 Z',
+		{ x: 236, y: 144, w: 570, h: 98 }
+	),
+	realFuelTankerHatches: realPart(
+		'realFuelTankerHatches',
+		'trim',
+		'detail',
+		'fuel-tanker',
+		'M282,128 L318,128 L318,144 L282,144 Z M407,128 L443,128 L443,144 L407,144 Z M537,128 L573,128 L573,144 L537,144 Z M667,128 L703,128 L703,144 L667,144 Z',
+		{ x: 282, y: 128, w: 421, h: 16 }
+	),
+	realFuelTankerFrontLights: realPart(
+		'realFuelTankerFrontLights',
+		'lamp',
+		'detail',
+		'fuel-tanker',
+		'M28,228 L52,228 L52,252 L28,252 Z',
+		{ x: 28, y: 228, w: 24, h: 24 }
+	),
+	realFuelTankerWheelFront: realPart(
+		'realFuelTankerWheelFront',
+		'rubber',
+		'locomotion',
+		'fuel-tanker',
+		'M124,236 A36,36 0 1 1 196,236 A36,36 0 1 1 124,236 Z',
+		{ x: 124, y: 200, w: 72, h: 72 }
+	),
+	realFuelTankerWheelRear: realPart(
+		'realFuelTankerWheelRear',
+		'rubber',
+		'locomotion',
+		'fuel-tanker',
+		'M724,236 A36,36 0 1 1 796,236 A36,36 0 1 1 724,236 Z',
+		{ x: 724, y: 200, w: 72, h: 72 }
+	),
+	realTowTruckWindscreen: realPart(
+		'realTowTruckWindscreen',
+		'glass',
+		'face',
+		'tow-truck',
+		'M46,184 L46,128 Q46,118 55,116 L110,116 Q118,116 118,124 L118,176 Q118,184 110,184 Z',
+		{ x: 46, y: 116, w: 72, h: 68 }
+	),
+	realTowTruckSideWindow: realPart(
+		'realTowTruckSideWindow',
+		'glass',
+		'detail',
+		'tow-truck',
+		'M132,118 L180,118 Q188,118 188,126 L188,170 Q188,178 180,178 L132,178 Q124,178 124,170 L124,126 Q124,118 132,118 Z',
+		{ x: 124, y: 118, w: 64, h: 60 }
+	),
+	realTowTruckLocker: realPart(
+		'realTowTruckLocker',
+		'trim',
+		'detail',
+		'tow-truck',
+		'M208,244 L208,190 Q208,180 218,180 L648,180 Q656,180 656,190 L656,244 Z',
+		{ x: 208, y: 180, w: 448, h: 64 }
+	),
+	realTowTruckBoom: realPart(
+		'realTowTruckBoom',
+		'trim',
+		'detail',
+		'tow-truck',
+		'M276,152 L716,58 L716,80 L276,180 Z',
+		{ x: 276, y: 58, w: 440, h: 122 }
+	),
+	realTowTruckFrontLights: realPart(
+		'realTowTruckFrontLights',
+		'lamp',
+		'detail',
+		'tow-truck',
+		'M36,216 L60,216 L60,240 L36,240 Z',
+		{ x: 36, y: 216, w: 24, h: 24 }
+	),
+	realTowTruckWheelFront: realPart(
+		'realTowTruckWheelFront',
+		'rubber',
+		'locomotion',
+		'tow-truck',
+		'M114,236 A36,36 0 1 1 186,236 A36,36 0 1 1 114,236 Z',
+		{ x: 114, y: 200, w: 72, h: 72 }
+	),
+	realTowTruckWheelRear: realPart(
+		'realTowTruckWheelRear',
+		'rubber',
+		'locomotion',
+		'tow-truck',
+		'M564,236 A36,36 0 1 1 636,236 A36,36 0 1 1 564,236 Z',
+		{ x: 564, y: 200, w: 72, h: 72 }
+	),
 
 };
 
@@ -4011,7 +4335,7 @@ export const PART_NAMES: Record<PartId, string> = {
 	realLightRailTrainWindows: 'Windows',
 	realLightRailTrainDoor: 'Door',
 	realLightRailTrainWheel: 'Wheel',
-	realMilkTankerBody: 'Milk tanker',
+	realMilkTankerBody: 'Milk tanker body',
 	realMilkTankerWindows: 'Windows',
 	realMilkTankerDoor: 'Door',
 	realMilkTankerWheel: 'Wheel',
@@ -4031,7 +4355,7 @@ export const PART_NAMES: Record<PartId, string> = {
 	realCementMixerWindows: 'Windows',
 	realCementMixerDoor: 'Door',
 	realCementMixerWheel: 'Wheel',
-	realTowTruckBody: 'Tow truck',
+	realTowTruckBody: 'Tow truck body',
 	realTowTruckWindows: 'Windows',
 	realTowTruckDoor: 'Door',
 	realTowTruckWheel: 'Wheel',
@@ -4067,7 +4391,7 @@ export const PART_NAMES: Record<PartId, string> = {
 	realWaterTankerWindows: 'Windows',
 	realWaterTankerDoor: 'Door',
 	realWaterTankerWheel: 'Wheel',
-	realFuelTankerBody: 'Fuel tanker',
+	realFuelTankerBody: 'Fuel tanker body',
 	realFuelTankerWindows: 'Windows',
 	realFuelTankerDoor: 'Door',
 	realFuelTankerWheel: 'Wheel',
@@ -4087,9 +4411,9 @@ export const PART_NAMES: Record<PartId, string> = {
 	realDeliveryVanWindows: 'Windows',
 	realDeliveryVanDoor: 'Sliding door',
 	realDeliveryVanWheel: 'Wheel',
-	realArmouredVanBody: 'Armoured van',
+	realArmouredVanBody: 'Armoured van body',
 	realArmouredVanWindows: 'Windows',
-	realArmouredVanDoor: 'Reinforced side door',
+	realArmouredVanDoor: 'Reinforced door',
 	realArmouredVanWheel: 'Wheel',
 	realAmbulanceBody: 'Ambulance',
 	realAmbulanceWindows: 'Windows',
@@ -4103,7 +4427,7 @@ export const PART_NAMES: Record<PartId, string> = {
 	realPoliceVanWindows: 'Windows',
 	realPoliceVanDoor: 'Sliding side door',
 	realPoliceVanWheel: 'Wheel',
-	realPickupBody: 'Pickup',
+	realPickupBody: 'Pickup body',
 	realPickupWindows: 'Windows',
 	realPickupDoor: 'Door',
 	realPickupWheel: 'Wheel',
@@ -4373,6 +4697,42 @@ export const PART_NAMES: Record<PartId, string> = {
 	realDeliveryVanFrontLights: 'Front lights',
 	realDeliveryVanWheelFront: 'Front wheel',
 	realDeliveryVanWheelRear: 'Rear wheel',
+	realArmouredVanWindscreen: 'Windscreen',
+	realArmouredVanRearDoor: 'Rear door',
+	realArmouredVanHatch: 'Roof hatch',
+	realArmouredVanSideBoard: 'Side board',
+	realArmouredVanFrontLights: 'Front lights',
+	realArmouredVanWheelFront: 'Front wheel',
+	realArmouredVanWheelRear: 'Rear wheel',
+	realPickupWindscreen: 'Windscreen',
+	realPickupDoorGlass: 'Door glass',
+	realPickupQuarterGlass: 'Quarter glass',
+	realPickupBed: 'Pickup bed',
+	realPickupTailgate: 'Tailgate',
+	realPickupFrontLights: 'Front lights',
+	realPickupWheelFront: 'Front wheel',
+	realPickupWheelRear: 'Rear wheel',
+	realMilkTankerWindscreen: 'Windscreen',
+	realMilkTankerDoorGlass: 'Door glass',
+	realMilkTankerTank: 'Milk tank',
+	realMilkTankerHatch: 'Tank hatch',
+	realMilkTankerFrontLights: 'Front lights',
+	realMilkTankerWheelFront: 'Front wheel',
+	realMilkTankerWheelRear: 'Rear wheel',
+	realFuelTankerWindscreen: 'Windscreen',
+	realFuelTankerDoorGlass: 'Door glass',
+	realFuelTankerTank: 'Fuel tank',
+	realFuelTankerHatches: 'Tank hatches',
+	realFuelTankerFrontLights: 'Front lights',
+	realFuelTankerWheelFront: 'Front wheel',
+	realFuelTankerWheelRear: 'Rear wheel',
+	realTowTruckWindscreen: 'Windscreen',
+	realTowTruckSideWindow: 'Side window',
+	realTowTruckLocker: 'Tool locker',
+	realTowTruckBoom: 'Boom',
+	realTowTruckFrontLights: 'Front lights',
+	realTowTruckWheelFront: 'Front wheel',
+	realTowTruckWheelRear: 'Rear wheel',
 
 };
 
