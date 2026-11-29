@@ -9,47 +9,194 @@
 			"id": "realRoadRollerBody",
 			"role": "shell",
 			"kind": "body",
-			"mask": "M176,174 A52,52 0 0 1 202.1,206 L338,206 L338,100 Q338,84 326,84 L228,84 Q212,86 208,102 L196,140 Q188,146 186,160 L176,174 Z M356,206 L356,166 Q356,150 372,146 L370,146 L370,88 L384,88 L384,146 L392,146 L392,126 Q392,112 408,108 L420,106 L420,104 L426,104 L426,96 L442,96 L442,104 L556,104 Q574,104 580,122 L580,146 L592,148 Q606,154 610,172 Q614,186 610,198 L610,214 L597.7,214 A44,44 0 0 0 514.3,214 L356,214 Z M338,160 L356,160 L356,206 L338,206 Z M296,84 L296,78 Q296,64 306,64 Q316,64 316,78 L316,84 Z M208,84 L208,76 L226,76 L226,84 Z M172,88 L188,88 L188,104 L172,104 Z M188,96 L206,100 L206,104 L188,100 Z M246,206 L282,206 L282,214 L246,214 Z",
-			"bounds": { "x": 172, "y": 64, "w": 438, "h": 150 },
-			"name": "Road roller"
+			"mask": "M176,174 A52,52 0 0 1 202.1,206 L338,206 L338,100 Q338,84 326,84 L228,84 Q212,86 208,102 L196,140 Q188,146 186,160 L176,174 Z M356,206 L356,166 Q356,150 372,146 L370,146 L370,88 L384,88 L384,146 L392,146 L392,126 Q392,112 408,108 L420,106 L420,104 L426,104 L426,96 L442,96 L442,104 L556,104 Q574,104 580,122 L580,146 L592,148 Q606,154 610,172 Q614,186 610,198 L610,214 L597.7,214 A44,44 0 0 0 514.3,214 L356,214 Z M338,160 L356,160 L356,206 L338,206 Z M296,84 L296,78 Q296,64 306,64 Q316,64 316,78 L316,84 Z M208,84 L208,76 L226,76 L226,84 Z M172,88 L188,88 L188,104 L172,104 Z M188,96 L206,100 L206,104 L188,100 Z M246,206 L282,206 L282,214 L246,214 Z M190,158 L200,112 Q203,100 215,98 L246,98 L246,158 Z M258,96 L322,96 Q328,96 328,102 L328,154 Q328,160 322,160 L258,160 Q252,160 252,154 L252,102 Q252,96 258,96 Z M252,166 L324,166 L324,202 L252,202 Z M392,146 L392,126 Q392,112 408,108 L420,106 L420,104 L426,104 L426,96 L442,96 L442,104 L556,104 Q574,104 580,122 L580,146 Z M370,88 L388,88 L388,148 L370,148 Z M182,160 L206,160 L206,194 L182,194 Z",
+			"bounds": {
+				"x": 172.0,
+				"y": 64.0,
+				"w": 438.0,
+				"h": 150.0
+			},
+			"name": "Road roller body"
 		},
 		{
 			"id": "realRoadRollerWindows",
 			"role": "glass",
 			"kind": "face",
 			"mask": "M190,158 L200,112 Q203,100 215,98 L246,98 L246,158 Z M258,96 L322,96 Q328,96 328,102 L328,154 Q328,160 322,160 L258,160 Q252,160 252,154 L252,102 Q252,96 258,96 Z",
-			"bounds": { "x": 190, "y": 96, "w": 138, "h": 64 },
-			"name": "Windows"
+			"bounds": {
+				"x": 190.0,
+				"y": 96.0,
+				"w": 138.0,
+				"h": 64.0
+			},
+			"name": "Windscreen"
 		},
 		{
 			"id": "realRoadRollerDoor",
 			"role": "trim",
 			"kind": "detail",
 			"mask": "M252,166 L324,166 L324,202 L252,202 Z",
-			"bounds": { "x": 252, "y": 166, "w": 72, "h": 36 },
+			"bounds": {
+				"x": 252.0,
+				"y": 166.0,
+				"w": 72.0,
+				"h": 36.0
+			},
 			"name": "Door"
 		},
 		{
-			"id": "realRoadRollerDrum",
+			"id": "realRoadRollerTank",
+			"role": "trim",
+			"kind": "cargo",
+			"mask": "M392,146 L392,126 Q392,112 408,108 L420,106 L420,104 L426,104 L426,96 L442,96 L442,104 L556,104 Q574,104 580,122 L580,146 Z",
+			"bounds": {
+				"x": 392,
+				"y": 96,
+				"w": 188,
+				"h": 50
+			},
+			"name": "Water tank"
+		},
+		{
+			"id": "realRoadRollerBeacon",
+			"role": "lamp",
+			"kind": "detail",
+			"mask": "M294,62 L318,62 L318,86 L294,86 Z",
+			"bounds": {
+				"x": 294,
+				"y": 62,
+				"w": 24,
+				"h": 24
+			},
+			"name": "Beacon"
+		},
+		{
+			"id": "realRoadRollerExhaust",
+			"role": "trim",
+			"kind": "detail",
+			"mask": "M370,88 L388,88 L388,148 L370,148 Z",
+			"bounds": {
+				"x": 370,
+				"y": 88,
+				"w": 18,
+				"h": 60
+			},
+			"name": "Exhaust stack"
+		},
+		{
+			"id": "realRoadRollerFrontLights",
+			"role": "lamp",
+			"kind": "detail",
+			"mask": "M182,160 L206,160 L206,194 L182,194 Z",
+			"bounds": {
+				"x": 182,
+				"y": 160,
+				"w": 24,
+				"h": 34
+			},
+			"name": "Front lights"
+		},
+		{
+			"id": "realRoadRollerDrumFront",
 			"role": "rubber",
 			"kind": "locomotion",
 			"mask": "M100,220 A52,52 0 1 1 204,220 A52,52 0 1 1 100,220 Z",
-			"bounds": { "x": 100, "y": 168, "w": 104, "h": 104 },
-			"name": "Drum"
+			"bounds": {
+				"x": 100,
+				"y": 168,
+				"w": 104,
+				"h": 104
+			},
+			"name": "Front drum"
+		},
+		{
+			"id": "realRoadRollerDrumRear",
+			"role": "rubber",
+			"kind": "locomotion",
+			"mask": "M512,228 A44,44 0 1 1 600,228 A44,44 0 1 1 512,228 Z",
+			"bounds": {
+				"x": 512,
+				"y": 184,
+				"w": 88,
+				"h": 88
+			},
+			"name": "Rear drum"
 		}
 	],
 	"vehicle": {
 		"width": 680,
 		"height": 340,
 		"groundY": 272,
-		"colors": ["#F9C74F", "#2B2D42"],
+		"colors": [
+			"#F9C74F",
+			"#2B2D42"
+		],
 		"chassis": "slabPath(680, 272, 200)",
 		"slots": [
-			{ "id": "body", "part": "realRoadRollerBody", "x": 391, "y": 139, "z": 0 },
-			{ "id": "windows", "part": "realRoadRollerWindows", "x": 259, "y": 128, "z": 1 },
-			{ "id": "door", "part": "realRoadRollerDoor", "x": 288, "y": 184, "z": 2 },
-			{ "id": "drum-front", "part": "realRoadRollerDrum", "x": 152, "y": 220, "z": 4 },
-			{ "id": "drum-rear", "part": "realRoadRollerDrum", "x": 556, "y": 228, "z": 4, "scale": 0.846154 }
+			{
+				"id": "body",
+				"part": "realRoadRollerBody",
+				"x": 391.0,
+				"y": 139.0,
+				"z": 0
+			},
+			{
+				"id": "windscreen",
+				"part": "realRoadRollerWindows",
+				"x": 259.0,
+				"y": 128.0,
+				"z": 1
+			},
+			{
+				"id": "door",
+				"part": "realRoadRollerDoor",
+				"x": 288.0,
+				"y": 184.0,
+				"z": 2
+			},
+			{
+				"id": "water-tank",
+				"part": "realRoadRollerTank",
+				"x": 486.0,
+				"y": 121.0,
+				"z": 3,
+				"cue": true
+			},
+			{
+				"id": "beacon",
+				"part": "realRoadRollerBeacon",
+				"x": 306.0,
+				"y": 74.0,
+				"z": 3
+			},
+			{
+				"id": "exhaust",
+				"part": "realRoadRollerExhaust",
+				"x": 379.0,
+				"y": 118.0,
+				"z": 3
+			},
+			{
+				"id": "front-lights",
+				"part": "realRoadRollerFrontLights",
+				"x": 194.0,
+				"y": 177.0,
+				"z": 4
+			},
+			{
+				"id": "wheel-l",
+				"part": "realRoadRollerDrumFront",
+				"x": 152.0,
+				"y": 220.0,
+				"z": 4
+			},
+			{
+				"id": "wheel-r",
+				"part": "realRoadRollerDrumRear",
+				"x": 556.0,
+				"y": 228.0,
+				"z": 4
+			}
 		]
 	}
 }

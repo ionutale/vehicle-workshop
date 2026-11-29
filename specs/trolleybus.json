@@ -1,0 +1,202 @@
+{
+	"id": "trolleybus",
+	"name": "Trolleybus",
+	"module": "realTrolleybus",
+	"artWidth": 840,
+	"artHeight": 400,
+	"parts": [
+		{
+			"id": "realTrolleybusBody",
+			"role": "shell",
+			"kind": "body",
+			"mask": "M70,246 L70,124 Q70,100 94,100 L730,100 Q752,100 762,116 L790,180 Q796,192 796,206 L796,232 Q796,246 780,246 Z M280,36 L520,36 L520,100 L280,100 Z M190,92 L262,92 L262,100 L190,100 Z M280,92 L352,92 L352,100 L280,100 Z M794,116 L823,116 L823,136 L794,136 Z M796,228 L812,228 L812,242 L796,242 Z M54,230 L70,230 L70,242 L54,242 Z M100,118 L660,118 L660,180 L100,180 Z M714,104 L746,104 L764,172 L732,178 Z M668,118 L710,118 L710,242 L668,242 Z M786,222 L816,222 L816,250 L786,250 Z M48,224 L76,224 L76,252 L48,252 Z M778,192 L812,192 L812,220 L778,220 Z M604,236 A36,36 0 1 1 676,236 A36,36 0 1 1 604,236 Z M124,236 A36,36 0 1 1 196,236 A36,36 0 1 1 124,236 Z",
+			"bounds": {
+				"x": 48,
+				"y": 36,
+				"w": 775,
+				"h": 216
+			},
+			"name": "Trolleybus body"
+		},
+		{
+			"id": "realTrolleybusTrolleyPoles",
+			"role": "trim",
+			"kind": "connector",
+			"mask": "M280,36 L520,36 L520,100 L280,100 Z",
+			"bounds": {
+				"x": 280,
+				"y": 36,
+				"w": 240,
+				"h": 64
+			},
+			"name": "Trolley poles"
+		},
+		{
+			"id": "realTrolleybusWindscreen",
+			"role": "glass",
+			"kind": "face",
+			"mask": "M100,118 L660,118 L660,180 L100,180 Z M714,104 L746,104 L764,172 L732,178 Z",
+			"bounds": {
+				"x": 100,
+				"y": 104,
+				"w": 664,
+				"h": 76
+			},
+			"name": "Windscreen"
+		},
+		{
+			"id": "realTrolleybusDoor",
+			"role": "trim",
+			"kind": "detail",
+			"mask": "M668,118 L710,118 L710,242 L668,242 Z",
+			"bounds": {
+				"x": 668,
+				"y": 118,
+				"w": 42,
+				"h": 124
+			},
+			"name": "Door"
+		},
+		{
+			"id": "realTrolleybusFrontBumper",
+			"role": "trim",
+			"kind": "detail",
+			"mask": "M786,222 L816,222 L816,250 L786,250 Z",
+			"bounds": {
+				"x": 786,
+				"y": 222,
+				"w": 30,
+				"h": 28
+			},
+			"name": "Front bumper"
+		},
+		{
+			"id": "realTrolleybusRearBumper",
+			"role": "trim",
+			"kind": "detail",
+			"mask": "M48,224 L76,224 L76,252 L48,252 Z",
+			"bounds": {
+				"x": 48,
+				"y": 224,
+				"w": 28,
+				"h": 28
+			},
+			"name": "Rear bumper"
+		},
+		{
+			"id": "realTrolleybusFrontLights",
+			"role": "lamp",
+			"kind": "detail",
+			"mask": "M778,192 L812,192 L812,220 L778,220 Z",
+			"bounds": {
+				"x": 778,
+				"y": 192,
+				"w": 34,
+				"h": 28
+			},
+			"name": "Front lights"
+		},
+		{
+			"id": "realTrolleybusWheelFront",
+			"role": "rubber",
+			"kind": "locomotion",
+			"mask": "M604,236 A36,36 0 1 1 676,236 A36,36 0 1 1 604,236 Z",
+			"bounds": {
+				"x": 604,
+				"y": 200,
+				"w": 72,
+				"h": 72
+			},
+			"name": "Front wheel"
+		},
+		{
+			"id": "realTrolleybusWheelRear",
+			"role": "rubber",
+			"kind": "locomotion",
+			"mask": "M124,236 A36,36 0 1 1 196,236 A36,36 0 1 1 124,236 Z",
+			"bounds": {
+				"x": 124,
+				"y": 200,
+				"w": 72,
+				"h": 72
+			},
+			"name": "Rear wheel"
+		}
+	],
+	"vehicle": {
+		"width": 820,
+		"height": 400,
+		"groundY": 272,
+		"colors": [
+			"#2A9D8F",
+			"#F2E8CF"
+		],
+		"chassis": "slab(820, 272, 200)",
+		"slots": [
+			{
+				"id": "body",
+				"part": "realTrolleybusBody",
+				"x": 435.5,
+				"y": 144,
+				"z": 0
+			},
+			{
+				"id": "poles",
+				"part": "realTrolleybusTrolleyPoles",
+				"x": 400,
+				"y": 68,
+				"z": 1,
+				"cue": true
+			},
+			{
+				"id": "windscreen",
+				"part": "realTrolleybusWindscreen",
+				"x": 432,
+				"y": 142,
+				"z": 1
+			},
+			{
+				"id": "door",
+				"part": "realTrolleybusDoor",
+				"x": 689,
+				"y": 180,
+				"z": 2
+			},
+			{
+				"id": "front-bumper",
+				"part": "realTrolleybusFrontBumper",
+				"x": 801,
+				"y": 236,
+				"z": 3
+			},
+			{
+				"id": "rear-bumper",
+				"part": "realTrolleybusRearBumper",
+				"x": 62,
+				"y": 238,
+				"z": 3
+			},
+			{
+				"id": "front-lights",
+				"part": "realTrolleybusFrontLights",
+				"x": 795,
+				"y": 206,
+				"z": 4
+			},
+			{
+				"id": "wheel-l",
+				"part": "realTrolleybusWheelFront",
+				"x": 640,
+				"y": 236,
+				"z": 4
+			},
+			{
+				"id": "wheel-r",
+				"part": "realTrolleybusWheelRear",
+				"x": 160,
+				"y": 236,
+				"z": 4
+			}
+		]
+	}
+}

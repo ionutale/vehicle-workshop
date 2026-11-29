@@ -9,7 +9,7 @@
 			"id": "realSkipLoaderBody",
 			"role": "shell",
 			"kind": "body",
-			"mask": "M42,208 L42,148 L56,108 Q58,104 66,104 L198,104 Q204,104 204,108 L204,208 L201,208 A32,32 0 0 0 139,208 L42,208 Z M204,180 L646,180 L646,220 L542,220 L542,216 A32,32 0 0 0 478,216 L478,220 L204,220 Z M110,208 L138,208 L138,216 L110,216 Z M30,196 L42,196 L42,218 L30,218 Z M18,152 L26,152 L26,172 L18,172 Z M26,157 L42,155 L42,163 L26,166 Z M174,98 L192,98 L192,104 L174,104 Z M106,97 L166,97 L166,104 L106,104 Z M204,180 L222,180 L222,84 L86,74 L86,88 L204,97 Z M64,58 L104,58 L104,73 L64,73 Z M72,73 L76,73 L76,118 L72,118 Z M82,73 L86,73 L86,114 L82,114 Z M222,134 L234,134 L234,140 L232,140 L232,180 L224,180 L224,140 L222,140 Z M300,220 L360,220 L360,236 L300,236 Z M544,220 L560,220 L560,238 L544,238 Z M646,186 L658,186 L658,214 L646,214 Z M646,214 L658,214 L658,224 L646,224 Z",
+			"mask": "M42,208 L42,148 L56,108 Q58,104 66,104 L198,104 Q204,104 204,108 L204,208 L201,208 A32,32 0 0 0 139,208 L42,208 Z M204,180 L646,180 L646,220 L542,220 L542,216 A32,32 0 0 0 478,216 L478,220 L204,220 Z M110,208 L138,208 L138,216 L110,216 Z M30,196 L42,196 L42,218 L30,218 Z M18,152 L26,152 L26,172 L18,172 Z M26,157 L42,155 L42,163 L26,166 Z M174,98 L192,98 L192,104 L174,104 Z M106,97 L166,97 L166,104 L106,104 Z M204,180 L222,180 L222,84 L86,74 L86,88 L204,97 Z M64,58 L104,58 L104,73 L64,73 Z M72,73 L76,73 L76,118 L72,118 Z M82,73 L86,73 L86,114 L82,114 Z M222,134 L234,134 L234,140 L232,140 L232,180 L224,180 L224,140 L222,140 Z M300,220 L360,220 L360,236 L300,236 Z M544,220 L560,220 L560,238 L544,238 Z M646,186 L658,186 L658,214 L646,214 Z M646,214 L658,214 L658,224 L646,224 Z M50,176 L50,144 L60,122 Q62,118 68,118 L124,118 L124,176 Z M136,112 L186,112 Q194,112 194,120 L194,158 Q194,166 186,166 L136,166 Z M130,167 L199,167 L199,204 L130,204 Z M30,192 L58,192 L58,218 L30,218 Z M640,184 L664,184 L664,226 L640,226 Z M44,190 L84,190 L84,216 L44,216 Z",
 			"bounds": {
 				"x": 18,
 				"y": 58,
@@ -29,7 +29,59 @@
 				"w": 144,
 				"h": 64
 			},
-			"name": "Windows"
+			"name": "Windscreen"
+		},
+		{
+			"id": "realSkipLoaderDoor",
+			"role": "trim",
+			"kind": "detail",
+			"mask": "M130,167 L199,167 L199,204 L130,204 Z",
+			"bounds": {
+				"x": 130,
+				"y": 167,
+				"w": 69,
+				"h": 37
+			},
+			"name": "Door"
+		},
+		{
+			"id": "realSkipLoaderFrontBumper",
+			"role": "trim",
+			"kind": "detail",
+			"mask": "M30,192 L58,192 L58,218 L30,218 Z",
+			"bounds": {
+				"x": 30,
+				"y": 192,
+				"w": 28,
+				"h": 26
+			},
+			"name": "Front bumper"
+		},
+		{
+			"id": "realSkipLoaderRearBumper",
+			"role": "trim",
+			"kind": "detail",
+			"mask": "M640,184 L664,184 L664,226 L640,226 Z",
+			"bounds": {
+				"x": 640,
+				"y": 184,
+				"w": 24,
+				"h": 42
+			},
+			"name": "Rear bumper"
+		},
+		{
+			"id": "realSkipLoaderFrontLights",
+			"role": "lamp",
+			"kind": "detail",
+			"mask": "M44,190 L84,190 L84,216 L44,216 Z",
+			"bounds": {
+				"x": 44,
+				"y": 190,
+				"w": 40,
+				"h": 26
+			},
+			"name": "Front lights"
 		},
 		{
 			"id": "realSkipLoaderSkip",
@@ -55,7 +107,20 @@
 				"w": 56,
 				"h": 56
 			},
-			"name": "Wheel"
+			"name": "Front wheel"
+		},
+		{
+			"id": "realSkipLoaderWheelRear",
+			"role": "rubber",
+			"kind": "locomotion",
+			"mask": "M482,216 A28,28 0 1 1 538,216 A28,28 0 1 1 482,216 Z",
+			"bounds": {
+				"x": 482,
+				"y": 188,
+				"w": 56,
+				"h": 56
+			},
+			"name": "Rear wheel"
 		}
 	],
 	"vehicle": {
@@ -76,18 +141,47 @@
 				"z": 0
 			},
 			{
-				"id": "windows",
+				"id": "skip",
+				"part": "realSkipLoaderSkip",
+				"x": 440,
+				"y": 114,
+				"z": 2,
+				"cue": true
+			},
+			{
+				"id": "windscreen",
 				"part": "realSkipLoaderWindows",
 				"x": 122,
 				"y": 144,
 				"z": 1
 			},
 			{
-				"id": "skip",
-				"part": "realSkipLoaderSkip",
-				"x": 440,
-				"y": 114,
+				"id": "door",
+				"part": "realSkipLoaderDoor",
+				"x": 164.5,
+				"y": 185.5,
 				"z": 2
+			},
+			{
+				"id": "front-bumper",
+				"part": "realSkipLoaderFrontBumper",
+				"x": 44,
+				"y": 205,
+				"z": 3
+			},
+			{
+				"id": "rear-bumper",
+				"part": "realSkipLoaderRearBumper",
+				"x": 652,
+				"y": 205,
+				"z": 3
+			},
+			{
+				"id": "front-lights",
+				"part": "realSkipLoaderFrontLights",
+				"x": 64,
+				"y": 203,
+				"z": 4
 			},
 			{
 				"id": "wheel-l",
@@ -98,11 +192,10 @@
 			},
 			{
 				"id": "wheel-r",
-				"part": "realSkipLoaderWheel",
+				"part": "realSkipLoaderWheelRear",
 				"x": 510,
 				"y": 216,
-				"z": 4,
-				"flip": true
+				"z": 4
 			}
 		]
 	}

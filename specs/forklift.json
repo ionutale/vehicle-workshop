@@ -9,14 +9,14 @@
 			"id": "realForkliftBody",
 			"role": "shell",
 			"kind": "body",
-			"mask": "M196,252 L196,204 Q196,196 204,194 L214,194 L214,150 Q214,142 222,142 L252,142 L252,172 L330,172 L330,124 Q330,118 338,118 L354,118 Q362,118 362,124 L362,148 L456,148 L456,140 L528,140 Q536,140 536,146 L536,252 L516,252 L516,236 A36,36 0 0 0 444,236 L444,252 Z M96,202 L96,50 Q96,44 102,44 L142,44 Q148,44 148,50 L148,202 Z M148,204 L148,190 L182,190 L182,204 Z M182,204 L196,204 L196,252 L182,252 Z M200,80 L200,62 Q200,56 206,56 L446,56 Q452,56 452,62 L452,80 Z M252,80 L264,80 L264,172 L252,172 Z M420,80 L434,80 L434,148 L420,148 Z M372,56 L372,48 Q372,42 380,42 L396,42 Q404,42 404,48 L404,56 Z M468,140 L468,112 L480,112 L480,140 Z M464,112 Q462,98 474,94 Q484,82 498,88 Q508,94 504,104 Q510,108 504,112 Z",
+			"mask": "M196,252 L196,204 Q196,196 204,194 L214,194 L214,150 Q214,142 222,142 L252,142 L252,172 L330,172 L330,124 Q330,118 338,118 L354,118 Q362,118 362,124 L362,148 L456,148 L456,140 L528,140 Q536,140 536,146 L536,252 L516,252 L516,236 A36,36 0 0 0 444,236 L444,252 Z  M148,204 L148,190 L182,190 L182,204 Z M182,204 L196,204 L196,252 L182,252 Z M200,80 L200,62 Q200,56 206,56 L446,56 Q452,56 452,62 L452,80 Z M252,80 L264,80 L264,172 L252,172 Z M420,80 L434,80 L434,148 L420,148 Z M372,56 L372,48 Q372,42 380,42 L396,42 Q404,42 404,48 L404,56 Z M468,140 L468,112 L480,112 L480,140 Z M464,112 Q462,98 474,94 Q484,82 498,88 Q508,94 504,104 Q510,108 504,112 Z M214,80 L252,80 L252,142 L226,142 Z M512,198 L536,198 L536,238 L512,238 Z M196,200 L220,200 L220,236 L196,236 Z",
 			"bounds": {
-				"x": 96,
-				"y": 42,
-				"w": 440,
-				"h": 210
+				"x": 96.0,
+				"y": 42.0,
+				"w": 440.0,
+				"h": 210.0
 			},
-			"name": "Forklift"
+			"name": "Forklift body"
 		},
 		{
 			"id": "realForkliftWindows",
@@ -24,12 +24,38 @@
 			"kind": "face",
 			"mask": "M214,80 L252,80 L252,142 L226,142 Z",
 			"bounds": {
-				"x": 214,
-				"y": 80,
-				"w": 38,
-				"h": 62
+				"x": 214.0,
+				"y": 80.0,
+				"w": 38.0,
+				"h": 62.0
 			},
-			"name": "Windows"
+			"name": "Windscreen"
+		},
+		{
+			"id": "realForkliftCanopy",
+			"role": "shell",
+			"kind": "detail",
+			"mask": "M200,80 L200,62 Q200,56 206,56 L446,56 Q452,56 452,62 L452,80 Z",
+			"bounds": {
+				"x": 200,
+				"y": 56,
+				"w": 252,
+				"h": 24
+			},
+			"name": "Canopy"
+		},
+		{
+			"id": "realForkliftMast",
+			"role": "trim",
+			"kind": "detail",
+			"mask": "M96,202 L96,50 Q96,44 102,44 L142,44 Q148,44 148,50 L148,202 Z",
+			"bounds": {
+				"x": 96,
+				"y": 44,
+				"w": 52,
+				"h": 158
+			},
+			"name": "Lift mast"
 		},
 		{
 			"id": "realForkliftForks",
@@ -37,15 +63,41 @@
 			"kind": "cargo",
 			"mask": "M74,182 L96,182 L96,252 L74,252 Z M28,236 L74,236 L74,248 L28,248 Z",
 			"bounds": {
-				"x": 28,
-				"y": 182,
-				"w": 68,
-				"h": 70
+				"x": 28.0,
+				"y": 182.0,
+				"w": 68.0,
+				"h": 70.0
 			},
 			"name": "Pallet forks"
 		},
 		{
-			"id": "realForkliftWheel",
+			"id": "realForkliftRearLights",
+			"role": "lamp",
+			"kind": "detail",
+			"mask": "M512,198 L536,198 L536,238 L512,238 Z",
+			"bounds": {
+				"x": 512,
+				"y": 198,
+				"w": 24,
+				"h": 40
+			},
+			"name": "Rear lights"
+		},
+		{
+			"id": "realForkliftFrontLights",
+			"role": "lamp",
+			"kind": "detail",
+			"mask": "M196,200 L220,200 L220,236 L196,236 Z",
+			"bounds": {
+				"x": 196,
+				"y": 200,
+				"w": 24,
+				"h": 36
+			},
+			"name": "Front lights"
+		},
+		{
+			"id": "realForkliftWheelFront",
 			"role": "rubber",
 			"kind": "locomotion",
 			"mask": "M118,236 A32,32 0 1 1 182,236 A32,32 0 1 1 118,236 Z",
@@ -55,7 +107,20 @@
 				"w": 64,
 				"h": 64
 			},
-			"name": "Wheel"
+			"name": "Front wheel"
+		},
+		{
+			"id": "realForkliftWheelRear",
+			"role": "rubber",
+			"kind": "locomotion",
+			"mask": "M448,236 A32,32 0 1 1 512,236 A32,32 0 1 1 448,236 Z",
+			"bounds": {
+				"x": 448,
+				"y": 204,
+				"w": 64,
+				"h": 64
+			},
+			"name": "Rear wheel"
 		}
 	],
 	"vehicle": {
@@ -71,38 +136,66 @@
 			{
 				"id": "body",
 				"part": "realForkliftBody",
-				"x": 316,
-				"y": 147,
+				"x": 316.0,
+				"y": 147.0,
 				"z": 0
 			},
 			{
-				"id": "windows",
+				"id": "windscreen",
 				"part": "realForkliftWindows",
-				"x": 233,
-				"y": 111,
+				"x": 233.0,
+				"y": 111.0,
 				"z": 1
 			},
 			{
-				"id": "forks",
-				"part": "realForkliftForks",
-				"x": 62,
-				"y": 217,
+				"id": "canopy",
+				"part": "realForkliftCanopy",
+				"x": 326.0,
+				"y": 68.0,
 				"z": 2
 			},
 			{
+				"id": "lift-mast",
+				"part": "realForkliftMast",
+				"x": 122.0,
+				"y": 123.0,
+				"z": 3,
+				"cue": true
+			},
+			{
+				"id": "pallet-forks",
+				"part": "realForkliftForks",
+				"x": 62.0,
+				"y": 217.0,
+				"z": 3
+			},
+			{
+				"id": "rear-lights",
+				"part": "realForkliftRearLights",
+				"x": 524.0,
+				"y": 218.0,
+				"z": 3
+			},
+			{
+				"id": "front-lights",
+				"part": "realForkliftFrontLights",
+				"x": 208.0,
+				"y": 218.0,
+				"z": 4
+			},
+			{
 				"id": "wheel-l",
-				"part": "realForkliftWheel",
-				"x": 150,
-				"y": 236,
+				"part": "realForkliftWheelFront",
+				"x": 150.0,
+				"y": 236.0,
 				"z": 4
 			},
 			{
 				"id": "wheel-r",
-				"part": "realForkliftWheel",
-				"x": 480,
-				"y": 236,
-				"z": 4,
-				"flip": true
+				"part": "realForkliftWheelRear",
+				"x": 480.0,
+				"y": 236.0,
+				"z": 4
 			}
 		]
 	}

@@ -1,0 +1,99 @@
+{
+	"id": "box-truck",
+	"name": "Box truck",
+	"module": "realVehicles",
+	"artWidth": 700,
+	"artHeight": 340,
+	"parts": [
+		{
+			"id": "realBoxTruckBody",
+			"role": "shell",
+			"kind": "body",
+			"mask": "M50,270 L50,190 Q50,172 63,162 L85,132 Q92,120 106,120 L190,120 Q200,120 200,130 L200,270 Z M45,252 L50,252 L50,270 L45,270 Z M200,252 L665,252 L665,270 L200,270 Z M68,136 L130,136 L130,210 L68,210 Z M132,136 L200,136 L200,258 L132,258 Z M36,196 L68,196 L68,240 L36,240 Z M32,240 L80,240 L80,264 L32,264 Z M638,246 L680,246 L680,270 L638,270 Z M112,264 A38,38 0 1 1 188,264 A38,38 0 1 1 112,264 Z M522,264 A38,38 0 1 1 598,264 A38,38 0 1 1 522,264 Z",
+			"bounds": { "x": 32, "y": 120, "w": 648, "h": 182 },
+			"name": "Box truck body"
+		},
+		{
+			"id": "realBoxTruckWindscreen",
+			"role": "glass",
+			"kind": "face",
+			"mask": "M68,136 L130,136 L130,210 L68,210 Z",
+			"bounds": { "x": 68, "y": 136, "w": 62, "h": 74 },
+			"name": "Windscreen"
+		},
+		{
+			"id": "realBoxTruckDoor",
+			"role": "trim",
+			"kind": "detail",
+			"mask": "M132,136 L200,136 L200,258 L132,258 Z",
+			"bounds": { "x": 132, "y": 136, "w": 68, "h": 122 },
+			"name": "Door"
+		},
+		{
+			"id": "realBoxTruckFrontBumper",
+			"role": "trim",
+			"kind": "detail",
+			"mask": "M32,240 L80,240 L80,264 L32,264 Z",
+			"bounds": { "x": 32, "y": 240, "w": 48, "h": 24 },
+			"name": "Front bumper"
+		},
+		{
+			"id": "realBoxTruckRearBumper",
+			"role": "trim",
+			"kind": "detail",
+			"mask": "M638,218 L680,218 L680,270 L638,270 Z",
+			"bounds": { "x": 638, "y": 218, "w": 42, "h": 52 },
+			"name": "Rear bumper"
+		},
+		{
+			"id": "realBoxTruckFrontLights",
+			"role": "lamp",
+			"kind": "detail",
+			"mask": "M36,196 L68,196 L68,240 L36,240 Z",
+			"bounds": { "x": 36, "y": 196, "w": 32, "h": 44 },
+			"name": "Front lights"
+		},
+		{
+			"id": "realBoxTruckCargoBox",
+			"role": "trim",
+			"kind": "detail",
+			"mask": "M198,93 L642,93 L642,272 L198,272 Z",
+			"bounds": { "x": 198, "y": 93, "w": 444, "h": 179 },
+			"name": "Box"
+		},
+		{
+			"id": "realBoxTruckWheelFront",
+			"role": "rubber",
+			"kind": "locomotion",
+			"mask": "M112,264 A38,38 0 1 1 188,264 A38,38 0 1 1 112,264 Z",
+			"bounds": { "x": 112, "y": 226, "w": 76, "h": 76 },
+			"name": "Front wheel"
+		},
+		{
+			"id": "realBoxTruckWheelRear",
+			"role": "rubber",
+			"kind": "locomotion",
+			"mask": "M522,264 A38,38 0 1 1 598,264 A38,38 0 1 1 522,264 Z",
+			"bounds": { "x": 522, "y": 226, "w": 76, "h": 76 },
+			"name": "Rear wheel"
+		}
+	],
+	"vehicle": {
+		"width": 700,
+		"height": 340,
+		"groundY": 300,
+		"colors": ["#2C5AA0", "#F4F6FA"],
+		"chassis": "slab(700, 300, 160)",
+		"slots": [
+			{ "id": "body", "part": "realBoxTruckBody", "x": 356, "y": 211, "z": 0 },
+			{ "id": "box", "part": "realBoxTruckCargoBox", "x": 420, "y": 182.5, "z": 1, "cue": true },
+			{ "id": "windscreen", "part": "realBoxTruckWindscreen", "x": 99, "y": 173, "z": 1 },
+			{ "id": "door", "part": "realBoxTruckDoor", "x": 166, "y": 197, "z": 2 },
+			{ "id": "front-bumper", "part": "realBoxTruckFrontBumper", "x": 56, "y": 252, "z": 3 },
+			{ "id": "rear-bumper", "part": "realBoxTruckRearBumper", "x": 659, "y": 244, "z": 3 },
+			{ "id": "front-lights", "part": "realBoxTruckFrontLights", "x": 52, "y": 218, "z": 4 },
+			{ "id": "wheel-l", "part": "realBoxTruckWheelFront", "x": 150, "y": 264, "z": 4 },
+			{ "id": "wheel-r", "part": "realBoxTruckWheelRear", "x": 560, "y": 264, "z": 4 }
+		]
+	}
+}

@@ -1,109 +1,203 @@
 {
-  "id": "hay-baler",
-  "name": "Hay baler",
-  "module": "realHayBaler",
-  "artWidth": 720,
-  "artHeight": 300,
-  "parts": [
-    {
-      "id": "realHayBalerBody",
-      "role": "shell",
-      "kind": "body",
-      "mask": "M58,252 L58,200 Q58,186 72,182 L96,176 L253.3,176 A78,78 0 0 1 407.8,196 L520,200 L538,202 L538,187 Q538,177 545,177 L552,177 Q556,177 556,183 L556,205 Q556,210 562,210 L646,210 L646,187 Q646,185 649,185 L662,185 Q668,185 668,192 L668,199 L676,206 L676,218 L600,222 L460,222 L430,252 Z M635.4,190.1 A45,45 0 0 1 568.6,190.1 L564.8,193.5 L564.8,210 L639.2,210 L639.2,193.5 Z M118,236 A32,32 0 1 1 182,236 A32,32 0 1 1 118,236 Z M508,236 A32,32 0 1 1 572,236 A32,32 0 1 1 508,236 Z",
-      "bounds": {
-        "x": 58,
-        "y": 112,
-        "w": 618,
-        "h": 140
-      },
-      "name": "Hay baler"
-    },
-    {
-      "id": "realHayBalerBale",
-      "role": "trim",
-      "kind": "cargo",
-      "mask": "M639.2,193.5 A50,50 0 1 0 564.8,193.5 L568.6,190.1 A45,45 0 0 0 635.4,190.1 Z",
-      "bounds": {
-        "x": 552,
-        "y": 110,
-        "w": 100,
-        "h": 100
-      },
-      "name": "Round bale"
-    },
-    {
-      "id": "realHayBalerDrawbar",
-      "role": "trim",
-      "kind": "detail",
-      "mask": "M6,246 L58,240 L58,254 L6,258 Z M62,194 Q46,208 42,232 L51,234 Q56,212 68,200 Z",
-      "bounds": {
-        "x": 6,
-        "y": 194,
-        "w": 62,
-        "h": 64
-      },
-      "name": "Drawbar"
-    },
-    {
-      "id": "realHayBalerWheel",
-      "role": "rubber",
-      "kind": "locomotion",
-      "mask": "M118,236 A32,32 0 1 1 182,236 A32,32 0 1 1 118,236 Z",
-      "bounds": {
-        "x": 118,
-        "y": 204,
-        "w": 64,
-        "h": 64
-      },
-      "name": "Wheel"
-    }
-  ],
-  "vehicle": {
-    "width": 720,
-    "height": 300,
-    "groundY": 268,
-    "colors": [
-      "#E9C46A",
-      "#2A9D8F"
-    ],
-    "chassis": "slab(720, 268, 200)",
-    "slots": [
-      {
-        "id": "body",
-        "part": "realHayBalerBody",
-        "x": 367,
-        "y": 182,
-        "z": 0
-      },
-      {
-        "id": "drawbar",
-        "part": "realHayBalerDrawbar",
-        "x": 37,
-        "y": 226,
-        "z": 1
-      },
-      {
-        "id": "bale",
-        "part": "realHayBalerBale",
-        "x": 602,
-        "y": 160,
-        "z": 2
-      },
-      {
-        "id": "wheel-l",
-        "part": "realHayBalerWheel",
-        "x": 150,
-        "y": 236,
-        "z": 4
-      },
-      {
-        "id": "wheel-r",
-        "part": "realHayBalerWheel",
-        "x": 540,
-        "y": 236,
-        "z": 4,
-        "flip": true
-      }
-    ]
-  }
+	"id": "hay-baler",
+	"name": "Hay baler",
+	"module": "realHayBaler",
+	"artWidth": 720,
+	"artHeight": 300,
+	"parts": [
+		{
+			"id": "realHayBalerBody",
+			"role": "shell",
+			"kind": "body",
+			"mask": "M58,252 L58,200 Q58,186 72,182 L96,176 L253.3,176 A78,78 0 0 1 407.8,196 L520,200 L538,202 L538,187 Q538,177 545,177 L552,177 Q556,177 556,183 L556,205 Q556,210 562,210 L646,210 L646,187 Q646,185 649,185 L662,185 Q668,185 668,192 L668,199 L676,206 L676,218 L600,222 L460,222 L430,252 Z M635.4,190.1 A45,45 0 0 1 568.6,190.1 L564.8,193.5 L564.8,210 L639.2,210 L639.2,193.5 Z M118,236 A32,32 0 1 1 182,236 A32,32 0 1 1 118,236 Z M508,236 A32,32 0 1 1 572,236 A32,32 0 1 1 508,236 Z M68,226 A24,24 0 1 1 116,226 A24,24 0 1 1 68,226 Z M410,196 L538,196 L538,250 L432,252 L410,240 Z M538,177 L556,177 L556,217 L538,217 Z M556,210 L646,210 L646,217 L556,217 Z M6,246 L58,240 L58,254 L6,258 Z M62,194 Q46,208 42,232 L51,234 Q56,212 68,200 Z M646,185 L668,185 L668,217 L646,217 Z",
+			"bounds": {
+				"x": 58,
+				"y": 112,
+				"w": 618,
+				"h": 140
+			},
+			"name": "Hay baler"
+		},
+		{
+			"id": "realHayBalerWheelFront",
+			"role": "rubber",
+			"kind": "locomotion",
+			"mask": "M118,236 A32,32 0 1 1 182,236 A32,32 0 1 1 118,236 Z",
+			"bounds": {
+				"x": 118,
+				"y": 204,
+				"w": 64,
+				"h": 64
+			},
+			"name": "Front wheel"
+		},
+		{
+			"id": "realHayBalerWheelRear",
+			"role": "rubber",
+			"kind": "locomotion",
+			"mask": "M508,236 A32,32 0 1 1 572,236 A32,32 0 1 1 508,236 Z",
+			"bounds": {
+				"x": 508,
+				"y": 204,
+				"w": 64,
+				"h": 64
+			},
+			"name": "Rear wheel"
+		},
+		{
+			"id": "realHayBalerBale",
+			"role": "trim",
+			"kind": "cargo",
+			"mask": "M639.2,193.5 A50,50 0 1 0 564.8,193.5 L568.6,190.1 A45,45 0 0 0 635.4,190.1 Z",
+			"bounds": {
+				"x": 552,
+				"y": 110,
+				"w": 100,
+				"h": 100
+			},
+			"name": "Round bale"
+		},
+		{
+			"id": "realHayBalerPickup",
+			"role": "trim",
+			"kind": "face",
+			"mask": "M68,226 A24,24 0 1 1 116,226 A24,24 0 1 1 68,226 Z",
+			"bounds": {
+				"x": 68,
+				"y": 202,
+				"w": 48,
+				"h": 48
+			},
+			"name": "Pickup"
+		},
+		{
+			"id": "realHayBalerChute",
+			"role": "trim",
+			"kind": "detail",
+			"mask": "M410,196 L538,196 L538,250 L432,252 L410,240 Z",
+			"bounds": {
+				"x": 410,
+				"y": 196,
+				"w": 128,
+				"h": 56
+			},
+			"name": "Chute"
+		},
+		{
+			"id": "realHayBalerCradle",
+			"role": "trim",
+			"kind": "detail",
+			"mask": "M538,177 L556,177 L556,217 L538,217 Z M556,210 L646,210 L646,217 L556,217 Z",
+			"bounds": {
+				"x": 538,
+				"y": 177,
+				"w": 108,
+				"h": 40
+			},
+			"name": "Bale cradle"
+		},
+		{
+			"id": "realHayBalerDrawbar",
+			"role": "trim",
+			"kind": "detail",
+			"mask": "M6,246 L58,240 L58,254 L6,258 Z M62,194 Q46,208 42,232 L51,234 Q56,212 68,200 Z",
+			"bounds": {
+				"x": 6,
+				"y": 194,
+				"w": 62,
+				"h": 64
+			},
+			"name": "Drawbar"
+		},
+		{
+			"id": "realHayBalerTailLights",
+			"role": "lamp",
+			"kind": "detail",
+			"mask": "M646,185 L668,185 L668,217 L646,217 Z",
+			"bounds": {
+				"x": 646,
+				"y": 185,
+				"w": 22,
+				"h": 32
+			},
+			"name": "Tail lights"
+		}
+	],
+	"vehicle": {
+		"width": 720,
+		"height": 300,
+		"groundY": 268,
+		"colors": [
+			"#E9C46A",
+			"#2A9D8F"
+		],
+		"chassis": "slab(720, 268, 200)",
+		"slots": [
+			{
+				"id": "body",
+				"part": "realHayBalerBody",
+				"x": 367,
+				"y": 182,
+				"z": 0
+			},
+			{
+				"id": "windscreen",
+				"part": "realHayBalerPickup",
+				"x": 92,
+				"y": 226,
+				"z": 1
+			},
+			{
+				"id": "round-bale",
+				"part": "realHayBalerBale",
+				"x": 602,
+				"y": 160,
+				"z": 1,
+				"cue": true
+			},
+			{
+				"id": "door",
+				"part": "realHayBalerChute",
+				"x": 474,
+				"y": 224,
+				"z": 2
+			},
+			{
+				"id": "front-bumper",
+				"part": "realHayBalerCradle",
+				"x": 592,
+				"y": 197,
+				"z": 3
+			},
+			{
+				"id": "rear-bumper",
+				"part": "realHayBalerDrawbar",
+				"x": 37,
+				"y": 226,
+				"z": 3
+			},
+			{
+				"id": "front-lights",
+				"part": "realHayBalerTailLights",
+				"x": 657,
+				"y": 201,
+				"z": 4
+			},
+			{
+				"id": "wheel-l",
+				"part": "realHayBalerWheelFront",
+				"x": 150,
+				"y": 236,
+				"z": 4
+			},
+			{
+				"id": "wheel-r",
+				"part": "realHayBalerWheelRear",
+				"x": 540,
+				"y": 236,
+				"z": 4,
+				"flip": true
+			}
+		]
+	}
 }

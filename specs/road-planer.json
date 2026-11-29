@@ -9,7 +9,7 @@
 			"id": "realRoadPlanerBody",
 			"role": "shell",
 			"kind": "body",
-			"mask": "M70,214 L70,152 L300,152 L152,118 L92,118 L92,74 L104,62 L152,62 L368,152 L540,152 L558,96 L694,96 Q718,96 718,120 L718,214 L630,214 A31,31 0 0 0 570,214 L210,214 A31,31 0 0 0 150,214 L70,214 Z M230,152 L254,152 L210,131.3 L186,125.8 Z M640,96 L640,84 Q640,78 646,78 L658,78 Q664,78 664,84 L664,96 Z M510,152 L510,124 Q510,118 516,118 L524,118 Q530,118 530,124 L530,152 Z",
+			"mask": "M70,214 L70,152 L300,152 L152,118 L92,118 L92,74 L104,62 L152,62 L368,152 L540,152 L558,96 L694,96 Q718,96 718,120 L718,214 L630,214 A31,31 0 0 0 570,214 L210,214 A31,31 0 0 0 150,214 L70,214 Z M230,152 L254,152 L210,131.3 L186,125.8 Z M640,96 L640,84 Q640,78 646,78 L658,78 Q664,78 664,84 L664,96 Z M510,152 L510,124 Q510,118 516,118 L524,118 Q530,118 530,124 L530,152 Z M292,190 L528,190 L534,200 L534,246 Q534,252 528,252 L292,252 Q286,252 286,246 L286,200 Z M546,148 L560,104 L594,104 L594,148 Z M602,150 L702,150 L702,184 L602,184 Z M62,190 L88,190 L88,214 L62,214 Z M636,190 L718,190 L718,214 L636,214 Z M72,178 A12,12 0 1 1 96,178 A12,12 0 1 1 72,178 Z",
 			"bounds": {
 				"x": 70,
 				"y": 62,
@@ -19,17 +19,30 @@
 			"name": "Road planer"
 		},
 		{
-			"id": "realRoadPlanerWindows",
-			"role": "glass",
-			"kind": "face",
-			"mask": "M546,148 L560,104 L594,104 L594,148 Z M604,104 L692,104 Q700,104 700,112 L700,138 Q700,146 692,146 L604,146 Z",
+			"id": "realRoadPlanerWheelFront",
+			"role": "rubber",
+			"kind": "locomotion",
+			"mask": "M150,222 A30,30 0 1 1 210,222 A30,30 0 1 1 150,222 Z",
 			"bounds": {
-				"x": 546,
-				"y": 104,
-				"w": 154,
-				"h": 44
+				"x": 150,
+				"y": 192,
+				"w": 60,
+				"h": 60
 			},
-			"name": "Windows"
+			"name": "Front wheel"
+		},
+		{
+			"id": "realRoadPlanerWheelRear",
+			"role": "rubber",
+			"kind": "locomotion",
+			"mask": "M570,222 A30,30 0 1 1 630,222 A30,30 0 1 1 570,222 Z",
+			"bounds": {
+				"x": 570,
+				"y": 192,
+				"w": 60,
+				"h": 60
+			},
+			"name": "Rear wheel"
 		},
 		{
 			"id": "realRoadPlanerDrum",
@@ -45,17 +58,69 @@
 			"name": "Cutting drum"
 		},
 		{
-			"id": "realRoadPlanerWheel",
-			"role": "rubber",
-			"kind": "locomotion",
-			"mask": "M150,222 A30,30 0 1 1 210,222 A30,30 0 1 1 150,222 Z",
+			"id": "realRoadPlanerWindscreen",
+			"role": "glass",
+			"kind": "face",
+			"mask": "M546,148 L560,104 L594,104 L594,148 Z",
 			"bounds": {
-				"x": 150,
-				"y": 192,
-				"w": 60,
-				"h": 60
+				"x": 546,
+				"y": 104,
+				"w": 48,
+				"h": 44
 			},
-			"name": "Wheel"
+			"name": "Windscreen"
+		},
+		{
+			"id": "realRoadPlanerDoor",
+			"role": "trim",
+			"kind": "detail",
+			"mask": "M602,150 L702,150 L702,184 L602,184 Z",
+			"bounds": {
+				"x": 602,
+				"y": 150,
+				"w": 100,
+				"h": 34
+			},
+			"name": "Door"
+		},
+		{
+			"id": "realRoadPlanerFrontBumper",
+			"role": "trim",
+			"kind": "detail",
+			"mask": "M62,190 L88,190 L88,214 L62,214 Z",
+			"bounds": {
+				"x": 62,
+				"y": 190,
+				"w": 26,
+				"h": 24
+			},
+			"name": "Front bumper"
+		},
+		{
+			"id": "realRoadPlanerRearBumper",
+			"role": "trim",
+			"kind": "detail",
+			"mask": "M636,190 L718,190 L718,214 L636,214 Z",
+			"bounds": {
+				"x": 636,
+				"y": 190,
+				"w": 82,
+				"h": 24
+			},
+			"name": "Rear bumper"
+		},
+		{
+			"id": "realRoadPlanerFrontLights",
+			"role": "lamp",
+			"kind": "detail",
+			"mask": "M72,178 A12,12 0 1 1 96,178 A12,12 0 1 1 72,178 Z",
+			"bounds": {
+				"x": 72,
+				"y": 166,
+				"w": 24,
+				"h": 24
+			},
+			"name": "Front lights"
 		}
 	],
 	"vehicle": {
@@ -71,38 +136,66 @@
 			{
 				"id": "body",
 				"part": "realRoadPlanerBody",
-				"x": 394,
-				"y": 138,
+				"x": 394.0,
+				"y": 138.0,
 				"z": 0
 			},
 			{
-				"id": "windows",
-				"part": "realRoadPlanerWindows",
-				"x": 623,
-				"y": 126,
-				"z": 1
-			},
-			{
-				"id": "drum",
-				"part": "realRoadPlanerDrum",
-				"x": 410,
-				"y": 221,
-				"z": 2
-			},
-			{
-				"id": "wheel-l",
-				"part": "realRoadPlanerWheel",
-				"x": 180,
-				"y": 222,
+				"id": "wheel-front",
+				"part": "realRoadPlanerWheelFront",
+				"x": 180.0,
+				"y": 222.0,
 				"z": 4
 			},
 			{
-				"id": "wheel-r",
-				"part": "realRoadPlanerWheel",
-				"x": 600,
-				"y": 222,
-				"z": 4,
-				"flip": true
+				"id": "wheel-rear",
+				"part": "realRoadPlanerWheelRear",
+				"x": 600.0,
+				"y": 222.0,
+				"z": 4
+			},
+			{
+				"id": "cutting-drum",
+				"part": "realRoadPlanerDrum",
+				"x": 410.0,
+				"y": 221.0,
+				"z": 2,
+				"cue": true
+			},
+			{
+				"id": "windscreen",
+				"part": "realRoadPlanerWindscreen",
+				"x": 570.0,
+				"y": 126.0,
+				"z": 1
+			},
+			{
+				"id": "door",
+				"part": "realRoadPlanerDoor",
+				"x": 652.0,
+				"y": 167.0,
+				"z": 2
+			},
+			{
+				"id": "front-bumper",
+				"part": "realRoadPlanerFrontBumper",
+				"x": 75.0,
+				"y": 202.0,
+				"z": 3
+			},
+			{
+				"id": "rear-bumper",
+				"part": "realRoadPlanerRearBumper",
+				"x": 677.0,
+				"y": 202.0,
+				"z": 3
+			},
+			{
+				"id": "front-lights",
+				"part": "realRoadPlanerFrontLights",
+				"x": 84.0,
+				"y": 178.0,
+				"z": 4
 			}
 		]
 	}

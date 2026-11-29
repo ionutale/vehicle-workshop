@@ -9,101 +9,91 @@
 			"id": "realLogTruckBody",
 			"role": "shell",
 			"kind": "body",
-			"mask": "M46,252 L46,142 Q46,120 58,110 L72,100 Q80,92 94,92 L212,92 Q224,92 224,104 L224,252 Z M224,246 L782,246 L782,264 L54,264 L54,252 L224,252 Z M230,186 L782,186 L782,246 L230,246 Z M226,60 L258,60 L258,186 L226,186 Z M260,186 L260,86 L292,86 L292,64 L714,64 L714,86 L778,86 L778,186 Z M16,98 L46,98 L46,128 L16,128 Z M28,230 L46,230 L46,258 L28,258 Z M182,252 L200,252 L200,268 L182,268 Z M670,264 L688,264 L688,268 L670,268 Z M181,72 L203,72 L203,92 L181,92 Z",
-			"bounds": {
-				"x": 16,
-				"y": 60,
-				"w": 766,
-				"h": 208
-			},
-			"name": "Log truck"
+			"mask": "M46,252 L46,142 Q46,120 58,110 L72,100 Q80,92 94,92 L212,92 Q224,92 224,104 L224,252 Z M224,246 L782,246 L782,264 L54,264 L54,252 L224,252 Z M230,186 L782,186 L782,246 L230,246 Z M226,60 L258,60 L258,186 L226,186 Z M260,186 L260,86 L292,86 L292,64 L714,64 L714,86 L778,86 L778,186 Z M16,98 L46,98 L46,128 L16,128 Z M28,230 L46,230 L46,258 L28,258 Z M670,264 L688,264 L688,268 L670,268 Z M181,72 L203,72 L203,92 L181,92 Z M56,128 Q56,114 64,112 L128,112 Q134,112 134,118 L134,178 Q134,184 128,184 L62,184 Q56,184 56,178 Z M146,114 L204,114 Q212,114 212,122 L212,152 Q212,158 206,158 L146,158 Q140,158 140,152 L140,120 Q140,114 146,114 Z M142,164 L218,164 L218,246 L142,246 Z M40,200 L68,200 L68,228 L40,228 Z M24,228 L74,228 L74,262 L24,262 Z M752,242 L784,242 L784,268 L752,268 Z",
+			"bounds": { "x": 16, "y": 60, "w": 768, "h": 208 },
+			"name": "Log truck body"
 		},
 		{
-			"id": "realLogTruckWindows",
+			"id": "realLogTruckWindscreen",
 			"role": "glass",
 			"kind": "face",
 			"mask": "M56,128 Q56,114 64,112 L128,112 Q134,112 134,118 L134,178 Q134,184 128,184 L62,184 Q56,184 56,178 Z M146,114 L204,114 Q212,114 212,122 L212,152 Q212,158 206,158 L146,158 Q140,158 140,152 L140,120 Q140,114 146,114 Z",
-			"bounds": {
-				"x": 56,
-				"y": 112,
-				"w": 156,
-				"h": 72
-			},
-			"name": "Windows"
+			"bounds": { "x": 56, "y": 112, "w": 156, "h": 72 },
+			"name": "Windscreen"
 		},
 		{
 			"id": "realLogTruckDoor",
 			"role": "trim",
 			"kind": "detail",
 			"mask": "M142,164 L218,164 L218,246 L142,246 Z",
-			"bounds": {
-				"x": 142,
-				"y": 164,
-				"w": 76,
-				"h": 82
-			},
+			"bounds": { "x": 142, "y": 164, "w": 76, "h": 82 },
 			"name": "Door"
 		},
 		{
-			"id": "realLogTruckWheel",
+			"id": "realLogTruckFrontBumper",
+			"role": "trim",
+			"kind": "detail",
+			"mask": "M24,228 L74,228 L74,262 L24,262 Z",
+			"bounds": { "x": 24, "y": 228, "w": 50, "h": 34 },
+			"name": "Front bumper"
+		},
+		{
+			"id": "realLogTruckRearBumper",
+			"role": "trim",
+			"kind": "detail",
+			"mask": "M752,242 L784,242 L784,268 L752,268 Z",
+			"bounds": { "x": 752, "y": 242, "w": 32, "h": 26 },
+			"name": "Rear bumper"
+		},
+		{
+			"id": "realLogTruckFrontLights",
+			"role": "lamp",
+			"kind": "detail",
+			"mask": "M40,200 L68,200 L68,228 L40,228 Z",
+			"bounds": { "x": 40, "y": 200, "w": 28, "h": 28 },
+			"name": "Front lights"
+		},
+		{
+			"id": "realLogTruckLogStack",
+			"role": "trim",
+			"kind": "detail",
+			"mask": "M260,186 L260,86 L292,86 L292,64 L714,64 L714,86 L778,86 L778,186 Z",
+			"bounds": { "x": 260, "y": 64, "w": 518, "h": 122 },
+			"name": "Log stack"
+		},
+		{
+			"id": "realLogTruckWheelFront",
 			"role": "rubber",
 			"kind": "locomotion",
 			"mask": "M114,236 A36,36 0 1 1 186,236 A36,36 0 1 1 114,236 Z",
-			"bounds": {
-				"x": 114,
-				"y": 200,
-				"w": 72,
-				"h": 72
-			},
-			"name": "Wheel"
+			"bounds": { "x": 114, "y": 200, "w": 72, "h": 72 },
+			"name": "Front wheel"
+		},
+		{
+			"id": "realLogTruckWheelRear",
+			"role": "rubber",
+			"kind": "locomotion",
+			"mask": "M604,236 A36,36 0 1 1 676,236 A36,36 0 1 1 604,236 Z",
+			"bounds": { "x": 604, "y": 200, "w": 72, "h": 72 },
+			"name": "Rear wheel"
 		}
 	],
 	"vehicle": {
 		"width": 800,
 		"height": 380,
 		"groundY": 272,
-		"colors": [
-			"#8B5E34",
-			"#6B4226"
-		],
+		"colors": ["#8B5E34", "#6B4226"],
 		"chassis": "slabPath(800, 272, 200)",
 		"slots": [
-			{
-				"id": "body",
-				"part": "realLogTruckBody",
-				"x": 399,
-				"y": 164,
-				"z": 0
-			},
-			{
-				"id": "windows",
-				"part": "realLogTruckWindows",
-				"x": 134,
-				"y": 148,
-				"z": 1
-			},
-			{
-				"id": "door",
-				"part": "realLogTruckDoor",
-				"x": 180,
-				"y": 205,
-				"z": 2
-			},
-			{
-				"id": "wheel-l",
-				"part": "realLogTruckWheel",
-				"x": 150,
-				"y": 236,
-				"z": 4
-			},
-			{
-				"id": "wheel-r",
-				"part": "realLogTruckWheel",
-				"x": 640,
-				"y": 236,
-				"z": 4,
-				"flip": true
-			}
+			{ "id": "body", "part": "realLogTruckBody", "x": 400, "y": 164, "z": 0 },
+			{ "id": "log-stack", "part": "realLogTruckLogStack", "x": 519, "y": 125, "z": 1, "cue": true },
+			{ "id": "windscreen", "part": "realLogTruckWindscreen", "x": 134, "y": 148, "z": 1 },
+			{ "id": "door", "part": "realLogTruckDoor", "x": 180, "y": 205, "z": 2 },
+			{ "id": "front-bumper", "part": "realLogTruckFrontBumper", "x": 49, "y": 245, "z": 3 },
+			{ "id": "rear-bumper", "part": "realLogTruckRearBumper", "x": 768, "y": 255, "z": 3 },
+			{ "id": "front-lights", "part": "realLogTruckFrontLights", "x": 54, "y": 214, "z": 4 },
+			{ "id": "wheel-l", "part": "realLogTruckWheelFront", "x": 150, "y": 236, "z": 4 },
+			{ "id": "wheel-r", "part": "realLogTruckWheelRear", "x": 640, "y": 236, "z": 4 }
 		]
 	}
 }

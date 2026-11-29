@@ -9,47 +9,194 @@
 			"id": "realPoliceCarBody",
 			"role": "shell",
 			"kind": "body",
-			"mask": "M48,252 L48,212 Q48,200 58,198 L188,186 L196,185 L272,126 Q276,122 286,122 L390,122 Q400,122 404,128 L456,180 Q462,186 472,186 L588,186 Q606,186 606,200 L606,252 Z M292,115 L384,115 L384,122 L292,122 Z M294,100 L382,100 L382,115 L294,115 Z M12,206 L32,206 L32,252 L12,252 Z M32,236 L48,236 L48,254 L32,254 Z M36,200 L48,200 L48,222 L36,222 Z M606,240 L622,240 L622,256 L606,256 Z M196,152 L212,152 L212,170 L196,170 Z M552,136 L590,136 L590,186 L552,186 Z",
-			"bounds": { "x": 12, "y": 100, "w": 610, "h": 156 },
+			"mask": "M48,252 L48,212 Q48,200 58,198 L188,186 L196,185 L272,126 Q276,122 286,122 L390,122 Q400,122 404,128 L456,180 Q462,186 472,186 L588,186 Q606,186 606,200 L606,252 Z M292,115 L384,115 L384,122 L292,122 Z M294,100 L382,100 L382,115 L294,115 Z M12,206 L32,206 L32,252 L12,252 Z M32,236 L48,236 L48,254 L32,254 Z M36,200 L48,200 L48,222 L36,222 Z M606,240 L622,240 L622,256 L606,256 Z M196,152 L212,152 L212,170 L196,170 Z M552,136 L590,136 L590,186 L552,186 Z M214,172 L276,132 L296,141 L234,178 Z M311,136 L357,136 Q362,136 362,141 L362,165 Q362,170 357,170 L311,170 Q306,170 306,165 L306,141 Q306,136 311,136 Z M378,136 L400,136 L432,170 L378,170 Z M238,182 L374,182 L374,246 L238,246 Z M292,98 L384,98 L384,124 L292,124 Z M602,234 L626,234 L626,260 L602,260 Z M48,200 L76,200 L76,236 L48,236 Z M108,240 A32,32 0 1 1 172,240 A32,32 0 1 1 108,240 Z M468,240 A32,32 0 1 1 532,240 A32,32 0 1 1 468,240 Z",
+			"bounds": {
+				"x": 12,
+				"y": 98,
+				"w": 614,
+				"h": 162
+			},
 			"name": "Police car"
+		},
+		{
+			"id": "realPoliceCarLightBar",
+			"role": "lamp",
+			"kind": "detail",
+			"mask": "M292,98 L384,98 L384,124 L292,124 Z",
+			"bounds": {
+				"x": 292,
+				"y": 98,
+				"w": 92,
+				"h": 26
+			},
+			"name": "Light bar"
 		},
 		{
 			"id": "realPoliceCarWindows",
 			"role": "glass",
 			"kind": "face",
 			"mask": "M214,172 L276,132 L296,141 L234,178 Z M311,136 L357,136 Q362,136 362,141 L362,165 Q362,170 357,170 L311,170 Q306,170 306,165 L306,141 Q306,136 311,136 Z M378,136 L400,136 L432,170 L378,170 Z",
-			"bounds": { "x": 214, "y": 132, "w": 218, "h": 46 },
-			"name": "Windows"
+			"bounds": {
+				"x": 214,
+				"y": 132,
+				"w": 218,
+				"h": 46
+			},
+			"name": "Windscreen"
 		},
 		{
 			"id": "realPoliceCarDoor",
 			"role": "trim",
 			"kind": "detail",
 			"mask": "M238,182 L374,182 L374,246 L238,246 Z",
-			"bounds": { "x": 238, "y": 182, "w": 136, "h": 64 },
-			"name": "Front door"
+			"bounds": {
+				"x": 238,
+				"y": 182,
+				"w": 136,
+				"h": 64
+			},
+			"name": "Door"
 		},
 		{
-			"id": "realPoliceCarWheel",
+			"id": "realPoliceCarFrontBumper",
+			"role": "trim",
+			"kind": "detail",
+			"mask": "M10,204 L48,204 L48,256 L10,256 Z",
+			"bounds": {
+				"x": 10,
+				"y": 204,
+				"w": 38,
+				"h": 52
+			},
+			"name": "Front bumper"
+		},
+		{
+			"id": "realPoliceCarRearBumper",
+			"role": "trim",
+			"kind": "detail",
+			"mask": "M602,234 L626,234 L626,260 L602,260 Z",
+			"bounds": {
+				"x": 602,
+				"y": 234,
+				"w": 24,
+				"h": 26
+			},
+			"name": "Rear bumper"
+		},
+		{
+			"id": "realPoliceCarFrontLights",
+			"role": "lamp",
+			"kind": "detail",
+			"mask": "M48,200 L76,200 L76,236 L48,236 Z",
+			"bounds": {
+				"x": 48,
+				"y": 200,
+				"w": 28,
+				"h": 36
+			},
+			"name": "Front lights"
+		},
+		{
+			"id": "realPoliceCarWheelFront",
 			"role": "rubber",
 			"kind": "locomotion",
 			"mask": "M108,240 A32,32 0 1 1 172,240 A32,32 0 1 1 108,240 Z",
-			"bounds": { "x": 108, "y": 208, "w": 64, "h": 64 },
-			"name": "Wheel"
+			"bounds": {
+				"x": 108,
+				"y": 208,
+				"w": 64,
+				"h": 64
+			},
+			"name": "Front wheel"
+		},
+		{
+			"id": "realPoliceCarWheelRear",
+			"role": "rubber",
+			"kind": "locomotion",
+			"mask": "M468,240 A32,32 0 1 1 532,240 A32,32 0 1 1 468,240 Z",
+			"bounds": {
+				"x": 468,
+				"y": 208,
+				"w": 64,
+				"h": 64
+			},
+			"name": "Rear wheel"
 		}
 	],
 	"vehicle": {
 		"width": 660,
 		"height": 300,
 		"groundY": 272,
-		"colors": ["#F4F6FA", "#2C5AA0"],
+		"colors": [
+			"#F4F6FA",
+			"#2C5AA0"
+		],
 		"chassis": "slabPath(660, 272, 140)",
 		"slots": [
-			{ "id": "body", "part": "realPoliceCarBody", "x": 317, "y": 178, "z": 0 },
-			{ "id": "windows", "part": "realPoliceCarWindows", "x": 323, "y": 155, "z": 1 },
-			{ "id": "door", "part": "realPoliceCarDoor", "x": 306, "y": 214, "z": 2 },
-			{ "id": "wheel-l", "part": "realPoliceCarWheel", "x": 140, "y": 240, "z": 4 },
-			{ "id": "wheel-r", "part": "realPoliceCarWheel", "x": 500, "y": 240, "z": 4, "flip": true }
+			{
+				"id": "body",
+				"part": "realPoliceCarBody",
+				"x": 319,
+				"y": 179,
+				"z": 0
+			},
+			{
+				"id": "light-bar",
+				"part": "realPoliceCarLightBar",
+				"x": 338,
+				"y": 111,
+				"z": 1,
+				"cue": true
+			},
+			{
+				"id": "windscreen",
+				"part": "realPoliceCarWindows",
+				"x": 323,
+				"y": 155,
+				"z": 1
+			},
+			{
+				"id": "door",
+				"part": "realPoliceCarDoor",
+				"x": 306,
+				"y": 214,
+				"z": 2
+			},
+			{
+				"id": "front-bumper",
+				"part": "realPoliceCarFrontBumper",
+				"x": 29,
+				"y": 230,
+				"z": 3
+			},
+			{
+				"id": "rear-bumper",
+				"part": "realPoliceCarRearBumper",
+				"x": 614,
+				"y": 247,
+				"z": 3
+			},
+			{
+				"id": "front-lights",
+				"part": "realPoliceCarFrontLights",
+				"x": 62,
+				"y": 218,
+				"z": 4
+			},
+			{
+				"id": "wheel-l",
+				"part": "realPoliceCarWheelFront",
+				"x": 140,
+				"y": 240,
+				"z": 4
+			},
+			{
+				"id": "wheel-r",
+				"part": "realPoliceCarWheelRear",
+				"x": 500,
+				"y": 240,
+				"z": 4
+			}
 		]
 	}
 }

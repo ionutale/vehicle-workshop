@@ -1,0 +1,202 @@
+{
+	"id": "digger",
+	"name": "Digger",
+	"module": "realVehicles",
+	"artWidth": 700,
+	"artHeight": 360,
+	"parts": [
+		{
+			"id": "realDiggerHouse",
+			"role": "shell",
+			"kind": "body",
+			"mask": "M65,242 L65,160 L115,160 L115,132 Q115,112 132,108 L194,100 Q214,98 214,116 L214,238 L385,238 L385,242 Z M122,118 L176,118 L176,170 L122,170 Z M182,118 L209,118 L209,162 L182,162 Z M65,184 L99,184 L99,242 L65,242 Z M228,168 L385,168 L385,234 L228,234 Z",
+			"bounds": {
+				"x": 65.0,
+				"y": 100.0,
+				"w": 320.0,
+				"h": 142.0
+			},
+			"name": "Digger body"
+		},
+		{
+			"id": "realDiggerTracks",
+			"role": "rubber",
+			"kind": "locomotion",
+			"mask": "M55,255 Q55,238 82,238 L388,238 Q415,238 415,255 L415,310 Q415,327 388,327 L82,327 Q55,327 55,310 Z",
+			"bounds": {
+				"x": 50.0,
+				"y": 234.0,
+				"w": 372.0,
+				"h": 98.0
+			},
+			"name": "Track"
+		},
+		{
+			"id": "realDiggerBucket",
+			"role": "trim",
+			"kind": "cargo",
+			"mask": "M535,238 L594,230 Q610,230 612,245 L610,265 Q607,286 588,291 L540,278 Z",
+			"bounds": {
+				"x": 531.0,
+				"y": 226.0,
+				"w": 86.0,
+				"h": 70.0
+			},
+			"name": "Bucket"
+		},
+		{
+			"id": "realDiggerWindscreen",
+			"role": "glass",
+			"kind": "face",
+			"mask": "M122,118 L176,118 L176,170 L122,170 Z M182,118 L209,118 L209,162 L182,162 Z",
+			"bounds": {
+				"x": 122,
+				"y": 118,
+				"w": 87,
+				"h": 52
+			},
+			"name": "Windscreen"
+		},
+		{
+			"id": "realDiggerCounterweight",
+			"role": "trim",
+			"kind": "detail",
+			"mask": "M65,184 L99,184 L99,242 L65,242 Z",
+			"bounds": {
+				"x": 65,
+				"y": 184,
+				"w": 34,
+				"h": 58
+			},
+			"name": "Counterweight"
+		},
+		{
+			"id": "realDiggerEngineCover",
+			"role": "trim",
+			"kind": "detail",
+			"mask": "M228,168 L385,168 L385,234 L228,234 Z",
+			"bounds": {
+				"x": 228,
+				"y": 168,
+				"w": 157,
+				"h": 66
+			},
+			"name": "Engine cover"
+		},
+		{
+			"id": "realDiggerBoom",
+			"role": "trim",
+			"kind": "connector",
+			"mask": "M280,184 L452,90 L500,108 L586,252 L532,264 L286,218 Z",
+			"bounds": {
+				"x": 276.0,
+				"y": 88.0,
+				"w": 316.0,
+				"h": 182.0
+			},
+			"name": "Boom"
+		},
+		{
+			"id": "realDiggerExhaust",
+			"role": "trim",
+			"kind": "detail",
+			"mask": "M353,134 L377,134 L377,170 L353,170 Z",
+			"bounds": {
+				"x": 353,
+				"y": 134,
+				"w": 24,
+				"h": 36
+			},
+			"name": "Exhaust stack"
+		},
+		{
+			"id": "realDiggerBeacon",
+			"role": "lamp",
+			"kind": "detail",
+			"mask": "M189,80 L213,80 L213,104 L189,104 Z",
+			"bounds": {
+				"x": 189,
+				"y": 80,
+				"w": 24,
+				"h": 24
+			},
+			"name": "Beacon"
+		}
+	],
+	"vehicle": {
+		"width": 700,
+		"height": 360,
+		"groundY": 325,
+		"colors": [
+			"#F4A261",
+			"#D9773A"
+		],
+		"chassis": "M60,180 Q60,160 86,160 L300,160 L330,180 L330,210 L60,210 Z",
+		"slots": [
+			{
+				"id": "body",
+				"part": "realDiggerHouse",
+				"x": 225.0,
+				"y": 171.0,
+				"z": 0
+			},
+			{
+				"id": "track",
+				"part": "realDiggerTracks",
+				"x": 236.0,
+				"y": 283.0,
+				"z": 4
+			},
+			{
+				"id": "bucket",
+				"part": "realDiggerBucket",
+				"x": 574.0,
+				"y": 261.0,
+				"z": 3,
+				"cue": true
+			},
+			{
+				"id": "windscreen",
+				"part": "realDiggerWindscreen",
+				"x": 165.5,
+				"y": 144.0,
+				"z": 1
+			},
+			{
+				"id": "counterweight",
+				"part": "realDiggerCounterweight",
+				"x": 82.0,
+				"y": 213.0,
+				"z": 2
+			},
+			{
+				"id": "engine-cover",
+				"part": "realDiggerEngineCover",
+				"x": 306.5,
+				"y": 201.0,
+				"z": 2
+			},
+			{
+				"id": "boom",
+				"part": "realDiggerBoom",
+				"x": 434.0,
+				"y": 179.0,
+				"z": 3
+			},
+			{
+				"id": "exhaust",
+				"part": "realDiggerExhaust",
+				"x": 365.0,
+				"y": 152.0,
+				"z": 3
+			},
+			{
+				"id": "beacon",
+				"part": "realDiggerBeacon",
+				"x": 201.0,
+				"y": 92.0,
+				"z": 4
+			}
+		]
+	}
+}

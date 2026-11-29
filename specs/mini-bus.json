@@ -1,0 +1,190 @@
+{
+	"id": "mini-bus",
+	"name": "Mini bus",
+	"module": "realMiniBus",
+	"artWidth": 640,
+	"artHeight": 300,
+	"parts": [
+		{
+			"id": "realMiniBusBody",
+			"role": "shell",
+			"kind": "body",
+			"mask": "M55,235 Q40,235 40,218 L40,125 Q40,100 65,100 L575,100 Q600,100 600,125 L600,218 Q600,235 585,235 Z M600,112 L623,112 L623,124 L600,124 Z M30,208 L40,208 L40,226 L30,226 Z M540,96 L592,96 L592,116 L540,116 Z M540,116 L592,116 L592,180 L540,180 Z M500,118 L535,118 L535,226 L500,226 Z M596,216 L620,216 L620,240 L596,240 Z M30,226 L54,226 L54,250 L30,250 Z M584,190 L608,190 L608,214 L584,214 Z",
+			"bounds": {
+				"x": 30,
+				"y": 96,
+				"w": 593,
+				"h": 154
+			},
+			"name": "Mini bus"
+		},
+		{
+			"id": "realMiniBusDestination",
+			"role": "trim",
+			"kind": "detail",
+			"mask": "M540,96 L592,96 L592,116 L540,116 Z",
+			"bounds": {
+				"x": 540,
+				"y": 96,
+				"w": 52,
+				"h": 20
+			},
+			"name": "Destination board"
+		},
+		{
+			"id": "realMiniBusWindscreen",
+			"role": "glass",
+			"kind": "face",
+			"mask": "M540,116 L592,116 L592,180 L540,180 Z",
+			"bounds": {
+				"x": 540,
+				"y": 116,
+				"w": 52,
+				"h": 64
+			},
+			"name": "Windscreen"
+		},
+		{
+			"id": "realMiniBusDoor",
+			"role": "trim",
+			"kind": "detail",
+			"mask": "M500,118 L535,118 L535,226 L500,226 Z",
+			"bounds": {
+				"x": 500,
+				"y": 118,
+				"w": 35,
+				"h": 108
+			},
+			"name": "Door"
+		},
+		{
+			"id": "realMiniBusFrontBumper",
+			"role": "trim",
+			"kind": "detail",
+			"mask": "M596,216 L620,216 L620,240 L596,240 Z",
+			"bounds": {
+				"x": 596,
+				"y": 216,
+				"w": 24,
+				"h": 24
+			},
+			"name": "Front bumper"
+		},
+		{
+			"id": "realMiniBusRearBumper",
+			"role": "trim",
+			"kind": "detail",
+			"mask": "M30,226 L54,226 L54,250 L30,250 Z",
+			"bounds": {
+				"x": 30,
+				"y": 226,
+				"w": 24,
+				"h": 24
+			},
+			"name": "Rear bumper"
+		},
+		{
+			"id": "realMiniBusFrontLights",
+			"role": "lamp",
+			"kind": "detail",
+			"mask": "M584,190 L608,190 L608,214 L584,214 Z",
+			"bounds": {
+				"x": 584,
+				"y": 190,
+				"w": 24,
+				"h": 24
+			},
+			"name": "Front lights"
+		},
+		{
+			"id": "realMiniBusWheel",
+			"role": "rubber",
+			"kind": "locomotion",
+			"mask": "M106,228 A34,34 0 1 1 174,228 A34,34 0 1 1 106,228 Z",
+			"bounds": {
+				"x": 106,
+				"y": 194,
+				"w": 68,
+				"h": 68
+			},
+			"name": "Wheel"
+		}
+	],
+	"vehicle": {
+		"width": 640,
+		"height": 300,
+		"groundY": 265,
+		"colors": [
+			"#8AC6D1",
+			"#1D3557"
+		],
+		"chassis": "slabPath(640, 265, 160)",
+		"slots": [
+			{
+				"id": "body",
+				"part": "realMiniBusBody",
+				"x": 326.5,
+				"y": 173.0,
+				"z": 0
+			},
+			{
+				"id": "wheel-l",
+				"part": "realMiniBusWheel",
+				"x": 140,
+				"y": 228,
+				"z": 4
+			},
+			{
+				"id": "wheel-r",
+				"part": "realMiniBusWheel",
+				"x": 500,
+				"y": 228,
+				"z": 4,
+				"flip": true
+			},
+			{
+				"id": "special",
+				"part": "realMiniBusDestination",
+				"x": 566.0,
+				"y": 106.0,
+				"z": 1,
+				"cue": true
+			},
+			{
+				"id": "windscreen",
+				"part": "realMiniBusWindscreen",
+				"x": 566.0,
+				"y": 148.0,
+				"z": 1
+			},
+			{
+				"id": "door",
+				"part": "realMiniBusDoor",
+				"x": 517.5,
+				"y": 172.0,
+				"z": 2
+			},
+			{
+				"id": "front-bumper",
+				"part": "realMiniBusFrontBumper",
+				"x": 608.0,
+				"y": 228.0,
+				"z": 3
+			},
+			{
+				"id": "rear-bumper",
+				"part": "realMiniBusRearBumper",
+				"x": 42.0,
+				"y": 238.0,
+				"z": 3
+			},
+			{
+				"id": "front-lights",
+				"part": "realMiniBusFrontLights",
+				"x": 596.0,
+				"y": 202.0,
+				"z": 4
+			}
+		]
+	}
+}

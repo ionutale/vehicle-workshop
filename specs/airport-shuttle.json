@@ -1,0 +1,202 @@
+{
+	"id": "airport-shuttle",
+	"name": "Airport shuttle bus",
+	"module": "realAirportShuttle",
+	"artWidth": 760,
+	"artHeight": 320,
+	"parts": [
+		{
+			"id": "realAirportShuttleBody",
+			"role": "shell",
+			"kind": "body",
+			"mask": "M70,240 L70,108 Q70,90 92,90 L640,90 Q658,90 666,102 L706,162 Q712,172 712,184 L712,214 Q712,240 694,240 Z M300,82 L382,82 L382,90 L300,90 Z M470,78 L562,78 L562,90 L470,90 Z M700,138 L732,138 L732,152 L700,152 Z M712,224 L718,224 L718,238 L712,238 Z M54,228 L70,228 L70,240 L54,240 Z M100,116 L544,116 L544,176 L100,176 Z M668,104 L694,104 L708,166 L682,172 Z M556,116 L608,116 L608,236 L556,236 Z M466,74 L566,74 L566,96 L466,96 Z M694,218 L724,218 L724,246 L694,246 Z M48,222 L76,222 L76,250 L48,250 Z M692,190 L724,190 L724,216 L692,216 Z M606,228 A34,34 0 1 1 674,228 A34,34 0 1 1 606,228 Z M126,228 A34,34 0 1 1 194,228 A34,34 0 1 1 126,228 Z",
+			"bounds": {
+				"x": 48,
+				"y": 74,
+				"w": 684,
+				"h": 176
+			},
+			"name": "Shuttle body"
+		},
+		{
+			"id": "realAirportShuttleShuttleSign",
+			"role": "trim",
+			"kind": "detail",
+			"mask": "M466,74 L566,74 L566,96 L466,96 Z",
+			"bounds": {
+				"x": 466,
+				"y": 74,
+				"w": 100,
+				"h": 22
+			},
+			"name": "Shuttle sign"
+		},
+		{
+			"id": "realAirportShuttleWindscreen",
+			"role": "glass",
+			"kind": "face",
+			"mask": "M100,116 L544,116 L544,176 L100,176 Z M668,104 L694,104 L708,166 L682,172 Z",
+			"bounds": {
+				"x": 100,
+				"y": 104,
+				"w": 608,
+				"h": 72
+			},
+			"name": "Windscreen"
+		},
+		{
+			"id": "realAirportShuttleDoor",
+			"role": "trim",
+			"kind": "detail",
+			"mask": "M556,116 L608,116 L608,236 L556,236 Z",
+			"bounds": {
+				"x": 556,
+				"y": 116,
+				"w": 52,
+				"h": 120
+			},
+			"name": "Door"
+		},
+		{
+			"id": "realAirportShuttleFrontBumper",
+			"role": "trim",
+			"kind": "detail",
+			"mask": "M694,218 L724,218 L724,246 L694,246 Z",
+			"bounds": {
+				"x": 694,
+				"y": 218,
+				"w": 30,
+				"h": 28
+			},
+			"name": "Front bumper"
+		},
+		{
+			"id": "realAirportShuttleRearBumper",
+			"role": "trim",
+			"kind": "detail",
+			"mask": "M48,222 L76,222 L76,250 L48,250 Z",
+			"bounds": {
+				"x": 48,
+				"y": 222,
+				"w": 28,
+				"h": 28
+			},
+			"name": "Rear bumper"
+		},
+		{
+			"id": "realAirportShuttleFrontLights",
+			"role": "lamp",
+			"kind": "detail",
+			"mask": "M692,190 L724,190 L724,216 L692,216 Z",
+			"bounds": {
+				"x": 692,
+				"y": 190,
+				"w": 32,
+				"h": 26
+			},
+			"name": "Front lights"
+		},
+		{
+			"id": "realAirportShuttleWheelFront",
+			"role": "rubber",
+			"kind": "locomotion",
+			"mask": "M606,228 A34,34 0 1 1 674,228 A34,34 0 1 1 606,228 Z",
+			"bounds": {
+				"x": 606,
+				"y": 194,
+				"w": 68,
+				"h": 68
+			},
+			"name": "Front wheel"
+		},
+		{
+			"id": "realAirportShuttleWheelRear",
+			"role": "rubber",
+			"kind": "locomotion",
+			"mask": "M126,228 A34,34 0 1 1 194,228 A34,34 0 1 1 126,228 Z",
+			"bounds": {
+				"x": 126,
+				"y": 194,
+				"w": 68,
+				"h": 68
+			},
+			"name": "Rear wheel"
+		}
+	],
+	"vehicle": {
+		"width": 760,
+		"height": 320,
+		"groundY": 262,
+		"colors": [
+			"#F7F9FC",
+			"#457B9D"
+		],
+		"chassis": "slab(760, 262, 150)",
+		"slots": [
+			{
+				"id": "body",
+				"part": "realAirportShuttleBody",
+				"x": 390,
+				"y": 162,
+				"z": 0
+			},
+			{
+				"id": "sign",
+				"part": "realAirportShuttleShuttleSign",
+				"x": 516,
+				"y": 85,
+				"z": 1,
+				"cue": true
+			},
+			{
+				"id": "windscreen",
+				"part": "realAirportShuttleWindscreen",
+				"x": 404,
+				"y": 140,
+				"z": 1
+			},
+			{
+				"id": "door",
+				"part": "realAirportShuttleDoor",
+				"x": 582,
+				"y": 176,
+				"z": 2
+			},
+			{
+				"id": "front-bumper",
+				"part": "realAirportShuttleFrontBumper",
+				"x": 709,
+				"y": 232,
+				"z": 3
+			},
+			{
+				"id": "rear-bumper",
+				"part": "realAirportShuttleRearBumper",
+				"x": 62,
+				"y": 236,
+				"z": 3
+			},
+			{
+				"id": "front-lights",
+				"part": "realAirportShuttleFrontLights",
+				"x": 708,
+				"y": 203,
+				"z": 4
+			},
+			{
+				"id": "wheel-l",
+				"part": "realAirportShuttleWheelFront",
+				"x": 640,
+				"y": 228,
+				"z": 4
+			},
+			{
+				"id": "wheel-r",
+				"part": "realAirportShuttleWheelRear",
+				"x": 160,
+				"y": 228,
+				"z": 4
+			}
+		]
+	}
+}

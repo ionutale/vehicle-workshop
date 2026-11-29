@@ -592,6 +592,17 @@ export function drawRealTruck(
 	ctx.restore();
 }
 
+/** The box truck shares the generic lorry art; the nine-piece kit registers under this name. */
+export function drawRealBoxTruck(
+	ctx: CanvasRenderingContext2D,
+	x: number,
+	y: number,
+	scale: number,
+	shaded = true
+): void {
+	drawRealTruck(ctx, x, y, scale, shaded);
+}
+
 export function drawRealBus(
 	ctx: CanvasRenderingContext2D,
 	x: number,

@@ -1,0 +1,202 @@
+{
+	"id": "double-decker",
+	"name": "Double-decker bus",
+	"module": "realDoubleDecker",
+	"artWidth": 760,
+	"artHeight": 400,
+	"parts": [
+		{
+			"id": "realDoubleDeckerBody",
+			"role": "shell",
+			"kind": "body",
+			"mask": "M55,330 Q40,330 40,312 L40,100 Q40,70 70,70 L690,70 Q720,70 720,100 L720,312 Q720,330 705,330 Z M100,95 L640,95 L640,150 L100,150 Z M100,196 L590,196 L590,252 L100,252 Z M124,324 A36,36 0 1 1 196,324 A36,36 0 1 1 124,324 Z M564,324 A36,36 0 1 1 636,324 A36,36 0 1 1 564,324 Z M720,104 L740,104 L740,116 L720,116 Z M720,314 L736,314 L736,326 L720,326 Z M34,288 L40,288 L40,306 L34,306 Z M655,88 L710,88 L710,320 L655,320 Z M600,196 L636,196 L636,314 L600,314 Z M646,70 L715,70 L715,94 L646,94 Z M700,306 L740,306 L740,332 L700,332 Z M26,306 L58,306 L58,332 L26,332 Z M704,278 L740,278 L740,304 L704,304 Z",
+			"bounds": {
+				"x": 26,
+				"y": 70,
+				"w": 714,
+				"h": 262
+			},
+			"name": "Double-decker body"
+		},
+		{
+			"id": "realDoubleDeckerDestination",
+			"role": "trim",
+			"kind": "detail",
+			"mask": "M646,70 L715,70 L715,94 L646,94 Z",
+			"bounds": {
+				"x": 646,
+				"y": 70,
+				"w": 69,
+				"h": 24
+			},
+			"name": "Destination board"
+		},
+		{
+			"id": "realDoubleDeckerWindscreen",
+			"role": "glass",
+			"kind": "face",
+			"mask": "M100,95 L640,95 L640,150 L100,150 Z M100,196 L590,196 L590,252 L100,252 Z M655,88 L710,88 L710,320 L655,320 Z",
+			"bounds": {
+				"x": 100,
+				"y": 88,
+				"w": 610,
+				"h": 232
+			},
+			"name": "Windscreen"
+		},
+		{
+			"id": "realDoubleDeckerDoor",
+			"role": "trim",
+			"kind": "detail",
+			"mask": "M600,196 L636,196 L636,314 L600,314 Z",
+			"bounds": {
+				"x": 600,
+				"y": 196,
+				"w": 36,
+				"h": 118
+			},
+			"name": "Door"
+		},
+		{
+			"id": "realDoubleDeckerFrontBumper",
+			"role": "trim",
+			"kind": "detail",
+			"mask": "M700,306 L740,306 L740,332 L700,332 Z",
+			"bounds": {
+				"x": 700,
+				"y": 306,
+				"w": 40,
+				"h": 26
+			},
+			"name": "Front bumper"
+		},
+		{
+			"id": "realDoubleDeckerRearBumper",
+			"role": "trim",
+			"kind": "detail",
+			"mask": "M26,306 L58,306 L58,332 L26,332 Z",
+			"bounds": {
+				"x": 26,
+				"y": 306,
+				"w": 32,
+				"h": 26
+			},
+			"name": "Rear bumper"
+		},
+		{
+			"id": "realDoubleDeckerFrontLights",
+			"role": "lamp",
+			"kind": "detail",
+			"mask": "M704,278 L740,278 L740,304 L704,304 Z",
+			"bounds": {
+				"x": 704,
+				"y": 278,
+				"w": 36,
+				"h": 26
+			},
+			"name": "Front lights"
+		},
+		{
+			"id": "realDoubleDeckerWheelFront",
+			"role": "rubber",
+			"kind": "locomotion",
+			"mask": "M564,324 A36,36 0 1 1 636,324 A36,36 0 1 1 564,324 Z",
+			"bounds": {
+				"x": 564,
+				"y": 288,
+				"w": 72,
+				"h": 72
+			},
+			"name": "Front wheel"
+		},
+		{
+			"id": "realDoubleDeckerWheelRear",
+			"role": "rubber",
+			"kind": "locomotion",
+			"mask": "M124,324 A36,36 0 1 1 196,324 A36,36 0 1 1 124,324 Z",
+			"bounds": {
+				"x": 124,
+				"y": 288,
+				"w": 72,
+				"h": 72
+			},
+			"name": "Rear wheel"
+		}
+	],
+	"vehicle": {
+		"width": 760,
+		"height": 400,
+		"groundY": 360,
+		"colors": [
+			"#E63946",
+			"#F7F9FC"
+		],
+		"chassis": "slab(760, 360, 200)",
+		"slots": [
+			{
+				"id": "body",
+				"part": "realDoubleDeckerBody",
+				"x": 383,
+				"y": 201,
+				"z": 0
+			},
+			{
+				"id": "destination",
+				"part": "realDoubleDeckerDestination",
+				"x": 680.5,
+				"y": 82,
+				"z": 1,
+				"cue": true
+			},
+			{
+				"id": "windscreen",
+				"part": "realDoubleDeckerWindscreen",
+				"x": 405,
+				"y": 204,
+				"z": 1
+			},
+			{
+				"id": "door",
+				"part": "realDoubleDeckerDoor",
+				"x": 618,
+				"y": 255,
+				"z": 2
+			},
+			{
+				"id": "front-bumper",
+				"part": "realDoubleDeckerFrontBumper",
+				"x": 720,
+				"y": 319,
+				"z": 3
+			},
+			{
+				"id": "rear-bumper",
+				"part": "realDoubleDeckerRearBumper",
+				"x": 42,
+				"y": 319,
+				"z": 3
+			},
+			{
+				"id": "front-lights",
+				"part": "realDoubleDeckerFrontLights",
+				"x": 722,
+				"y": 291,
+				"z": 4
+			},
+			{
+				"id": "wheel-l",
+				"part": "realDoubleDeckerWheelFront",
+				"x": 600,
+				"y": 324,
+				"z": 4
+			},
+			{
+				"id": "wheel-r",
+				"part": "realDoubleDeckerWheelRear",
+				"x": 160,
+				"y": 324,
+				"z": 4
+			}
+		]
+	}
+}

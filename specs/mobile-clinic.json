@@ -1,0 +1,190 @@
+{
+	"id": "mobile-clinic",
+	"name": "Mobile clinic",
+	"module": "realMobileClinic",
+	"artWidth": 800,
+	"artHeight": 340,
+	"parts": [
+		{
+			"id": "realMobileClinicBody",
+			"role": "shell",
+			"kind": "body",
+			"mask": "M70,246 L70,96 Q70,76 92,76 L700,76 Q718,76 726,88 L764,160 Q770,172 770,186 L770,222 Q770,246 750,246 Z M464,68 L524,68 L524,76 L464,76 Z M760,136 L792,136 L792,154 L760,154 Z M330,56 L422,56 L422,80 L330,80 Z M264,112 L472,112 L472,176 L264,176 Z M552,112 L606,112 L606,242 L552,242 Z M756,224 L780,224 L780,248 L756,248 Z M54,222 L78,222 L78,246 L54,246 Z M750,196 L774,196 L774,220 L750,220 Z",
+			"bounds": {
+				"x": 54,
+				"y": 56,
+				"w": 738,
+				"h": 192
+			},
+			"name": "Mobile clinic"
+		},
+		{
+			"id": "realMobileClinicCross",
+			"role": "trim",
+			"kind": "detail",
+			"mask": "M330,56 L422,56 L422,80 L330,80 Z",
+			"bounds": {
+				"x": 330,
+				"y": 56,
+				"w": 92,
+				"h": 24
+			},
+			"name": "Roof cross"
+		},
+		{
+			"id": "realMobileClinicWindscreen",
+			"role": "glass",
+			"kind": "face",
+			"mask": "M264,112 L472,112 L472,176 L264,176 Z",
+			"bounds": {
+				"x": 264,
+				"y": 112,
+				"w": 208,
+				"h": 64
+			},
+			"name": "Windscreen"
+		},
+		{
+			"id": "realMobileClinicDoor",
+			"role": "trim",
+			"kind": "detail",
+			"mask": "M552,112 L606,112 L606,242 L552,242 Z",
+			"bounds": {
+				"x": 552,
+				"y": 112,
+				"w": 54,
+				"h": 130
+			},
+			"name": "Door"
+		},
+		{
+			"id": "realMobileClinicFrontBumper",
+			"role": "trim",
+			"kind": "detail",
+			"mask": "M756,224 L780,224 L780,248 L756,248 Z",
+			"bounds": {
+				"x": 756,
+				"y": 224,
+				"w": 24,
+				"h": 24
+			},
+			"name": "Front bumper"
+		},
+		{
+			"id": "realMobileClinicRearBumper",
+			"role": "trim",
+			"kind": "detail",
+			"mask": "M54,222 L78,222 L78,246 L54,246 Z",
+			"bounds": {
+				"x": 54,
+				"y": 222,
+				"w": 24,
+				"h": 24
+			},
+			"name": "Rear bumper"
+		},
+		{
+			"id": "realMobileClinicFrontLights",
+			"role": "lamp",
+			"kind": "detail",
+			"mask": "M750,196 L774,196 L774,220 L750,220 Z",
+			"bounds": {
+				"x": 750,
+				"y": 196,
+				"w": 24,
+				"h": 24
+			},
+			"name": "Front lights"
+		},
+		{
+			"id": "realMobileClinicWheel",
+			"role": "rubber",
+			"kind": "locomotion",
+			"mask": "M586,236 A34,34 0 1 1 654,236 A34,34 0 1 1 586,236 Z",
+			"bounds": {
+				"x": 586,
+				"y": 202,
+				"w": 68,
+				"h": 68
+			},
+			"name": "Wheel"
+		}
+	],
+	"vehicle": {
+		"width": 780,
+		"height": 340,
+		"groundY": 270,
+		"colors": [
+			"#F7F9FC",
+			"#E63946"
+		],
+		"chassis": "slab(780, 270, 160)",
+		"slots": [
+			{
+				"id": "body",
+				"part": "realMobileClinicBody",
+				"x": 423.0,
+				"y": 152.0,
+				"z": 0
+			},
+			{
+				"id": "wheel-l",
+				"part": "realMobileClinicWheel",
+				"x": 160,
+				"y": 236,
+				"z": 4
+			},
+			{
+				"id": "wheel-r",
+				"part": "realMobileClinicWheel",
+				"x": 620,
+				"y": 236,
+				"z": 4,
+				"flip": true
+			},
+			{
+				"id": "special",
+				"part": "realMobileClinicCross",
+				"x": 376.0,
+				"y": 68.0,
+				"z": 1,
+				"cue": true
+			},
+			{
+				"id": "windscreen",
+				"part": "realMobileClinicWindscreen",
+				"x": 368.0,
+				"y": 144.0,
+				"z": 1
+			},
+			{
+				"id": "door",
+				"part": "realMobileClinicDoor",
+				"x": 579.0,
+				"y": 177.0,
+				"z": 2
+			},
+			{
+				"id": "front-bumper",
+				"part": "realMobileClinicFrontBumper",
+				"x": 768.0,
+				"y": 236.0,
+				"z": 3
+			},
+			{
+				"id": "rear-bumper",
+				"part": "realMobileClinicRearBumper",
+				"x": 66.0,
+				"y": 234.0,
+				"z": 3
+			},
+			{
+				"id": "front-lights",
+				"part": "realMobileClinicFrontLights",
+				"x": 762.0,
+				"y": 208.0,
+				"z": 4
+			}
+		]
+	}
+}

@@ -9,32 +9,104 @@
 			"id": "realRemovalsVanBody",
 			"role": "shell",
 			"kind": "body",
-			"mask": "M24,258 L24,124 Q24,106 42,102 L112,102 L112,34 Q112,32 118,32 L744,32 Q756,32 756,44 L756,240 L196,240 L196,258 Z M196,240 L756,240 L756,258 L196,258 Z M214,18 L742,18 L742,26 L214,26 Z M226,26 L234,26 L234,32 L226,32 Z M722,26 L730,26 L730,32 L722,32 Z M6,112 L24,112 L24,148 L6,148 Z M8,244 L24,244 L24,266 L8,266 Z M94,258 L126,258 L126,268 L94,268 Z M756,246 L770,246 L770,264 L756,264 Z",
-			"bounds": { "x": 6, "y": 18, "w": 764, "h": 250 },
+			"mask": "M24,258 L24,124 Q24,106 42,102 L112,102 L112,34 Q112,32 118,32 L744,32 Q756,32 756,44 L756,240 L196,240 L196,258 Z M196,240 L756,240 L756,258 L196,258 Z M214,18 L742,18 L742,26 L214,26 Z M226,26 L234,26 L234,32 L226,32 Z M722,26 L730,26 L730,32 L722,32 Z M6,112 L24,112 L24,148 L6,148 Z M94,258 L126,258 L126,268 L94,268 Z M216,152 L216,108 Q216,96 234,96 Q250,96 254,108 L254,114 L302,114 L302,76 Q302,64 316,64 Q340,64 348,78 L348,152 Z M212,160 L344,160 L344,196 L212,196 Z M352,86 L382,86 L382,110 L352,110 Z M45,112 L123,112 Q132,112 132,121 L132,165 Q132,174 123,174 L45,174 Q36,174 36,165 L36,121 Q36,112 45,112 Z M145,110 L181,110 Q186,110 186,115 L186,153 Q186,158 181,158 L145,158 Q140,158 140,153 L140,115 Q140,110 145,110 Z M470,94 L562,94 L562,208 L470,208 Z M4,242 L28,242 L28,266 L4,266 Z M750,244 L774,244 L774,268 L750,268 Z M24,216 L48,216 L48,240 L24,240 Z",
+			"bounds": {
+				"x": 6,
+				"y": 18,
+				"w": 768,
+				"h": 250
+			},
 			"name": "Removals van"
+		},
+		{
+			"id": "realRemovalsVanSofa",
+			"role": "trim",
+			"kind": "cargo",
+			"mask": "M216,152 L216,108 Q216,96 234,96 Q250,96 254,108 L254,114 L302,114 L302,76 Q302,64 316,64 Q340,64 348,78 L348,152 Z M212,160 L344,160 L344,196 L212,196 Z M352,86 L382,86 L382,110 L352,110 Z",
+			"bounds": {
+				"x": 212,
+				"y": 64,
+				"w": 170,
+				"h": 132
+			},
+			"name": "Sofa"
 		},
 		{
 			"id": "realRemovalsVanWindows",
 			"role": "glass",
 			"kind": "face",
 			"mask": "M45,112 L123,112 Q132,112 132,121 L132,165 Q132,174 123,174 L45,174 Q36,174 36,165 L36,121 Q36,112 45,112 Z M145,110 L181,110 Q186,110 186,115 L186,153 Q186,158 181,158 L145,158 Q140,158 140,153 L140,115 Q140,110 145,110 Z",
-			"bounds": { "x": 36, "y": 110, "w": 150, "h": 64 },
-			"name": "Windows"
+			"bounds": {
+				"x": 36,
+				"y": 110,
+				"w": 150,
+				"h": 64
+			},
+			"name": "Windscreen"
 		},
 		{
 			"id": "realRemovalsVanDoor",
 			"role": "trim",
 			"kind": "detail",
 			"mask": "M470,94 L562,94 L562,208 L470,208 Z",
-			"bounds": { "x": 470, "y": 94, "w": 92, "h": 114 },
-			"name": "Side loading door"
+			"bounds": {
+				"x": 470,
+				"y": 94,
+				"w": 92,
+				"h": 114
+			},
+			"name": "Door"
+		},
+		{
+			"id": "realRemovalsVanFrontBumper",
+			"role": "trim",
+			"kind": "detail",
+			"mask": "M4,242 L28,242 L28,266 L4,266 Z",
+			"bounds": {
+				"x": 4,
+				"y": 242,
+				"w": 24,
+				"h": 24
+			},
+			"name": "Front bumper"
+		},
+		{
+			"id": "realRemovalsVanRearBumper",
+			"role": "trim",
+			"kind": "detail",
+			"mask": "M750,244 L774,244 L774,268 L750,268 Z",
+			"bounds": {
+				"x": 750,
+				"y": 244,
+				"w": 24,
+				"h": 24
+			},
+			"name": "Rear bumper"
+		},
+		{
+			"id": "realRemovalsVanFrontLights",
+			"role": "lamp",
+			"kind": "detail",
+			"mask": "M24,216 L48,216 L48,240 L24,240 Z",
+			"bounds": {
+				"x": 24,
+				"y": 216,
+				"w": 24,
+				"h": 24
+			},
+			"name": "Front lights"
 		},
 		{
 			"id": "realRemovalsVanWheel",
 			"role": "rubber",
 			"kind": "locomotion",
 			"mask": "M114,236 A36,36 0 1 1 186,236 A36,36 0 1 1 114,236 Z",
-			"bounds": { "x": 114, "y": 200, "w": 72, "h": 72 },
+			"bounds": {
+				"x": 114,
+				"y": 200,
+				"w": 72,
+				"h": 72
+			},
 			"name": "Wheel"
 		}
 	],
@@ -42,14 +114,77 @@
 		"width": 780,
 		"height": 360,
 		"groundY": 272,
-		"colors": ["#6A994E", "#F2E8CF"],
+		"colors": [
+			"#6A994E",
+			"#F2E8CF"
+		],
 		"chassis": "slab(780, 272, 200)",
 		"slots": [
-			{ "id": "body", "part": "realRemovalsVanBody", "x": 388, "y": 143, "z": 0 },
-			{ "id": "windows", "part": "realRemovalsVanWindows", "x": 111, "y": 142, "z": 1 },
-			{ "id": "door", "part": "realRemovalsVanDoor", "x": 516, "y": 151, "z": 2 },
-			{ "id": "wheel-l", "part": "realRemovalsVanWheel", "x": 150, "y": 236, "z": 4 },
-			{ "id": "wheel-r", "part": "realRemovalsVanWheel", "x": 620, "y": 236, "z": 4, "flip": true }
+			{
+				"id": "body",
+				"part": "realRemovalsVanBody",
+				"x": 390.0,
+				"y": 143.0,
+				"z": 0
+			},
+			{
+				"id": "wheel-l",
+				"part": "realRemovalsVanWheel",
+				"x": 150,
+				"y": 236,
+				"z": 4
+			},
+			{
+				"id": "wheel-r",
+				"part": "realRemovalsVanWheel",
+				"x": 620,
+				"y": 236,
+				"z": 4,
+				"flip": true
+			},
+			{
+				"id": "special",
+				"part": "realRemovalsVanSofa",
+				"x": 297.0,
+				"y": 130.0,
+				"z": 2,
+				"cue": true
+			},
+			{
+				"id": "windscreen",
+				"part": "realRemovalsVanWindows",
+				"x": 111.0,
+				"y": 142.0,
+				"z": 1
+			},
+			{
+				"id": "door",
+				"part": "realRemovalsVanDoor",
+				"x": 516.0,
+				"y": 151.0,
+				"z": 2
+			},
+			{
+				"id": "front-bumper",
+				"part": "realRemovalsVanFrontBumper",
+				"x": 16.0,
+				"y": 254.0,
+				"z": 3
+			},
+			{
+				"id": "rear-bumper",
+				"part": "realRemovalsVanRearBumper",
+				"x": 762.0,
+				"y": 256.0,
+				"z": 3
+			},
+			{
+				"id": "front-lights",
+				"part": "realRemovalsVanFrontLights",
+				"x": 36.0,
+				"y": 228.0,
+				"z": 4
+			}
 		]
 	}
 }

@@ -1,0 +1,202 @@
+{
+	"id": "bendy-bus",
+	"name": "Bendy bus",
+	"module": "realBendyBus",
+	"artWidth": 900,
+	"artHeight": 340,
+	"parts": [
+		{
+			"id": "realBendyBusBody",
+			"role": "shell",
+			"kind": "body",
+			"mask": "M64,240 L424,240 L424,70 L90,70 Q64,70 64,96 Z M500,240 L852,240 L852,96 Q852,70 826,70 L500,70 Z M424,240 L500,240 L500,74 L424,74 Z M46,228 L64,228 L64,240 L46,240 Z M852,228 L866,228 L866,240 L852,240 Z M852,86 L876,86 L876,104 L852,104 Z M130,64 L174,64 L174,70 L130,70 Z M210,64 L254,64 L254,70 L210,70 Z M290,64 L334,64 L334,70 L290,70 Z M560,64 L604,64 L604,70 L560,70 Z M640,64 L684,64 L684,70 L640,70 Z M304,240 L376,240 L376,272 L304,272 Z M92,92 L396,92 L396,152 L92,152 Z M522,92 L724,92 L724,152 L522,152 Z M798,92 L844,92 L844,150 L798,150 Z M748,92 L790,92 L790,238 L748,238 Z M840,222 L878,222 L878,248 L840,248 Z M42,222 L80,222 L80,248 L42,248 Z M830,184 L868,184 L868,214 L830,214 Z M724,236 A36,36 0 1 1 796,236 A36,36 0 1 1 724,236 Z M114,236 A36,36 0 1 1 186,236 A36,36 0 1 1 114,236 Z",
+			"bounds": {
+				"x": 42,
+				"y": 64,
+				"w": 836,
+				"h": 208
+			},
+			"name": "Bendy bus body"
+		},
+		{
+			"id": "realBendyBusBendyJoint",
+			"role": "trim",
+			"kind": "connector",
+			"mask": "M424,240 L500,240 L500,74 L424,74 Z",
+			"bounds": {
+				"x": 424,
+				"y": 74,
+				"w": 76,
+				"h": 166
+			},
+			"name": "Bendy joint"
+		},
+		{
+			"id": "realBendyBusWindscreen",
+			"role": "glass",
+			"kind": "face",
+			"mask": "M92,92 L396,92 L396,152 L92,152 Z M522,92 L724,92 L724,152 L522,152 Z M798,92 L844,92 L844,150 L798,150 Z",
+			"bounds": {
+				"x": 92,
+				"y": 92,
+				"w": 752,
+				"h": 60
+			},
+			"name": "Windscreen"
+		},
+		{
+			"id": "realBendyBusDoor",
+			"role": "trim",
+			"kind": "detail",
+			"mask": "M748,92 L790,92 L790,238 L748,238 Z",
+			"bounds": {
+				"x": 748,
+				"y": 92,
+				"w": 42,
+				"h": 146
+			},
+			"name": "Door"
+		},
+		{
+			"id": "realBendyBusFrontBumper",
+			"role": "trim",
+			"kind": "detail",
+			"mask": "M840,222 L878,222 L878,248 L840,248 Z",
+			"bounds": {
+				"x": 840,
+				"y": 222,
+				"w": 38,
+				"h": 26
+			},
+			"name": "Front bumper"
+		},
+		{
+			"id": "realBendyBusRearBumper",
+			"role": "trim",
+			"kind": "detail",
+			"mask": "M42,222 L80,222 L80,248 L42,248 Z",
+			"bounds": {
+				"x": 42,
+				"y": 222,
+				"w": 38,
+				"h": 26
+			},
+			"name": "Rear bumper"
+		},
+		{
+			"id": "realBendyBusFrontLights",
+			"role": "lamp",
+			"kind": "detail",
+			"mask": "M830,184 L868,184 L868,214 L830,214 Z",
+			"bounds": {
+				"x": 830,
+				"y": 184,
+				"w": 38,
+				"h": 30
+			},
+			"name": "Front lights"
+		},
+		{
+			"id": "realBendyBusWheelFront",
+			"role": "rubber",
+			"kind": "locomotion",
+			"mask": "M724,236 A36,36 0 1 1 796,236 A36,36 0 1 1 724,236 Z",
+			"bounds": {
+				"x": 724,
+				"y": 200,
+				"w": 72,
+				"h": 72
+			},
+			"name": "Front wheel"
+		},
+		{
+			"id": "realBendyBusWheelRear",
+			"role": "rubber",
+			"kind": "locomotion",
+			"mask": "M114,236 A36,36 0 1 1 186,236 A36,36 0 1 1 114,236 Z",
+			"bounds": {
+				"x": 114,
+				"y": 200,
+				"w": 72,
+				"h": 72
+			},
+			"name": "Rear wheel"
+		}
+	],
+	"vehicle": {
+		"width": 900,
+		"height": 340,
+		"groundY": 272,
+		"colors": [
+			"#F9C74F",
+			"#2B2D42"
+		],
+		"chassis": "slab(900, 272, 200)",
+		"slots": [
+			{
+				"id": "body",
+				"part": "realBendyBusBody",
+				"x": 460,
+				"y": 168,
+				"z": 0
+			},
+			{
+				"id": "bendy-joint",
+				"part": "realBendyBusBendyJoint",
+				"x": 462,
+				"y": 157,
+				"z": 1,
+				"cue": true
+			},
+			{
+				"id": "windscreen",
+				"part": "realBendyBusWindscreen",
+				"x": 468,
+				"y": 122,
+				"z": 1
+			},
+			{
+				"id": "door",
+				"part": "realBendyBusDoor",
+				"x": 769,
+				"y": 165,
+				"z": 2
+			},
+			{
+				"id": "front-bumper",
+				"part": "realBendyBusFrontBumper",
+				"x": 859,
+				"y": 235,
+				"z": 3
+			},
+			{
+				"id": "rear-bumper",
+				"part": "realBendyBusRearBumper",
+				"x": 61,
+				"y": 235,
+				"z": 3
+			},
+			{
+				"id": "front-lights",
+				"part": "realBendyBusFrontLights",
+				"x": 849,
+				"y": 199,
+				"z": 4
+			},
+			{
+				"id": "wheel-l",
+				"part": "realBendyBusWheelFront",
+				"x": 760,
+				"y": 236,
+				"z": 4
+			},
+			{
+				"id": "wheel-r",
+				"part": "realBendyBusWheelRear",
+				"x": 150,
+				"y": 236,
+				"z": 4
+			}
+		]
+	}
+}

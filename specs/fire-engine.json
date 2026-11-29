@@ -1,0 +1,202 @@
+{
+	"id": "fire-engine",
+	"name": "Fire engine",
+	"module": "realVehicles",
+	"artWidth": 700,
+	"artHeight": 320,
+	"parts": [
+		{
+			"id": "realFireBody",
+			"role": "shell",
+			"kind": "body",
+			"mask": "M40,240 L40,180 Q40,160 52,150 L72,102 Q78,92 92,92 L184,92 Q190,92 190,102 L190,136 L662,136 L662,240 L681,240 L681,256 L38,256 L38,240 Z M109,249 A36,36 0 1 1 181,249 A36,36 0 1 1 109,249 Z M509,249 A36,36 0 1 1 581,249 A36,36 0 1 1 509,249 Z M186,104 L214,104 L214,126 L186,126 Z M56,112 L116,112 L116,170 L56,170 Z M120,112 L190,112 L190,238 L120,238 Z M26,216 L58,216 L58,250 L26,250 Z M641,236 L685,236 L685,260 L641,260 Z",
+			"bounds": {
+				"x": 26,
+				"y": 92,
+				"w": 659,
+				"h": 168
+			},
+			"name": "Fire engine"
+		},
+		{
+			"id": "realFireLadder",
+			"role": "trim",
+			"kind": "connector",
+			"mask": "M198,110 L655,110 L655,140 L198,140 Z",
+			"bounds": {
+				"x": 198,
+				"y": 110,
+				"w": 457,
+				"h": 30
+			},
+			"name": "Ladder"
+		},
+		{
+			"id": "realFireWindscreen",
+			"role": "glass",
+			"kind": "face",
+			"mask": "M56,112 L116,112 L116,170 L56,170 Z",
+			"bounds": {
+				"x": 56,
+				"y": 112,
+				"w": 60,
+				"h": 58
+			},
+			"name": "Windscreen"
+		},
+		{
+			"id": "realFireDoor",
+			"role": "trim",
+			"kind": "detail",
+			"mask": "M120,112 L190,112 L190,238 L120,238 Z",
+			"bounds": {
+				"x": 120,
+				"y": 112,
+				"w": 70,
+				"h": 126
+			},
+			"name": "Door"
+		},
+		{
+			"id": "realFireFrontBumper",
+			"role": "trim",
+			"kind": "detail",
+			"mask": "M26,216 L58,216 L58,250 L26,250 Z",
+			"bounds": {
+				"x": 26,
+				"y": 216,
+				"w": 32,
+				"h": 34
+			},
+			"name": "Front bumper"
+		},
+		{
+			"id": "realFireRearBumper",
+			"role": "trim",
+			"kind": "detail",
+			"mask": "M641,236 L685,236 L685,260 L641,260 Z",
+			"bounds": {
+				"x": 641,
+				"y": 236,
+				"w": 44,
+				"h": 24
+			},
+			"name": "Rear bumper"
+		},
+		{
+			"id": "realFireFrontLights",
+			"role": "lamp",
+			"kind": "detail",
+			"mask": "M70,78 L160,78 L160,102 L70,102 Z",
+			"bounds": {
+				"x": 70,
+				"y": 78,
+				"w": 90,
+				"h": 24
+			},
+			"name": "Light bar"
+		},
+		{
+			"id": "realFireWheelFront",
+			"role": "rubber",
+			"kind": "locomotion",
+			"mask": "M509,249 A36,36 0 1 1 581,249 A36,36 0 1 1 509,249 Z",
+			"bounds": {
+				"x": 509,
+				"y": 213,
+				"w": 72,
+				"h": 72
+			},
+			"name": "Front wheel"
+		},
+		{
+			"id": "realFireWheelRear",
+			"role": "rubber",
+			"kind": "locomotion",
+			"mask": "M109,249 A36,36 0 1 1 181,249 A36,36 0 1 1 109,249 Z",
+			"bounds": {
+				"x": 109,
+				"y": 213,
+				"w": 72,
+				"h": 72
+			},
+			"name": "Rear wheel"
+		}
+	],
+	"vehicle": {
+		"width": 700,
+		"height": 320,
+		"groundY": 285,
+		"colors": [
+			"#E63946",
+			"#FFF9EC"
+		],
+		"chassis": "M70,110 Q70,100 84,100 L470,100 Q530,100 530,150 L530,190 Q530,205 512,205 L86,205 Q70,205 70,190 Z",
+		"slots": [
+			{
+				"id": "body",
+				"part": "realFireBody",
+				"x": 355.5,
+				"y": 176,
+				"z": 0
+			},
+			{
+				"id": "ladder",
+				"part": "realFireLadder",
+				"x": 426.5,
+				"y": 125,
+				"z": 1,
+				"cue": true
+			},
+			{
+				"id": "windscreen",
+				"part": "realFireWindscreen",
+				"x": 86,
+				"y": 141,
+				"z": 1
+			},
+			{
+				"id": "door",
+				"part": "realFireDoor",
+				"x": 155,
+				"y": 175,
+				"z": 2
+			},
+			{
+				"id": "front-bumper",
+				"part": "realFireFrontBumper",
+				"x": 42,
+				"y": 233,
+				"z": 3
+			},
+			{
+				"id": "rear-bumper",
+				"part": "realFireRearBumper",
+				"x": 663,
+				"y": 248,
+				"z": 3
+			},
+			{
+				"id": "front-lights",
+				"part": "realFireFrontLights",
+				"x": 115,
+				"y": 90,
+				"z": 4
+			},
+			{
+				"id": "wheel-l",
+				"part": "realFireWheelFront",
+				"x": 545,
+				"y": 249,
+				"z": 4
+			},
+			{
+				"id": "wheel-r",
+				"part": "realFireWheelRear",
+				"x": 145,
+				"y": 249,
+				"z": 4
+			}
+		]
+	}
+}

@@ -1,0 +1,190 @@
+{
+	"id": "bus",
+	"name": "Bus",
+	"module": "realVehicles",
+	"artWidth": 760,
+	"artHeight": 320,
+	"parts": [
+		{
+			"id": "realBusBody",
+			"role": "shell",
+			"kind": "body",
+			"mask": "M60,250 Q45,250 45,232 L45,130 Q45,105 70,105 L700,105 Q725,105 725,130 L725,232 Q725,250 710,250 Z M230,96 L268,96 L268,103 L230,103 Z M300,96 L338,96 L338,103 L300,103 Z M370,96 L408,96 L408,103 L370,103 Z M720,114 L746,114 L746,134 L720,134 Z M38,214 L45,214 L45,232 L38,232 Z M650,96 L718,96 L718,120 L650,120 Z M654,122 L708,122 L708,192 L654,192 Z M610,124 L648,124 L648,244 L610,244 Z M710,226 L740,226 L740,250 L710,250 Z M30,232 L60,232 L60,256 L30,256 Z M704,200 L728,200 L728,224 L704,224 Z",
+			"bounds": {
+				"x": 30,
+				"y": 96,
+				"w": 716,
+				"h": 160
+			},
+			"name": "Bus"
+		},
+		{
+			"id": "realBusDestination",
+			"role": "trim",
+			"kind": "detail",
+			"mask": "M650,96 L718,96 L718,120 L650,120 Z",
+			"bounds": {
+				"x": 650,
+				"y": 96,
+				"w": 68,
+				"h": 24
+			},
+			"name": "Destination board"
+		},
+		{
+			"id": "realBusWindscreen",
+			"role": "glass",
+			"kind": "face",
+			"mask": "M654,122 L708,122 L708,192 L654,192 Z",
+			"bounds": {
+				"x": 654,
+				"y": 122,
+				"w": 54,
+				"h": 70
+			},
+			"name": "Windscreen"
+		},
+		{
+			"id": "realBusDoor",
+			"role": "trim",
+			"kind": "detail",
+			"mask": "M610,124 L648,124 L648,244 L610,244 Z",
+			"bounds": {
+				"x": 610,
+				"y": 124,
+				"w": 38,
+				"h": 120
+			},
+			"name": "Door"
+		},
+		{
+			"id": "realBusFrontBumper",
+			"role": "trim",
+			"kind": "detail",
+			"mask": "M710,226 L740,226 L740,250 L710,250 Z",
+			"bounds": {
+				"x": 710,
+				"y": 226,
+				"w": 30,
+				"h": 24
+			},
+			"name": "Front bumper"
+		},
+		{
+			"id": "realBusRearBumper",
+			"role": "trim",
+			"kind": "detail",
+			"mask": "M30,232 L60,232 L60,256 L30,256 Z",
+			"bounds": {
+				"x": 30,
+				"y": 232,
+				"w": 30,
+				"h": 24
+			},
+			"name": "Rear bumper"
+		},
+		{
+			"id": "realBusFrontLights",
+			"role": "lamp",
+			"kind": "detail",
+			"mask": "M704,200 L728,200 L728,224 L704,224 Z",
+			"bounds": {
+				"x": 704,
+				"y": 200,
+				"w": 24,
+				"h": 24
+			},
+			"name": "Front lights"
+		},
+		{
+			"id": "realBusWheel",
+			"role": "rubber",
+			"kind": "locomotion",
+			"mask": "M129,246 A36,36 0 1 1 201,246 A36,36 0 1 1 129,246 Z",
+			"bounds": {
+				"x": 129,
+				"y": 210,
+				"w": 72,
+				"h": 72
+			},
+			"name": "Wheel"
+		}
+	],
+	"vehicle": {
+		"width": 760,
+		"height": 320,
+		"groundY": 285,
+		"colors": [
+			"#FFC94D",
+			"#F2792B"
+		],
+		"chassis": "M40,120 Q40,100 64,100 L456,100 Q480,100 480,124 L480,182 Q480,200 462,200 L58,200 Q40,200 40,182 Z",
+		"slots": [
+			{
+				"id": "body",
+				"part": "realBusBody",
+				"x": 388.0,
+				"y": 176.0,
+				"z": 0
+			},
+			{
+				"id": "wheel-l",
+				"part": "realBusWheel",
+				"x": 165,
+				"y": 246,
+				"z": 4
+			},
+			{
+				"id": "wheel-r",
+				"part": "realBusWheel",
+				"x": 590,
+				"y": 246,
+				"z": 4,
+				"flip": true
+			},
+			{
+				"id": "special",
+				"part": "realBusDestination",
+				"x": 684.0,
+				"y": 108.0,
+				"z": 1,
+				"cue": true
+			},
+			{
+				"id": "windscreen",
+				"part": "realBusWindscreen",
+				"x": 681.0,
+				"y": 157.0,
+				"z": 1
+			},
+			{
+				"id": "door",
+				"part": "realBusDoor",
+				"x": 629.0,
+				"y": 184.0,
+				"z": 2
+			},
+			{
+				"id": "front-bumper",
+				"part": "realBusFrontBumper",
+				"x": 725.0,
+				"y": 238.0,
+				"z": 3
+			},
+			{
+				"id": "rear-bumper",
+				"part": "realBusRearBumper",
+				"x": 45.0,
+				"y": 244.0,
+				"z": 3
+			},
+			{
+				"id": "front-lights",
+				"part": "realBusFrontLights",
+				"x": 716.0,
+				"y": 212.0,
+				"z": 4
+			}
+		]
+	}
+}

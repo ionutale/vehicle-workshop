@@ -1,0 +1,202 @@
+{
+	"id": "coach-bus",
+	"name": "Coach bus",
+	"module": "realCoachBus",
+	"artWidth": 860,
+	"artHeight": 360,
+	"parts": [
+		{
+			"id": "realCoachBusBody",
+			"role": "shell",
+			"kind": "body",
+			"mask": "M70,250 L70,88 Q70,66 92,66 L766,66 Q788,66 798,88 L820,182 L820,250 Z M190,56 L280,56 L280,66 L190,66 Z M330,56 L420,56 L420,66 L330,66 Z M812,78 L838,78 L838,96 L812,96 Z M820,228 L826,228 L826,248 L820,248 Z M56,232 L70,232 L70,248 L56,248 Z M100,96 L684,96 L684,168 L100,168 Z M752,96 L788,96 L804,172 L762,172 Z M692,96 L736,96 L736,244 L692,244 Z M766,66 L814,66 L814,92 L766,92 Z M804,222 L830,222 L830,252 L804,252 Z M52,226 L80,226 L80,254 L52,254 Z M798,190 L830,190 L830,220 L798,220 Z M604,252 A36,36 0 1 1 676,252 A36,36 0 1 1 604,252 Z M134,252 A36,36 0 1 1 206,252 A36,36 0 1 1 134,252 Z",
+			"bounds": {
+				"x": 52,
+				"y": 56,
+				"w": 786,
+				"h": 198
+			},
+			"name": "Coach body"
+		},
+		{
+			"id": "realCoachBusDestinationBoard",
+			"role": "trim",
+			"kind": "detail",
+			"mask": "M766,66 L814,66 L814,92 L766,92 Z",
+			"bounds": {
+				"x": 766,
+				"y": 66,
+				"w": 48,
+				"h": 26
+			},
+			"name": "Destination board"
+		},
+		{
+			"id": "realCoachBusWindscreen",
+			"role": "glass",
+			"kind": "face",
+			"mask": "M100,96 L684,96 L684,168 L100,168 Z M752,96 L788,96 L804,172 L762,172 Z",
+			"bounds": {
+				"x": 100,
+				"y": 96,
+				"w": 704,
+				"h": 76
+			},
+			"name": "Windscreen"
+		},
+		{
+			"id": "realCoachBusDoor",
+			"role": "trim",
+			"kind": "detail",
+			"mask": "M692,96 L736,96 L736,244 L692,244 Z",
+			"bounds": {
+				"x": 692,
+				"y": 96,
+				"w": 44,
+				"h": 148
+			},
+			"name": "Door"
+		},
+		{
+			"id": "realCoachBusFrontBumper",
+			"role": "trim",
+			"kind": "detail",
+			"mask": "M804,222 L830,222 L830,252 L804,252 Z",
+			"bounds": {
+				"x": 804,
+				"y": 222,
+				"w": 26,
+				"h": 30
+			},
+			"name": "Front bumper"
+		},
+		{
+			"id": "realCoachBusRearBumper",
+			"role": "trim",
+			"kind": "detail",
+			"mask": "M52,226 L80,226 L80,254 L52,254 Z",
+			"bounds": {
+				"x": 52,
+				"y": 226,
+				"w": 28,
+				"h": 28
+			},
+			"name": "Rear bumper"
+		},
+		{
+			"id": "realCoachBusFrontLights",
+			"role": "lamp",
+			"kind": "detail",
+			"mask": "M798,190 L830,190 L830,220 L798,220 Z",
+			"bounds": {
+				"x": 798,
+				"y": 190,
+				"w": 32,
+				"h": 30
+			},
+			"name": "Front lights"
+		},
+		{
+			"id": "realCoachBusWheelFront",
+			"role": "rubber",
+			"kind": "locomotion",
+			"mask": "M604,252 A36,36 0 1 1 676,252 A36,36 0 1 1 604,252 Z",
+			"bounds": {
+				"x": 604,
+				"y": 216,
+				"w": 72,
+				"h": 72
+			},
+			"name": "Front wheel"
+		},
+		{
+			"id": "realCoachBusWheelRear",
+			"role": "rubber",
+			"kind": "locomotion",
+			"mask": "M134,252 A36,36 0 1 1 206,252 A36,36 0 1 1 134,252 Z",
+			"bounds": {
+				"x": 134,
+				"y": 216,
+				"w": 72,
+				"h": 72
+			},
+			"name": "Rear wheel"
+		}
+	],
+	"vehicle": {
+		"width": 860,
+		"height": 360,
+		"groundY": 288,
+		"colors": [
+			"#457B9D",
+			"#F7F9FC"
+		],
+		"chassis": "slab(860, 288, 200)",
+		"slots": [
+			{
+				"id": "body",
+				"part": "realCoachBusBody",
+				"x": 445,
+				"y": 155,
+				"z": 0
+			},
+			{
+				"id": "destination",
+				"part": "realCoachBusDestinationBoard",
+				"x": 790,
+				"y": 79,
+				"z": 1,
+				"cue": true
+			},
+			{
+				"id": "windscreen",
+				"part": "realCoachBusWindscreen",
+				"x": 452,
+				"y": 134,
+				"z": 1
+			},
+			{
+				"id": "door",
+				"part": "realCoachBusDoor",
+				"x": 714,
+				"y": 170,
+				"z": 2
+			},
+			{
+				"id": "front-bumper",
+				"part": "realCoachBusFrontBumper",
+				"x": 817,
+				"y": 237,
+				"z": 3
+			},
+			{
+				"id": "rear-bumper",
+				"part": "realCoachBusRearBumper",
+				"x": 66,
+				"y": 240,
+				"z": 3
+			},
+			{
+				"id": "front-lights",
+				"part": "realCoachBusFrontLights",
+				"x": 814,
+				"y": 205,
+				"z": 4
+			},
+			{
+				"id": "wheel-l",
+				"part": "realCoachBusWheelFront",
+				"x": 640,
+				"y": 252,
+				"z": 4
+			},
+			{
+				"id": "wheel-r",
+				"part": "realCoachBusWheelRear",
+				"x": 170,
+				"y": 252,
+				"z": 4
+			}
+		]
+	}
+}
