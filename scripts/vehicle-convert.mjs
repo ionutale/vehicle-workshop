@@ -52,13 +52,18 @@ if (!dry && !existsSync(artFile)) {
 	console.error(`art module not found: ${artFile}`);
 	process.exit(1);
 }
+let hasLevelArt = false;
 if (!dry) {
 	const art = readFileSync(artFile, 'utf8');
-	for (const name of [drawName, levelName]) {
-		if (!art.includes(`export function ${name}`)) {
-			console.error(`${spec.module}.ts does not export ${name}`);
-			process.exit(1);
-		}
+	if (!art.includes(`export function ${drawName}`)) {
+		console.error(`${spec.module}.ts does not export ${drawName}`);
+		process.exit(1);
+	}
+	// Single-level art (the original hand-drawn vehicles) has no Level export; register the
+	// vehicle without a level-art entry instead of failing.
+	hasLevelArt = art.includes(`export function ${levelName}`);
+	if (!hasLevelArt) {
+		console.warn(`${spec.module}.ts has no ${levelName}; skipping level-art registration`);
 	}
 }
 
@@ -175,7 +180,8 @@ if (upsert) {
 write('src/lib/game/parts.ts', parts);
 
 let art = read('src/lib/render/realVehicles.ts');
-if (!art.includes(`from './${spec.module}'`)) {
+// Art that already lives in realVehicles.ts needs no self-import and is already keyed.
+if (spec.module !== 'realVehicles' && !art.includes(`from './${spec.module}'`)) {
 art = replaceOnce(
 	art,
 	/(import \{ drawReal[^\n]+\n)(\n)/,
@@ -183,7 +189,7 @@ art = replaceOnce(
 	'REAL_ART imports'
 );
 }
-if (!art.includes(`'${spec.id}': { draw:`)) {
+if (!new RegExp(`'?${spec.id}'?: \\{ draw:`).test(art)) {
 art = replaceOnce(
 	art,
 	/(export const REAL_ART: Record<string, RealArtSpec> = \{[\s\S]*?)(\n\};)/,
@@ -195,7 +201,7 @@ art = replaceOnce(
 write('src/lib/render/realVehicles.ts', art);
 
 let levels = read('src/lib/render/levelArt.ts');
-if (!levels.includes(`from './${spec.module}'`)) {
+if (hasLevelArt && !levels.includes(`from './${spec.module}'`)) {
 levels = replaceOnce(
 	levels,
 	/(\nexport type LevelDraw)/,
@@ -203,7 +209,7 @@ levels = replaceOnce(
 	'level registry import'
 );
 }
-if (!levels.includes(`'${spec.id}': {`) && !levels.includes(`\n\t${spec.id}: {`)) {
+if (hasLevelArt && !levels.includes(`'${spec.id}': {`) && !levels.includes(`\n\t${spec.id}: {`)) {
 levels = replaceOnce(
 	levels,
 	/(export const LEVEL_ART: Record<string, LevelArtSpec> = \{\n)/,
@@ -226,6 +232,10 @@ if (!source.includes(`id: '${spec.id}'`)) {
 }
 
 const paletteFn = target.endsWith('vehicles.ts') ? 'palette' : 'pal';
+// A slab helper is an expression; anything else is a literal SVG path and needs quotes.
+const chassis = /^[A-Za-z_$][\w$]*\(/.test(spec.vehicle.chassis)
+	? spec.vehicle.chassis
+	: `'${spec.vehicle.chassis}'`;
 const [c1, c2] = spec.vehicle.colors;
 const slots = spec.vehicle.slots
 	.map((slot) => {
@@ -245,7 +255,7 @@ const entry = `\t{
 \t\theight: ${spec.vehicle.height},
 \t\tgroundY: ${spec.vehicle.groundY},
 \t\tpalette: ${paletteFn}('${c1}', '${c2}'),
-\t\tchassisPath: ${spec.vehicle.chassis},
+\t\tchassisPath: ${chassis},
 \t\trealistic: true,
 \t\tslots: [
 ${slots}
