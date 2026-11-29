@@ -59,7 +59,8 @@ const dataUrl = await page.evaluate(
 
 				ctx.save();
 				ctx.translate(x0, y0);
-				ctx.fillStyle = '#EAF7FF';
+				// Pink, not sky blue: a missing pane must not blend into the cell background.
+				ctx.fillStyle = '#F6C7D2';
 				ctx.fillRect(0, 0, cellW, cellH);
 				ctx.strokeStyle = 'rgba(58,39,27,0.2)';
 				ctx.strokeRect(0, 0, cellW, cellH);

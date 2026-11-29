@@ -145,3 +145,17 @@ level-0 start, and a review sheet at 4 / 6 / 8 / 9. The catalogue test now asser
 - On a few machines the cab glass is drawn as part of the body mask, so the windscreen
   piece is a duplicate crop rather than a hole; level 0 looks more complete than intended
   but the piece still places and snaps.
+
+## Review findings (post-rollout)
+
+- Fixed: `spinFor` matched "Wheel" in vehicle *names* (`realWheelLoaderBody`), so the wheel
+  loader rotated its own body on drive-off. The kind must be `locomotion`.
+- Fixed: the asphalt paver's windscreen piece missed the rear pane, leaving a see-through
+  cab; the mask is now the union of both panes.
+- Fixed: the monster truck's far tyres were painted by no piece; they are now a
+  `Far wheels` piece drawn behind the body (z = -1).
+- Fixed: the armoured van's cue moved from the plain door to the roof hatch.
+- Checked and rejected: the tractor's rear wheel is drawn at the same radius as the front
+  (both `r36`), and the old five-piece entry had no scale either.
+- Known gap: 53 pieces are under the 24 px guideline on their short axis (thin boards,
+  hatches, bumpers). They stay tappable through the 44-unit hit pad, but are small to read.

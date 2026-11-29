@@ -504,7 +504,7 @@ export const FLEET: Vehicle[] = [
 			{ id: 'wheel-front', part: 'realAsphaltPaverWheelFront', x: 170, y: 216, z: 4 },
 			{ id: 'wheel-rear', part: 'realAsphaltPaverWheelRear', x: 520, y: 216, z: 4 },
 			{ id: 'screed', part: 'realAsphaltPaverScreed', x: 628, y: 207, z: 2, cue: true },
-			{ id: 'windscreen', part: 'realAsphaltPaverWindscreen', x: 163, y: 110.5, z: 1 },
+			{ id: 'windscreen', part: 'realAsphaltPaverWindscreen', x: 250, y: 109.5, z: 1 },
 			{ id: 'control-box', part: 'realAsphaltPaverControlBox', x: 167, y: 163, z: 2 },
 			{ id: 'push-roller', part: 'realAsphaltPaverPushRoller', x: 34, y: 192, z: 3 },
 			{ id: 'fuel-tank', part: 'realAsphaltPaverFuelTank', x: 526, y: 169, z: 3 },

@@ -61,12 +61,12 @@
 			"id": "realAsphaltPaverWindscreen",
 			"role": "glass",
 			"kind": "face",
-			"mask": "M140,143 L152,78 L186,78 L186,139 Z",
+			"mask": "M140,143 L152,78 L186,78 L186,139 Z M316,76 L360,76 L360,120 L316,120 Z",
 			"bounds": {
 				"x": 140,
-				"y": 78,
-				"w": 46,
-				"h": 65
+				"y": 76,
+				"w": 220,
+				"h": 67
 			},
 			"name": "Windscreen"
 		},
@@ -165,8 +165,8 @@
 			{
 				"id": "windscreen",
 				"part": "realAsphaltPaverWindscreen",
-				"x": 163.0,
-				"y": 110.5,
+				"x": 250,
+				"y": 109.5,
 				"z": 1
 			},
 			{

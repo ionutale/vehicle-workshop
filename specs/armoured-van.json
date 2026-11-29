@@ -152,8 +152,7 @@
 				"part": "realArmouredVanDoor",
 				"x": 346.0,
 				"y": 165.0,
-				"z": 2,
-				"cue": true
+				"z": 2
 			},
 			{
 				"id": "rear-door",
@@ -167,7 +166,8 @@
 				"part": "realArmouredVanHatch",
 				"x": 450.0,
 				"y": 49.0,
-				"z": 3
+				"z": 3,
+				"cue": true
 			},
 			{
 				"id": "side-board",

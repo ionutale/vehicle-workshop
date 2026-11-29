@@ -436,9 +436,9 @@ VEHICLES.push(
 		slots: [
 			{ id: 'body', part: 'realArmouredVanBody', x: 363, y: 154, z: 0 },
 			{ id: 'windscreen', part: 'realArmouredVanWindscreen', x: 121, y: 141, z: 1 },
-			{ id: 'door', part: 'realArmouredVanDoor', x: 346, y: 165, z: 2, cue: true },
+			{ id: 'door', part: 'realArmouredVanDoor', x: 346, y: 165, z: 2 },
 			{ id: 'rear-door', part: 'realArmouredVanRearDoor', x: 648, y: 167, z: 3 },
-			{ id: 'hatch', part: 'realArmouredVanHatch', x: 450, y: 49, z: 3 },
+			{ id: 'hatch', part: 'realArmouredVanHatch', x: 450, y: 49, z: 3, cue: true },
 			{ id: 'side-board', part: 'realArmouredVanSideBoard', x: 358, y: 254.5, z: 3 },
 			{ id: 'front-lights', part: 'realArmouredVanFrontLights', x: 59, y: 223, z: 4 },
 			{ id: 'wheel-l', part: 'realArmouredVanWheelFront', x: 150, y: 236, z: 4 },
@@ -836,7 +836,7 @@ VEHICLES.push(
 			{ id: 'door', part: 'realMonsterTruckDoor', x: 290, y: 156, z: 2 },
 			{ id: 'front-bumper', part: 'realMonsterTruckFrontBumper', x: 46, y: 176, z: 3 },
 			{ id: 'rear-bumper', part: 'realMonsterTruckRearBumper', x: 675, y: 174, z: 3 },
-			{ id: 'front-lights', part: 'realMonsterTruckFrontLights', x: 75, y: 165, z: 4 },
+			{ id: 'far-wheels', part: 'realMonsterTruckFarWheels', x: 402, y: 236, z: -1 },
 			{ id: 'wheel-l', part: 'realMonsterTruckWheelFront', x: 150, y: 236, z: 4 },
 			{ id: 'wheel-r', part: 'realMonsterTruckWheelRear', x: 560, y: 236, z: 4 }
 		]

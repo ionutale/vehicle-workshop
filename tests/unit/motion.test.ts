@@ -64,5 +64,8 @@ describe('wheel spin on split parts', () => {
 		expect(spinFor(PARTS.realVanWheelFront, 120)).not.toBe(0);
 		expect(spinFor(PARTS.realVanWheelRear, 120)).not.toBe(0);
 		expect(spinFor(PARTS.realVanBody, 120)).toBe(0);
+		// A vehicle whose name contains "Wheel" must not spin its own body.
+		expect(spinFor(PARTS.realWheelLoaderBody, 120)).toBe(0);
+		expect(spinFor(PARTS.realWheelLoaderFrontLights, 120)).toBe(0);
 	});
 });
