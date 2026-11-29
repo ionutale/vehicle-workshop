@@ -119,4 +119,53 @@ describe('job cutscene', () => {
 			expect(ring!.x).toBeCloseTo(fused ? stage.centreX : stage.propX, 6);
 		}
 	});
+
+	it('stays lit when the tap starts the job', () => {
+		const car = getVehicle('car');
+		const layout = computeLayout(
+			{ width: 390, height: 844 },
+			car,
+			pieceBoxes(car),
+			{ top: 0, right: 0, bottom: 0, left: 0 },
+			34
+		);
+		// The ground shadow is the first ellipse and is drawn at 0.14 * fade.
+		const shadowAlpha = (t: number, waiting = false, enter = 1) => {
+			const { ctx } = recorder();
+			const alphas: number[] = [];
+			ctx.ellipse = (() => {
+				alphas.push(ctx.globalAlpha);
+			}) as CanvasRenderingContext2D['ellipse'];
+			drawJob(ctx, car, 'dig', layout, t, false, waiting, 0.5, enter);
+			return alphas[0];
+		};
+
+		expect(shadowAlpha(0, true, 0.5)).toBeCloseTo(0.07, 6);
+		expect(shadowAlpha(0, true, 1)).toBeCloseTo(0.14, 6);
+		// The scene was already on screen when the tap landed: no second entrance fade.
+		expect(shadowAlpha(0)).toBeCloseTo(0.14, 6);
+		expect(shadowAlpha(0.5)).toBeCloseTo(0.14, 6);
+		// Only the exit fade still runs.
+		expect(shadowAlpha(0.94)).toBeCloseTo(0.07, 6);
+	});
+
+	it('holds the vehicle still with reduced motion', () => {
+		const car = getVehicle('car');
+		const layout = computeLayout(
+			{ width: 390, height: 844 },
+			car,
+			pieceBoxes(car),
+			{ top: 0, right: 0, bottom: 0, left: 0 },
+			34
+		);
+		const { ctx } = recorder();
+		const rotations: number[] = [];
+		ctx.rotate = ((angle: number) => {
+			rotations.push(angle);
+		}) as CanvasRenderingContext2D['rotate'];
+		drawJob(ctx, car, 'dig', layout, 0.5, true);
+
+		expect(rotations.length).toBeGreaterThan(0);
+		expect(rotations.filter((angle) => Math.abs(angle) > 1e-9)).toEqual([]);
+	});
 });

@@ -157,14 +157,14 @@ export function drawJob(
 	const progress = clamp01(t);
 	// The wait is fully lit once it has entered: the prop and the ring are the invitation, so
 	// they cannot fade with the job's own progress (which is 0 until the tap). `enter` is the
-	// page's short fade-in from the phase start, so the cut off the road is softened.
+	// page's short fade-in from the phase start, so the cut off the road is softened. The job
+	// itself is already on screen when the tap starts it, so it stays at full alpha until its
+	// last stretch and only then fades out.
 	const fade = waiting
 		? clamp01(enter)
-		: progress < 0.12
-			? progress / 0.12
-			: progress > 0.88
-				? (1 - progress) / 0.12
-				: 1;
+		: progress > 0.88
+			? (1 - progress) / 0.12
+			: 1;
 	const { scale, centreX, propX, size, ground, right, top, origin } = jobStage(vehicle, layout);
 	const state = createAssembly(vehicle, scale, 0, 0, 1, origin);
 	const placed = { ...state, placed: vehicle.slots.map((slot) => slot.id) };
@@ -199,7 +199,8 @@ export function drawJob(
 	ctx.save();
 	if (!waiting) {
 		ctx.translate(centreX, ground);
-		ctx.rotate(jobLean(progress));
+		// Reduced motion gets the static pose: the job must not add a pitch of its own.
+		ctx.rotate(reduced ? 0 : jobLean(progress));
 		ctx.translate(-centreX, -ground);
 	}
 	drawVehicle(ctx, vehicle, placed, jobLayout, 0, 1, 0, fade);
