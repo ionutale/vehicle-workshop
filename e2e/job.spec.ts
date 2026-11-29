@@ -39,9 +39,20 @@ test('a tap starts the job, and it plays itself if nobody taps', async ({ page }
 	await page.goto('/?test=1&vehicle=car');
 	await start(page);
 	await page.evaluate(() => (window as any).__vw.complete());
-	await page.waitForFunction(() => (window as any).__vw.state().phase === 'working');
-	const before = await page.evaluate(() => (window as any).__vw.jobs());
-	expect(await page.evaluate(() => (window as any).__vw.state().jobStartedAt)).toBeNull();
+	// One in-page read for the whole precondition: the wait only lasts `waitMs` (~520 ms in test
+	// mode), and a round trip per value can land after the auto-fire when the suite runs parallel.
+	const waiting = await page.waitForFunction(
+		() => {
+			const vw = (window as any).__vw;
+			const state = vw.state();
+			return state.phase === 'working' && state.jobStartedAt === null
+				? { jobs: vw.jobs() }
+				: false;
+		},
+		undefined,
+		{ timeout: 5000, polling: 'raf' }
+	);
+	const { jobs: before } = (await waiting.jsonValue()) as { jobs: number };
 	await page.evaluate(() => (window as any).__vw.job());
 	await expect.poll(() => page.evaluate(() => (window as any).__vw.jobs())).toBe(before + 1);
 	await page.waitForFunction(() => (window as any).__vw.state().phase === 'assembling');
