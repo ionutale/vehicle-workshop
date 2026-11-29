@@ -46,6 +46,8 @@ export interface AssemblyState {
 	phaseStartedAt: number;
 	timeScale: number;
 	arrivedAt: number | null;
+	/** When the tap started the post-build job, or null while no job is running. */
+	jobStartedAt: number | null;
 }
 
 export type AssemblyEvent =
@@ -53,6 +55,7 @@ export type AssemblyEvent =
 	| { type: 'move'; at: Point }
 	| { type: 'drop'; at: Point; now: number; shelfCenters: Record<string, Point> }
 	| { type: 'tick'; now: number }
+	| { type: 'job'; now: number }
 	| {
 			type: 'arrive';
 			vehicleId: string;
@@ -107,7 +110,8 @@ export function createAssembly(
 		snapRadius,
 		phaseStartedAt: now,
 		timeScale,
-		arrivedAt: null
+		arrivedAt: null,
+		jobStartedAt: null
 	};
 }
 
@@ -203,12 +207,23 @@ export function reduce(state: AssemblyState, event: AssemblyEvent): AssemblyStat
 				return { ...state, phase: 'driving', phaseStartedAt: state.phaseStartedAt + t.readyMs };
 			}
 			if (state.phase === 'driving' && elapsed >= t.driveMs) {
-				return { ...state, phase: 'working', phaseStartedAt: state.phaseStartedAt + t.driveMs };
+				return {
+					...state,
+					phase: 'working',
+					phaseStartedAt: state.phaseStartedAt + t.driveMs,
+					jobStartedAt: null
+				};
 			}
 			if (state.phase === 'arriving' && elapsed >= t.arriveMs) {
 				return { ...state, phase: 'assembling', phaseStartedAt: event.now };
 			}
 			return state;
+		}
+
+		case 'job': {
+			// One job per shift: the tap only counts while the vehicle works, and only once.
+			if (state.phase !== 'working' || state.jobStartedAt !== null) return state;
+			return { ...state, jobStartedAt: event.now };
 		}
 
 		case 'arrive': {
@@ -227,7 +242,8 @@ export function reduce(state: AssemblyState, event: AssemblyEvent): AssemblyStat
 				origin,
 				snapRadius: event.snapRadius ?? state.snapRadius,
 				phaseStartedAt: event.now,
-				arrivedAt: event.now
+				arrivedAt: event.now,
+				jobStartedAt: null
 			};
 		}
 	}

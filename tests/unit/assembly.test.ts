@@ -135,6 +135,20 @@ describe('assembly reducer', () => {
 		expect(s.placed).toEqual([]);
 	});
 
+	it('fires a job once, and only while working', () => {
+		const working = { ...base(), phase: 'working' as const, phaseStartedAt: 0, jobStartedAt: null };
+		const fired = reduce(working, { type: 'job', now: 500 });
+		expect(fired.jobStartedAt).toBe(500);
+		expect(reduce(fired, { type: 'job', now: 900 }).jobStartedAt).toBe(500);
+		expect(reduce(base(), { type: 'job', now: 500 }).jobStartedAt).toBeNull();
+	});
+
+	it('clears the job when the next vehicle arrives', () => {
+		const fired = { ...base(), phase: 'working' as const, jobStartedAt: 500 };
+		const arrived = reduce(fired, { type: 'arrive', vehicleId: 'car', now: 1000 });
+		expect(arrived.jobStartedAt).toBeNull();
+	});
+
 	it('arrives with the trimmed level view it is handed, not the full catalogue entry', () => {
 		const view = vehicleAtLevel(car, 0);
 		const arrived = reduce(base(), {
