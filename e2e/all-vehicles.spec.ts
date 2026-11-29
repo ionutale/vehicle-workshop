@@ -138,8 +138,8 @@ test('a wheel dropped on the other wheel ghost still lands', async ({ page }) =>
 	await expect(stage).toHaveAttribute('data-vehicle', 'car');
 
 	const rects = await page.evaluate(() => (window as any).__vw.rects());
-	const wheels = rects.slots.filter((s: any) => (s.part === 'wheel' || /Wheel$/.test(s.part)));
-	const piece = rects.shelf.filter((p: any) => (p.part === 'wheel' || /Wheel$/.test(p.part)))[0];
+	const wheels = rects.slots.filter((s: any) => (s.part === 'wheel' || /Wheel/.test(s.part)));
+	const piece = rects.shelf.filter((p: any) => (p.part === 'wheel' || /Wheel/.test(p.part)))[0];
 
 	// Aim at the far wheel's ghost, not the one nearest the shelf entry.
 	const far = wheels.find((w: any) => w.x !== piece.x) ?? wheels[1];

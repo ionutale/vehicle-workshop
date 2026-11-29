@@ -47,15 +47,18 @@ export const VEHICLES: Vehicle[] = [
 		height: 260,
 		groundY: 235,
 		palette: palette('#4EA8DE', '#FFF9EC'),
-		chassisPath:
-			'M20,150 Q20,145 26,145 L150,145 L170,105 Q178,90 196,90 L274,90 Q292,90 300,105 L320,145 L454,145 Q460,145 460,155 L460,185 Q460,200 445,200 L35,200 Q20,200 20,185 Z',
+		chassisPath: 'M20,150 Q20,145 26,145 L150,145 L170,105 Q178,90 196,90 L274,90 Q292,90 300,105 L320,145 L454,145 Q460,145 460,155 L460,185 Q460,200 445,200 L35,200 Q20,200 20,185 Z',
 		realistic: true,
 		slots: [
 			{ id: 'body', part: 'realCarBody', x: 260, y: 197.5, z: 0 },
+			{ id: 'grille', part: 'realCarGrille', x: 46, y: 189, z: 3, cue: true },
 			{ id: 'cabin', part: 'realCarCabin', x: 266, y: 137, z: 1 },
 			{ id: 'door', part: 'realCarDoor', x: 278.5, y: 194, z: 2 },
-			{ id: 'wheel-l', part: 'realCarWheel', x: 120, y: 208, z: 4 },
-			{ id: 'wheel-r', part: 'realCarWheel', x: 390, y: 208, z: 4, flip: true }
+			{ id: 'front-bumper', part: 'realCarFrontBumper', x: 38, y: 214, z: 3 },
+			{ id: 'rear-bumper', part: 'realCarRearBumper', x: 480, y: 215, z: 3 },
+			{ id: 'back-lights', part: 'realCarBackLights', x: 482, y: 192, z: 3 },
+			{ id: 'wheel-l', part: 'realCarWheelFront', x: 120, y: 208, z: 4 },
+			{ id: 'wheel-r', part: 'realCarWheelRear', x: 390, y: 208, z: 4 }
 		]
 	},
 	{

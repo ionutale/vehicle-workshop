@@ -375,7 +375,32 @@ export type PartId =
 	| 'realLimousineRearBumper'
 	| 'realLimousineFrontLights'
 	| 'realLimousineWheelFront'
-	| 'realLimousineWheelRear';
+	| 'realLimousineWheelRear'
+	| 'realRaceCarWing'
+	| 'realRaceCarWindscreen'
+	| 'realRaceCarIntake'
+	| 'realRaceCarFrontBumper'
+	| 'realRaceCarRearBumper'
+	| 'realRaceCarWheelFront'
+	| 'realRaceCarWheelRear'
+	| 'realMilkFloatCanopy'
+	| 'realMilkFloatDash'
+	| 'realMilkFloatSeat'
+	| 'realMilkFloatFrontBumper'
+	| 'realMilkFloatWheelFront'
+	| 'realMilkFloatWheelRear'
+	| 'realQuadBikeBars'
+	| 'realQuadBikeFrontRack'
+	| 'realQuadBikeEngine'
+	| 'realQuadBikeFootboards'
+	| 'realQuadBikeWheelFront'
+	| 'realQuadBikeWheelRear'
+	| 'realCarGrille'
+	| 'realCarFrontBumper'
+	| 'realCarRearBumper'
+	| 'realCarBackLights'
+	| 'realCarWheelFront'
+	| 'realCarWheelRear';
 
 export type Role = 'shell' | 'glass' | 'rubber' | 'trim' | 'lamp';
 
@@ -434,7 +459,7 @@ export const PARTS: Record<PartId, PartShape> = {
 		'shell',
 		'body',
 		'car',
-		'M35,235 L35,196 Q35,180 50,176 L100,170 L140,160 L380,160 L430,168 L470,174 Q485,178 485,194 L485,235 Z M86,208 A34,34 0 1 1 154,208 A34,34 0 1 1 86,208 Z M356,208 A34,34 0 1 1 424,208 A34,34 0 1 1 356,208 Z',
+		'M35,235 L35,196 Q35,180 50,176 L100,170 L140,160 L380,160 L430,168 L470,174 Q485,178 485,194 L485,235 Z M86,208 A34,34 0 1 1 154,208 A34,34 0 1 1 86,208 Z M356,208 A34,34 0 1 1 424,208 A34,34 0 1 1 356,208 Z M222,166 L335,166 L335,222 L222,222 Z M32,176 L60,176 L60,202 L32,202 Z M26,202 L50,202 L50,226 L26,226 Z M466,204 L494,204 L494,226 L466,226 Z M470,180 L494,180 L494,204 L470,204 Z',
 		{ x: 35, y: 160, w: 450, h: 75 }
 	),
 	realCarCabin: realPart(
@@ -451,7 +476,7 @@ export const PARTS: Record<PartId, PartShape> = {
 		'detail',
 		'car',
 		'M222,166 L335,166 L335,222 L222,222 Z',
-		{ x: 220, y: 164, w: 117, h: 60 }
+		{ x: 222, y: 166, w: 113, h: 56 }
 	),
 	realCarWheel: realPart(
 		'realCarWheel',
@@ -1850,7 +1875,7 @@ export const PARTS: Record<PartId, PartShape> = {
 		'shell',
 		'body',
 		'race-car',
-		'M22,248 L22,226 Q22,218 32,216 L96,204 L168,194 L214,190 L260,152 Q263,149 268,149 L334,149 Q340,149 344,154 L390,190 L486,196 L540,202 L618,202 Q640,203 645,218 L648,240 Q649,248 640,248 Z M556,126 L654,126 L654,140 L556,140 Z M548,116 L556,116 L556,148 L548,148 Z M654,116 L662,116 L662,148 L654,148 Z M570,140 L577,140 L577,202 L570,202 Z M604,140 L611,140 L611,202 L604,202 Z M14,248 L102,248 L102,256 L22,256 Q14,256 14,248 Z M584,248 L640,248 L640,256 L584,256 Z',
+		'M22,248 L22,226 Q22,218 32,216 L96,204 L168,194 L214,190 L260,152 Q263,149 268,149 L334,149 Q340,149 344,154 L390,190 L486,196 L540,202 L618,202 Q640,203 645,218 L648,240 Q649,248 640,248 Z M220,189 L254,157 L274,157 L240,189 Z M302,198 L364,198 L364,242 L302,242 Z M386,203 L452,199 L458,208 L458,224 Q458,229 452,229 L392,229 Q386,229 386,223 Z M14,226 L102,226 L102,256 L22,256 Q14,256 14,248 Z M584,226 L648,226 L648,256 L584,256 Z',
 		{ x: 14, y: 116, w: 648, h: 140 }
 	),
 	realRaceCarWindows: realPart(
@@ -2482,7 +2507,7 @@ export const PARTS: Record<PartId, PartShape> = {
 		'shell',
 		'body',
 		'quad-bike',
-		'M76,208 L76,196 Q76,188 90,186 L158,186 Q172,185 176,196 L182,204 Q186,196 196,194 L202,194 L202,170 L196,172 Q189,173 188,169 Q187,164 194,163 L213,151 Q219,150 220,155 Q221,160 214,161 L209,162 L209,196 Q224,198 240,197 L262,199 Q268,200 270,205 L354,200 L360,190 L362,186 L436,186 Q454,186 454,200 Q454,216 438,222 L372,228 L354,234 L348,242 L210,242 L198,234 L94,228 Q80,226 78,216 Z M106,174 L180,174 L180,182 L162,182 L162,186 L152,186 L152,182 L118,182 L118,186 L108,186 L108,182 L106,182 Z M98.5,236 A31.5,31.5 0 1 1 161.5,236 A31.5,31.5 0 1 1 98.5,236 Z M368.5,236 A31.5,31.5 0 1 1 431.5,236 A31.5,31.5 0 1 1 368.5,236 Z',
+		'M76,208 L76,196 Q76,188 90,186 L158,186 Q172,185 176,196 L182,204 Q186,196 196,194 L202,194 L202,170 L196,172 Q189,173 188,169 Q187,164 194,163 L213,151 Q219,150 220,155 Q221,160 214,161 L209,162 L209,196 Q224,198 240,197 L262,199 Q268,200 270,205 L354,200 L360,190 L362,186 L436,186 Q454,186 454,200 Q454,216 438,222 L372,228 L354,234 L348,242 L210,242 L198,234 L94,228 Q80,226 78,216 Z M106,174 L180,174 L180,182 L162,182 L162,186 L152,186 L152,182 L118,182 L118,186 L108,186 L108,182 L106,182 Z M98.5,236 A31.5,31.5 0 1 1 161.5,236 A31.5,31.5 0 1 1 98.5,236 Z M368.5,236 A31.5,31.5 0 1 1 431.5,236 A31.5,31.5 0 1 1 368.5,236 Z M362,174 L452,174 L452,182 L448,182 L448,186 L438,186 L438,182 L382,182 L382,186 L372,186 L372,182 L362,182 Z M106,174 L180,174 L180,182 L162,182 L162,186 L152,186 L152,182 L118,182 L118,186 L108,186 L108,182 L106,182 Z M202,170 L196,172 Q189,173 188,169 Q187,164 194,163 L213,151 Q219,150 220,155 Q221,160 214,161 L209,162 L209,194 L202,194 Z M276,202 L276,196 Q276,186 286,180 L296,172 Q304,167 312,166 L334,166 Q342,166 345,174 L346,188 L346,202 Z M294,211 L330,211 L330,234 L294,234 Z M198,228 L294,228 L294,240 L198,240 Z M330,228 L366,228 L366,240 L330,240 Z',
 		{ x: 76, y: 150, w: 378, h: 92 }
 	),
 	realQuadBikeSeat: realPart(
@@ -2490,8 +2515,8 @@ export const PARTS: Record<PartId, PartShape> = {
 		'trim',
 		'detail',
 		'quad-bike',
-		'M272,164 L348,164 L348,202 L272,202 Z',
-		{ x: 272, y: 164, w: 76, h: 38 }
+		'M276,202 L276,196 Q276,186 286,180 L296,172 Q304,167 312,166 L334,166 Q342,166 345,174 L346,188 L346,202 Z',
+		{ x: 276, y: 166, w: 70, h: 36 }
 	),
 	realQuadBikeRack: realPart(
 		'realQuadBikeRack',
@@ -3186,7 +3211,7 @@ export const PARTS: Record<PartId, PartShape> = {
 		'shell',
 		'body',
 		'milk-float',
-		'M48,84 L48,74 Q48,64 60,64 L526,64 Q538,64 538,74 L538,84 Z M38,222 L38,172 Q38,158 50,154 L70,150 L92,84 L124,84 L124,222 Z M124,158 L144,158 L144,204 L124,204 Z M124,204 L538,204 L538,222 L124,222 Z M152,204 L152,181 Q152,172 162,172 L204,172 L204,204 Z M204,204 L204,158 Q204,150 212,150 Q220,150 220,158 L220,204 Z M462,84 L474,84 L474,204 L462,204 Z M520,84 L532,84 L532,204 L520,204 Z M474,96 L520,96 L520,104 L474,104 Z M474,132 L520,132 L520,140 L474,140 Z M474,168 L520,168 L520,176 L474,176 Z M477,111 L477,132 L489,132 L489,111 L485,111 L485,104 L481,104 L481,111 Z M491,111 L491,132 L503,132 L503,111 L499,111 L499,104 L495,104 L495,111 Z M505,111 L505,132 L517,132 L517,111 L513,111 L513,104 L509,104 L509,111 Z M477,147 L477,168 L489,168 L489,147 L485,147 L485,140 L481,140 L481,147 Z M491,147 L491,168 L503,168 L503,147 L499,147 L499,140 L495,140 L495,147 Z M505,147 L505,168 L517,168 L517,147 L513,147 L513,140 L509,140 L509,147 Z M477,183 L477,204 L489,204 L489,183 L485,183 L485,176 L481,176 L481,183 Z M491,183 L491,204 L503,204 L503,183 L499,183 L499,176 L495,176 L495,183 Z M505,183 L505,204 L517,204 L517,183 L513,183 L513,176 L509,176 L509,183 Z M22,196 L38,196 L38,222 L22,222 Z M520,222 L538,222 L538,236 L520,236 Z',
+		'M48,84 L48,74 Q48,64 60,64 L526,64 Q538,64 538,74 L538,84 Z M38,222 L38,172 Q38,158 50,154 L70,150 L92,84 L124,84 L124,222 Z M124,158 L144,158 L144,204 L124,204 Z M124,204 L538,204 L538,222 L124,222 Z M152,204 L152,181 Q152,172 162,172 L204,172 L204,204 Z M204,204 L204,158 Q204,150 212,150 Q220,150 220,158 L220,204 Z M462,84 L474,84 L474,204 L462,204 Z M520,84 L532,84 L532,204 L520,204 Z M474,96 L520,96 L520,104 L474,104 Z M474,132 L520,132 L520,140 L474,140 Z M474,168 L520,168 L520,176 L474,176 Z M477,111 L477,132 L489,132 L489,111 L485,111 L485,104 L481,104 L481,111 Z M491,111 L491,132 L503,132 L503,111 L499,111 L499,104 L495,104 L495,111 Z M505,111 L505,132 L517,132 L517,111 L513,111 L513,104 L509,104 L509,111 Z M477,147 L477,168 L489,168 L489,147 L485,147 L485,140 L481,140 L481,147 Z M491,147 L491,168 L503,168 L503,147 L499,147 L499,140 L495,140 L495,147 Z M505,147 L505,168 L517,168 L517,147 L513,147 L513,140 L509,140 L509,147 Z M477,183 L477,204 L489,204 L489,183 L485,183 L485,176 L481,176 L481,183 Z M491,183 L491,204 L503,204 L503,183 L499,183 L499,176 L495,176 L495,183 Z M505,183 L505,204 L517,204 L517,183 L513,183 L513,176 L509,176 L509,183 Z M22,196 L38,196 L38,222 L22,222 Z M520,222 L538,222 L538,236 L520,236 Z M48,84 L48,74 Q48,64 60,64 L526,64 Q538,64 538,74 L538,84 Z M124,158 L144,158 L144,204 L124,204 Z M152,204 L152,181 Q152,172 162,172 L204,172 L204,204 Z M204,204 L204,158 Q204,150 212,150 Q220,150 220,158 L220,204 Z M76,148 L93,89 L114,89 L108,150 Z M22,196 L124,196 L124,222 L22,222 Z',
 		{ x: 22, y: 64, w: 516, h: 172 }
 	),
 	realMilkFloatWindows: realPart(
@@ -3397,12 +3422,212 @@ export const PARTS: Record<PartId, PartShape> = {
 		'M618,240 A32,32 0 1 1 682,240 A32,32 0 1 1 618,240 Z',
 		{ x: 618, y: 208, w: 64, h: 64 }
 	),
+	realRaceCarWing: realPart(
+		'realRaceCarWing',
+		'trim',
+		'detail',
+		'race-car',
+		'M556,126 L654,126 L654,140 L556,140 Z M548,116 L556,116 L556,148 L548,148 Z M654,116 L662,116 L662,148 L654,148 Z M570,140 L577,140 L577,202 L570,202 Z M604,140 L611,140 L611,202 L604,202 Z',
+		{ x: 548, y: 116, w: 114, h: 86 }
+	),
+	realRaceCarWindscreen: realPart(
+		'realRaceCarWindscreen',
+		'glass',
+		'face',
+		'race-car',
+		'M220,189 L254,157 L274,157 L240,189 Z',
+		{ x: 220, y: 157, w: 54, h: 32 }
+	),
+	realRaceCarIntake: realPart(
+		'realRaceCarIntake',
+		'trim',
+		'detail',
+		'race-car',
+		'M386,203 L452,199 L458,208 L458,224 Q458,229 452,229 L392,229 Q386,229 386,223 Z',
+		{ x: 386, y: 199, w: 72, h: 30 }
+	),
+	realRaceCarFrontBumper: realPart(
+		'realRaceCarFrontBumper',
+		'trim',
+		'detail',
+		'race-car',
+		'M14,226 L102,226 L102,256 L22,256 Q14,256 14,248 Z',
+		{ x: 14, y: 226, w: 88, h: 30 }
+	),
+	realRaceCarRearBumper: realPart(
+		'realRaceCarRearBumper',
+		'trim',
+		'detail',
+		'race-car',
+		'M584,226 L648,226 L648,256 L584,256 Z',
+		{ x: 584, y: 226, w: 64, h: 30 }
+	),
+	realRaceCarWheelFront: realPart(
+		'realRaceCarWheelFront',
+		'rubber',
+		'locomotion',
+		'race-car',
+		'M110,244 A30,30 0 1 1 170,244 A30,30 0 1 1 110,244 Z',
+		{ x: 110, y: 214, w: 60, h: 60 }
+	),
+	realRaceCarWheelRear: realPart(
+		'realRaceCarWheelRear',
+		'rubber',
+		'locomotion',
+		'race-car',
+		'M490,244 A30,30 0 1 1 550,244 A30,30 0 1 1 490,244 Z',
+		{ x: 490, y: 214, w: 60, h: 60 }
+	),
+	realMilkFloatCanopy: realPart(
+		'realMilkFloatCanopy',
+		'trim',
+		'detail',
+		'milk-float',
+		'M48,84 L48,74 Q48,64 60,64 L526,64 Q538,64 538,74 L538,84 Z',
+		{ x: 48, y: 64, w: 490, h: 20 }
+	),
+	realMilkFloatDash: realPart(
+		'realMilkFloatDash',
+		'trim',
+		'detail',
+		'milk-float',
+		'M124,158 L144,158 L144,204 L124,204 Z',
+		{ x: 124, y: 158, w: 20, h: 46 }
+	),
+	realMilkFloatSeat: realPart(
+		'realMilkFloatSeat',
+		'trim',
+		'detail',
+		'milk-float',
+		'M152,204 L152,181 Q152,172 162,172 L204,172 L204,204 Z M204,204 L204,158 Q204,150 212,150 Q220,150 220,158 L220,204 Z',
+		{ x: 152, y: 150, w: 68, h: 54 }
+	),
+	realMilkFloatFrontBumper: realPart(
+		'realMilkFloatFrontBumper',
+		'trim',
+		'detail',
+		'milk-float',
+		'M22,196 L124,196 L124,222 L22,222 Z',
+		{ x: 22, y: 196, w: 102, h: 26 }
+	),
+	realMilkFloatWheelFront: realPart(
+		'realMilkFloatWheelFront',
+		'rubber',
+		'locomotion',
+		'milk-float',
+		'M102,236 A28,28 0 1 1 158,236 A28,28 0 1 1 102,236 Z',
+		{ x: 102, y: 208, w: 56, h: 56 }
+	),
+	realMilkFloatWheelRear: realPart(
+		'realMilkFloatWheelRear',
+		'rubber',
+		'locomotion',
+		'milk-float',
+		'M372,236 A28,28 0 1 1 428,236 A28,28 0 1 1 372,236 Z',
+		{ x: 372, y: 208, w: 56, h: 56 }
+	),
+	realQuadBikeBars: realPart(
+		'realQuadBikeBars',
+		'trim',
+		'detail',
+		'quad-bike',
+		'M202,170 L196,172 Q189,173 188,169 Q187,164 194,163 L213,151 Q219,150 220,155 Q221,160 214,161 L209,162 L209,194 L202,194 Z',
+		{ x: 188, y: 150, w: 32, h: 44 }
+	),
+	realQuadBikeFrontRack: realPart(
+		'realQuadBikeFrontRack',
+		'trim',
+		'detail',
+		'quad-bike',
+		'M106,174 L180,174 L180,182 L162,182 L162,186 L152,186 L152,182 L118,182 L118,186 L108,186 L108,182 L106,182 Z',
+		{ x: 106, y: 174, w: 74, h: 12 }
+	),
+	realQuadBikeEngine: realPart(
+		'realQuadBikeEngine',
+		'trim',
+		'detail',
+		'quad-bike',
+		'M294,211 L330,211 L330,234 L294,234 Z',
+		{ x: 294, y: 211, w: 36, h: 23 }
+	),
+	realQuadBikeFootboards: realPart(
+		'realQuadBikeFootboards',
+		'trim',
+		'detail',
+		'quad-bike',
+		'M198,228 L294,228 L294,240 L198,240 Z M330,228 L366,228 L366,240 L330,240 Z',
+		{ x: 198, y: 228, w: 168, h: 12 }
+	),
+	realQuadBikeWheelFront: realPart(
+		'realQuadBikeWheelFront',
+		'rubber',
+		'locomotion',
+		'quad-bike',
+		'M100,236 A30,30 0 1 1 160,236 A30,30 0 1 1 100,236 Z',
+		{ x: 100, y: 206, w: 60, h: 60 }
+	),
+	realQuadBikeWheelRear: realPart(
+		'realQuadBikeWheelRear',
+		'rubber',
+		'locomotion',
+		'quad-bike',
+		'M370,236 A30,30 0 1 1 430,236 A30,30 0 1 1 370,236 Z',
+		{ x: 370, y: 206, w: 60, h: 60 }
+	),
+	realCarGrille: realPart(
+		'realCarGrille',
+		'trim',
+		'detail',
+		'car',
+		'M32,176 L60,176 L60,202 L32,202 Z',
+		{ x: 32, y: 176, w: 28, h: 26 }
+	),
+	realCarFrontBumper: realPart(
+		'realCarFrontBumper',
+		'trim',
+		'detail',
+		'car',
+		'M26,202 L50,202 L50,226 L26,226 Z',
+		{ x: 26, y: 202, w: 24, h: 24 }
+	),
+	realCarRearBumper: realPart(
+		'realCarRearBumper',
+		'trim',
+		'detail',
+		'car',
+		'M466,204 L494,204 L494,226 L466,226 Z',
+		{ x: 466, y: 204, w: 28, h: 22 }
+	),
+	realCarBackLights: realPart(
+		'realCarBackLights',
+		'lamp',
+		'detail',
+		'car',
+		'M470,180 L494,180 L494,204 L470,204 Z',
+		{ x: 470, y: 180, w: 24, h: 24 }
+	),
+	realCarWheelFront: realPart(
+		'realCarWheelFront',
+		'rubber',
+		'locomotion',
+		'car',
+		'M86,208 A34,34 0 1 1 154,208 A34,34 0 1 1 86,208 Z',
+		{ x: 86, y: 174, w: 68, h: 68 }
+	),
+	realCarWheelRear: realPart(
+		'realCarWheelRear',
+		'rubber',
+		'locomotion',
+		'car',
+		'M356,208 A34,34 0 1 1 424,208 A34,34 0 1 1 356,208 Z',
+		{ x: 356, y: 174, w: 68, h: 68 }
+	),
 
 };
 
 /** Child-facing names for the label and speech. Every part has one. */
 export const PART_NAMES: Record<PartId, string> = {
-	realCarBody: 'Body',
+	realCarBody: 'Car body',
 	realCarCabin: 'Cabin',
 	realCarDoor: 'Door',
 	realCarWheel: 'Wheel',
@@ -3579,7 +3804,7 @@ export const PART_NAMES: Record<PartId, string> = {
 	realLimousineWindows: 'Windows',
 	realLimousineDoor: 'Rear passenger door',
 	realLimousineWheel: 'Wheel',
-	realRaceCarBody: 'Race car',
+	realRaceCarBody: 'Race car body',
 	realRaceCarWindows: 'Canopy glass',
 	realRaceCarDoor: 'Door',
 	realRaceCarWheel: 'Wheel',
@@ -3658,8 +3883,8 @@ export const PART_NAMES: Record<PartId, string> = {
 	realSteamRollerCanopy: 'Canopy',
 	realSteamRollerDrum: 'Front drum',
 	realSteamRollerWheel: 'Wheel',
-	realQuadBikeBody: 'Quad bike',
-	realQuadBikeSeat: 'Seat',
+	realQuadBikeBody: 'Quad bike body',
+	realQuadBikeSeat: 'Saddle',
 	realQuadBikeRack: 'Cargo rack',
 	realQuadBikeWheel: 'Wheel',
 	realMiniDumperBody: 'Mini dumper',
@@ -3746,8 +3971,8 @@ export const PART_NAMES: Record<PartId, string> = {
 	realIceCreamTruckWindows: 'Windows',
 	realIceCreamTruckHatch: 'Serving hatch',
 	realIceCreamTruckWheel: 'Wheel',
-	realMilkFloatBody: 'Milk float',
-	realMilkFloatWindows: 'Windows',
+	realMilkFloatBody: 'Milk float body',
+	realMilkFloatWindows: 'Windscreen',
 	realMilkFloatCrates: 'Milk crates',
 	realMilkFloatWheel: 'Wheel',
 	realVanWindscreen: 'Windscreen',
@@ -3773,6 +3998,31 @@ export const PART_NAMES: Record<PartId, string> = {
 	realLimousineFrontLights: 'Front lights',
 	realLimousineWheelFront: 'Front wheel',
 	realLimousineWheelRear: 'Rear wheel',
+	realRaceCarWing: 'Rear wing',
+	realRaceCarWindscreen: 'Windscreen',
+	realRaceCarIntake: 'Side intake',
+	realRaceCarFrontBumper: 'Front bumper',
+	realRaceCarRearBumper: 'Rear bumper',
+	realRaceCarWheelFront: 'Front wheel',
+	realRaceCarWheelRear: 'Rear wheel',
+	realMilkFloatCanopy: 'Canopy',
+	realMilkFloatDash: 'Dash',
+	realMilkFloatSeat: 'Driver seat',
+	realMilkFloatFrontBumper: 'Front bumper',
+	realMilkFloatWheelFront: 'Front wheel',
+	realMilkFloatWheelRear: 'Rear wheel',
+	realQuadBikeBars: 'Handlebars',
+	realQuadBikeFrontRack: 'Front rack',
+	realQuadBikeEngine: 'Engine',
+	realQuadBikeFootboards: 'Footboards',
+	realQuadBikeWheelFront: 'Front wheel',
+	realQuadBikeWheelRear: 'Rear wheel',
+	realCarGrille: 'Grille',
+	realCarFrontBumper: 'Front bumper',
+	realCarRearBumper: 'Rear bumper',
+	realCarBackLights: 'Back lights',
+	realCarWheelFront: 'Front wheel',
+	realCarWheelRear: 'Rear wheel',
 
 };
 

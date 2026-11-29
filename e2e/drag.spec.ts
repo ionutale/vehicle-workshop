@@ -7,8 +7,8 @@ test('a wheel can be dragged from the shelf onto the car', async ({ page }) => {
 	const stage = page.getByTestId('stage');
 	await expect(stage).toHaveAttribute('data-vehicle', 'car');
 	const rects = await page.evaluate(() => (window as any).__vw.rects());
-	const wheel = rects.shelf.find((p: any) => (p.part === 'wheel' || /Wheel$/.test(p.part)));
-	const slot = rects.slots.find((p: any) => (p.part === 'wheel' || /Wheel$/.test(p.part)));
+	const wheel = rects.shelf.find((p: any) => (p.part === 'wheel' || /Wheel/.test(p.part)));
+	const slot = rects.slots.find((p: any) => (p.part === 'wheel' || /Wheel/.test(p.part)));
 	await page.mouse.move(wheel.x + wheel.w / 2, wheel.y + wheel.h / 2);
 	await page.mouse.down();
 	await page.mouse.move(slot.x, slot.y, { steps: 12 });
@@ -39,7 +39,7 @@ test('releasing outside the play area cancels the drag', async ({ page }) => {
 	const stage = page.getByTestId('stage');
 	await expect(stage).toHaveAttribute('data-vehicle', 'car');
 	const rects = await page.evaluate(() => (window as any).__vw.rects());
-	const wheel = rects.shelf.find((p: any) => (p.part === 'wheel' || /Wheel$/.test(p.part)));
+	const wheel = rects.shelf.find((p: any) => (p.part === 'wheel' || /Wheel/.test(p.part)));
 
 	await page.mouse.move(wheel.x + wheel.w / 2, wheel.y + wheel.h / 2);
 	await page.mouse.down();

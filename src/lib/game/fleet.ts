@@ -840,10 +840,14 @@ export const FLEET: Vehicle[] = [
 		realistic: true,
 		slots: [
 			{ id: 'body', part: 'realMilkFloatBody', x: 280, y: 150, z: 0 },
-			{ id: 'windows', part: 'realMilkFloatWindows', x: 95, y: 119.5, z: 1 },
-			{ id: 'crates', part: 'realMilkFloatCrates', x: 337, y: 146, z: 2 },
-			{ id: 'wheel-l', part: 'realMilkFloatWheel', x: 130, y: 236, z: 4 },
-			{ id: 'wheel-r', part: 'realMilkFloatWheel', x: 400, y: 236, z: 4, flip: true }
+			{ id: 'crates', part: 'realMilkFloatCrates', x: 337, y: 146, z: 2, cue: true },
+			{ id: 'windscreen', part: 'realMilkFloatWindows', x: 95, y: 119.5, z: 1 },
+			{ id: 'canopy', part: 'realMilkFloatCanopy', x: 293, y: 74, z: 3 },
+			{ id: 'dash', part: 'realMilkFloatDash', x: 134, y: 181, z: 2 },
+			{ id: 'seat', part: 'realMilkFloatSeat', x: 186, y: 177, z: 3 },
+			{ id: 'front-bumper', part: 'realMilkFloatFrontBumper', x: 73, y: 209, z: 3 },
+			{ id: 'wheel-l', part: 'realMilkFloatWheelFront', x: 130, y: 236, z: 4 },
+			{ id: 'wheel-r', part: 'realMilkFloatWheelRear', x: 400, y: 236, z: 4 }
 		]
 	},
 	{
@@ -874,9 +878,13 @@ export const FLEET: Vehicle[] = [
 		realistic: true,
 		slots: [
 			{ id: 'body', part: 'realQuadBikeBody', x: 265, y: 196, z: 0 },
-			{ id: 'seat', part: 'realQuadBikeSeat', x: 310, y: 183, z: 1 },
-			{ id: 'rack', part: 'realQuadBikeRack', x: 407, y: 180, z: 2 },
-			{ id: 'wheel-l', part: 'realQuadBikeWheel', x: 130, y: 236, z: 4 },
-			{ id: 'wheel-r', part: 'realQuadBikeWheel', x: 400, y: 236, z: 4, flip: true }
+			{ id: 'rack', part: 'realQuadBikeRack', x: 407, y: 180, z: 2, cue: true },
+			{ id: 'seat', part: 'realQuadBikeSeat', x: 311, y: 184, z: 1 },
+			{ id: 'bars', part: 'realQuadBikeBars', x: 204, y: 172, z: 1 },
+			{ id: 'front-rack', part: 'realQuadBikeFrontRack', x: 143, y: 180, z: 2 },
+			{ id: 'engine', part: 'realQuadBikeEngine', x: 312, y: 222.5, z: 2 },
+			{ id: 'footboards', part: 'realQuadBikeFootboards', x: 282, y: 234, z: 2 },
+			{ id: 'wheel-l', part: 'realQuadBikeWheelFront', x: 130, y: 236, z: 4 },
+			{ id: 'wheel-r', part: 'realQuadBikeWheelRear', x: 400, y: 236, z: 4 }
 		]
 	}];

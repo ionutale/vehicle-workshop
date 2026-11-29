@@ -28,7 +28,7 @@ test('the first vehicle asks for four pieces and widens after three builds', asy
 	await page.reload();
 	await start(page);
 	await expect(page.getByTestId('stage')).toHaveAttribute('data-level', '1');
-	await expect(page.getByTestId('stage')).toHaveAttribute('data-tray', '5');
+	await expect(page.getByTestId('stage')).toHaveAttribute('data-tray', '6');
 });
 
 test('the second vehicle is completable by real drags at level 0', async ({ page }) => {

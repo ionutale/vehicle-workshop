@@ -1,0 +1,202 @@
+{
+	"id": "car",
+	"name": "Car",
+	"module": "realVehicles",
+	"artWidth": 600,
+	"artHeight": 260,
+	"parts": [
+		{
+			"id": "realCarBody",
+			"role": "shell",
+			"kind": "body",
+			"mask": "M35,235 L35,196 Q35,180 50,176 L100,170 L140,160 L380,160 L430,168 L470,174 Q485,178 485,194 L485,235 Z M86,208 A34,34 0 1 1 154,208 A34,34 0 1 1 86,208 Z M356,208 A34,34 0 1 1 424,208 A34,34 0 1 1 356,208 Z M222,166 L335,166 L335,222 L222,222 Z M32,176 L60,176 L60,202 L32,202 Z M26,202 L50,202 L50,226 L26,226 Z M466,204 L494,204 L494,226 L466,226 Z M470,180 L494,180 L494,204 L470,204 Z",
+			"bounds": {
+				"x": 35,
+				"y": 160,
+				"w": 450,
+				"h": 75
+			},
+			"name": "Car body"
+		},
+		{
+			"id": "realCarCabin",
+			"role": "shell",
+			"kind": "face",
+			"mask": "M140,162 L170,124 Q180,112 198,112 L330,112 Q348,112 360,126 L392,162 Z",
+			"bounds": {
+				"x": 140,
+				"y": 112,
+				"w": 252,
+				"h": 50
+			},
+			"name": "Cabin"
+		},
+		{
+			"id": "realCarDoor",
+			"role": "trim",
+			"kind": "detail",
+			"mask": "M222,166 L335,166 L335,222 L222,222 Z",
+			"bounds": {
+				"x": 222,
+				"y": 166,
+				"w": 113,
+				"h": 56
+			},
+			"name": "Door"
+		},
+		{
+			"id": "realCarGrille",
+			"role": "trim",
+			"kind": "detail",
+			"mask": "M32,176 L60,176 L60,202 L32,202 Z",
+			"bounds": {
+				"x": 32,
+				"y": 176,
+				"w": 28,
+				"h": 26
+			},
+			"name": "Grille"
+		},
+		{
+			"id": "realCarFrontBumper",
+			"role": "trim",
+			"kind": "detail",
+			"mask": "M26,202 L50,202 L50,226 L26,226 Z",
+			"bounds": {
+				"x": 26,
+				"y": 202,
+				"w": 24,
+				"h": 24
+			},
+			"name": "Front bumper"
+		},
+		{
+			"id": "realCarRearBumper",
+			"role": "trim",
+			"kind": "detail",
+			"mask": "M466,204 L494,204 L494,226 L466,226 Z",
+			"bounds": {
+				"x": 466,
+				"y": 204,
+				"w": 28,
+				"h": 22
+			},
+			"name": "Rear bumper"
+		},
+		{
+			"id": "realCarBackLights",
+			"role": "lamp",
+			"kind": "detail",
+			"mask": "M470,180 L494,180 L494,204 L470,204 Z",
+			"bounds": {
+				"x": 470,
+				"y": 180,
+				"w": 24,
+				"h": 24
+			},
+			"name": "Back lights"
+		},
+		{
+			"id": "realCarWheelFront",
+			"role": "rubber",
+			"kind": "locomotion",
+			"mask": "M86,208 A34,34 0 1 1 154,208 A34,34 0 1 1 86,208 Z",
+			"bounds": {
+				"x": 86,
+				"y": 174,
+				"w": 68,
+				"h": 68
+			},
+			"name": "Front wheel"
+		},
+		{
+			"id": "realCarWheelRear",
+			"role": "rubber",
+			"kind": "locomotion",
+			"mask": "M356,208 A34,34 0 1 1 424,208 A34,34 0 1 1 356,208 Z",
+			"bounds": {
+				"x": 356,
+				"y": 174,
+				"w": 68,
+				"h": 68
+			},
+			"name": "Rear wheel"
+		}
+	],
+	"vehicle": {
+		"width": 600,
+		"height": 260,
+		"groundY": 235,
+		"colors": [
+			"#4EA8DE",
+			"#FFF9EC"
+		],
+		"chassis": "M20,150 Q20,145 26,145 L150,145 L170,105 Q178,90 196,90 L274,90 Q292,90 300,105 L320,145 L454,145 Q460,145 460,155 L460,185 Q460,200 445,200 L35,200 Q20,200 20,185 Z",
+		"slots": [
+			{
+				"id": "body",
+				"part": "realCarBody",
+				"x": 260,
+				"y": 197.5,
+				"z": 0
+			},
+			{
+				"id": "grille",
+				"part": "realCarGrille",
+				"x": 46,
+				"y": 189,
+				"cue": true,
+				"z": 3
+			},
+			{
+				"id": "cabin",
+				"part": "realCarCabin",
+				"x": 266,
+				"y": 137,
+				"z": 1
+			},
+			{
+				"id": "door",
+				"part": "realCarDoor",
+				"x": 278.5,
+				"y": 194,
+				"z": 2
+			},
+			{
+				"id": "front-bumper",
+				"part": "realCarFrontBumper",
+				"x": 38,
+				"y": 214,
+				"z": 3
+			},
+			{
+				"id": "rear-bumper",
+				"part": "realCarRearBumper",
+				"x": 480,
+				"y": 215,
+				"z": 3
+			},
+			{
+				"id": "back-lights",
+				"part": "realCarBackLights",
+				"x": 482,
+				"y": 192,
+				"z": 3
+			},
+			{
+				"id": "wheel-l",
+				"part": "realCarWheelFront",
+				"x": 120,
+				"y": 208,
+				"z": 4
+			},
+			{
+				"id": "wheel-r",
+				"part": "realCarWheelRear",
+				"x": 390,
+				"y": 208,
+				"z": 4
+			}
+		]
+	}
+}
