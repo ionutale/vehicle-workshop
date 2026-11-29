@@ -503,8 +503,10 @@
 					now - state.phaseStartedAt
 				);
 			} else if (state.phase === 'working') {
-				const jobT = clamp01((now - state.phaseStartedAt) / timings.workMs);
-				drawJob(ctx, vehicle, jobOf(vehicle), layout, jobT, reduced);
+				const waiting = state.jobStartedAt === null;
+				const jobT = waiting ? 0 : clamp01((now - state.jobStartedAt!) / timings.workMs);
+				const pulse = (Math.sin(now / 140) + 1) / 2;
+				drawJob(ctx, vehicle, jobOf(vehicle), layout, jobT, reduced, waiting, pulse);
 			} else {
 				const arrivedT = clamp01((now - (state.arrivedAt ?? now)) / timings.arriveMs);
 				const offset = -(vehicle.width * layout.gameScale) * (1 - easeOutBack(arrivedT));

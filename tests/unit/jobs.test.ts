@@ -4,10 +4,16 @@ import { getVehicle, VEHICLES } from '#lib/game/vehicles';
 import { computeLayout } from '#lib/game/layout';
 import { pieceBoxes } from '#lib/render/tray';
 import { JOB_KINDS, type JobKind } from '#lib/game/jobs';
-import { drawJob, jobStage } from '#lib/render/jobs';
+import { drawJob, jobLean, jobStage } from '#lib/render/jobs';
 import { recorder, stubPath } from './canvas-recorder';
 
 const jobs: JobKind[] = [...JOB_KINDS];
+
+it('leans the vehicle while the job acts, and not at rest', () => {
+	expect(jobLean(0)).toBe(0);
+	expect(jobLean(1)).toBeCloseTo(0, 6);
+	expect(jobLean(0.5)).toBeGreaterThan(0);
+});
 
 describe('job cutscene', () => {
 	beforeEach(stubPath);

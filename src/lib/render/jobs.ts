@@ -132,17 +132,31 @@ export function jobStage(vehicle: Vehicle, layout: Layout): JobStage {
 	};
 }
 
+/** The small forward lean the vehicle takes through its action, peaking mid-job. */
+export function jobLean(progress: number): number {
+	return Math.sin(Math.max(0, Math.min(1, progress)) * Math.PI) * 0.035;
+}
+
 export function drawJob(
 	ctx: CanvasRenderingContext2D,
 	vehicle: Vehicle,
 	job: JobKind,
 	layout: Layout,
 	t: number,
-	reduced: boolean
+	reduced: boolean,
+	waiting = false,
+	pulse = 0
 ): void {
 	const progress = clamp01(t);
-	const fade =
-		progress < 0.12 ? progress / 0.12 : progress > 0.88 ? (1 - progress) / 0.12 : 1;
+	// The wait is fully lit: the prop and the ring are the invitation, so they cannot fade
+	// with the job's own progress (which is 0 until the tap).
+	const fade = waiting
+		? 1
+		: progress < 0.12
+			? progress / 0.12
+			: progress > 0.88
+				? (1 - progress) / 0.12
+				: 1;
 	const { scale, centreX, propX, size, ground, right, top, origin } = jobStage(vehicle, layout);
 	const state = createAssembly(vehicle, scale, 0, 0, 1, origin);
 	const placed = { ...state, placed: vehicle.slots.map((slot) => slot.id) };
@@ -159,9 +173,11 @@ export function drawJob(
 	ctx.beginPath();
 	ctx.ellipse(centreX, ground, (vehicle.width * scale) / 2 + size, size * 0.3, 0, 0, Math.PI * 2);
 	ctx.fill();
-	ctx.globalAlpha = fade;
 
-	drawProp(ctx, job, progress, reduced, fade, {
+	if (waiting) inviteRing(ctx, propX, ground - size * 0.9, size, reduced ? 0.5 : pulse);
+
+	ctx.globalAlpha = fade;
+	drawProp(ctx, job, waiting ? 0.12 : progress, reduced, fade, {
 		vehicle,
 		propX,
 		ground,
@@ -171,8 +187,31 @@ export function drawJob(
 	});
 
 	ctx.globalAlpha = 1;
+	ctx.save();
+	if (!waiting) {
+		ctx.translate(centreX, ground);
+		ctx.rotate(jobLean(progress));
+		ctx.translate(-centreX, -ground);
+	}
 	drawVehicle(ctx, vehicle, placed, jobLayout, 0, 1, 0, fade);
 	ctx.restore();
+	ctx.restore();
+}
+
+/** The breathing ring around the waiting prop: the toddler's "tap me" cue. */
+function inviteRing(
+	ctx: CanvasRenderingContext2D,
+	x: number,
+	y: number,
+	size: number,
+	pulse: number
+): void {
+	ctx.globalAlpha = 0.2 + 0.5 * pulse;
+	ctx.strokeStyle = '#FFD166';
+	ctx.lineWidth = Math.max(2, size * 0.12);
+	ctx.beginPath();
+	ctx.arc(x, y, size * (1.1 + 0.25 * pulse), 0, Math.PI * 2);
+	ctx.stroke();
 }
 
 interface Stage {
