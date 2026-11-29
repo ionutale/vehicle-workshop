@@ -61,9 +61,51 @@ test('reduced motion fires the job without waiting', async ({ page }) => {
 	await start(page);
 	await page.evaluate(() => (window as any).__vw.complete());
 	await page.waitForFunction(() => (window as any).__vw.state().phase === 'working');
-	await page.waitForFunction(
-		() => (window as any).__vw.state().jobStartedAt !== null,
+	const fired = await page.waitForFunction(
+		() => {
+			const state = (window as any).__vw.state();
+			return state.phase === 'working' && state.jobStartedAt !== null
+				? { jobStartedAt: state.jobStartedAt, phaseStartedAt: state.phaseStartedAt }
+				: false;
+		},
 		undefined,
 		{ timeout: 2000, polling: 'raf' }
 	);
+	const { jobStartedAt, phaseStartedAt } = (await fired.jsonValue()) as {
+		jobStartedAt: number;
+		phaseStartedAt: number;
+	};
+	// Waiting would put this delta near the 520 ms `waitMs`; reduced motion fires on entry.
+	expect(jobStartedAt - phaseStartedAt).toBeLessThan(200);
+});
+
+test('a resize after the job fires keeps its start time', async ({ page }) => {
+	await page.setViewportSize({ width: 1280, height: 720 });
+	await page.goto('/?test=1&vehicle=car');
+	await start(page);
+	await page.evaluate(() => (window as any).__vw.complete());
+	await page.waitForFunction(() => (window as any).__vw.state().phase === 'working');
+	await page.evaluate(() => (window as any).__vw.job());
+	await page.waitForFunction(() => (window as any).__vw.state().jobStartedAt !== null);
+	const before = await page.evaluate(() => {
+		const vw = (window as any).__vw;
+		return { jobStartedAt: vw.state().jobStartedAt, jobs: vw.jobs(), realigns: vw.realigns() };
+	});
+	expect(before.jobStartedAt).not.toBeNull();
+
+	await page.setViewportSize({ width: 900, height: 900 });
+	// Sample in the page on the first frame after `realign` has run: earlier would read the
+	// pre-resize state, and a round trip could miss a reset between frames.
+	const after = await page.waitForFunction(
+		(since: number) => {
+			const vw = (window as any).__vw;
+			if (vw.realigns() <= since) return false;
+			return { jobStartedAt: vw.state().jobStartedAt, jobs: vw.jobs() };
+		},
+		before.realigns,
+		{ timeout: 2000, polling: 'raf' }
+	);
+	const state = (await after.jsonValue()) as { jobStartedAt: number | null; jobs: number };
+	expect(state.jobStartedAt).toBe(before.jobStartedAt);
+	expect(state.jobs).toBe(before.jobs);
 });

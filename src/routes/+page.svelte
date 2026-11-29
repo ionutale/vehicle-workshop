@@ -136,6 +136,7 @@
 		let stallNoted = false;
 		let builds = 0;
 		let jobs = 0;
+		let realigns = 0;
 
 		const dust = createDust();
 		const confetti = createConfetti();
@@ -269,6 +270,7 @@
 		};
 
 		const realign = (at: Point | null) => {
+			realigns++;
 			const previous = state;
 			const scaleRatio = layout.gameScale / Math.max(previous.gameScale, 0.0001);
 			const fresh = createAssembly(
@@ -792,7 +794,8 @@
 					vehicleId: state.vehicleId,
 					placed: [...state.placed],
 					tray: shelfPieces().length,
-					jobStartedAt: state.jobStartedAt
+					jobStartedAt: state.jobStartedAt,
+					phaseStartedAt: state.phaseStartedAt
 				}),
 				frames: () => frames,
 				motion: () => ({ enabled: !reduced, reduced, hidden: document.hidden }),
@@ -804,6 +807,7 @@
 				garage: () => [...prefs.garage],
 				builds: () => builds,
 				jobs: () => jobs,
+				realigns: () => realigns,
 				scene: () => scene,
 				drag: () => {
 					if (!state.drag) return null;
