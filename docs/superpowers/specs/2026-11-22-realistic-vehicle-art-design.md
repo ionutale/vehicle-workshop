@@ -128,6 +128,7 @@ The body/house includes the cab so the four-piece tier never leaves a hole. The 
 83. **Milk float (done):** open-sided electric float with a canopy and stacked milk crates at Level 5; 5 pieces, 4 at the first tier.
 84. **Fleet complete:** all 86 catalogue vehicles now use realistic, level-aware art.
 85. **Generic art removed (done):** the unused generic parts, the detail overlay and the fallback draw path are gone; every piece now draws from a cut-out tile.
+86. **Nine-piece rollout (done):** every vehicle now carries the same kit - body, front and rear wheel, windscreen, door, front and rear bumper, front lights - plus one special that names it and carries the cue. Level ramp is 4 -> 6 -> 8 -> 9; the recipe lives in `2026-11-29-nine-piece-recipe.md`.
 
 Each batch keeps the same cut-out method: one full illustration, 5–6 masks, four-piece minimum.
 

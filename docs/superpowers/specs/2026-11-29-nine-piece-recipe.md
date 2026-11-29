@@ -127,13 +127,21 @@ A kit piece is replaced, not skipped, when the vehicle has no such feature:
 | Mini dumper | Skip |
 | Steam roller | Front drum |
 
-## Done so far
+## Done
 
-- **Limousine** — nine pieces, fixed kit, cue on the middle windows.
-- Van and taxi still carry their pilot splits (richer than the kit); they are retrofitted
-  last, once the kit has proven itself across a batch.
+All 86 vehicles are split. Every catalogue entry has exactly nine slots, a cue in the
+level-0 start, and a review sheet at 4 / 6 / 8 / 9. The catalogue test now asserts
+`slots.length === 9`; the 121 parts left unreferenced by the split are deleted.
 
-## Not yet done
+## Known compromises
 
-Everything else. Each vehicle needs four to five new masks authored against its art
-module, a spec entry, and a review-sheet pass at levels 0–3.
+- Some bodies already cut a piece out at five pieces; those holes are not appended twice.
+- Fittings that straddle the silhouette leave a small baked-in fragment at low levels
+  (mini-dumper seat, steam-roller far wheel).
+- Forklift and skid-steer ROPS canopies are baked as well as drawn, because cutting them
+  left floating posts at levels 0–1.
+- The tractor keeps one wheel part for both tyres, as its art draws them at different
+  sizes with a slot scale.
+- On a few machines the cab glass is drawn as part of the body mask, so the windscreen
+  piece is a duplicate crop rather than a hole; level 0 looks more complete than intended
+  but the piece still places and snaps.

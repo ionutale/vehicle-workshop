@@ -12,7 +12,7 @@ describe('part names', () => {
 	it('uses child-friendly names for the realistic kits', () => {
 		expect(partName('realFireLadder')).toBe('Ladder');
 		expect(partName('realDiggerBucket')).toBe('Bucket');
-		expect(partName('realBusWindows')).toBe('Windows');
-		expect(partName('realTruckBox')).toBe('Box');
+		expect(partName('realBusWindscreen')).toBe('Windscreen');
+		expect(partName('realBoxTruckCargoBox')).toBe('Box');
 	});
 });

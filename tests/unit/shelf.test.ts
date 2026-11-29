@@ -104,7 +104,7 @@ describe('shelf affordances', () => {
 	it('pads a tiny piece to a reachable target', () => {
 		const piece = {
 			slotId: 'light',
-			part: 'realCarWheel' as const,
+			part: 'realCarWheelFront' as const,
 			rect: { x: 100, y: 100, w: 10, h: 10 }
 		};
 		const pieces = [piece];
