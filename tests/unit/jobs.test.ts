@@ -89,6 +89,45 @@ describe('job cutscene', () => {
 		}
 	});
 
+	it('rests a prop at the work site before the tap', () => {
+		const car = getVehicle('car');
+		const layout = computeLayout(
+			{ width: 390, height: 844 },
+			car,
+			pieceBoxes(car),
+			{ top: 0, right: 0, bottom: 0, left: 0 },
+			34
+		);
+		const stage = jobStage(car, layout);
+		// `dig` draws nothing at progress 0 by design: its ring marks bare ground. The fused
+		// `roll` and `beep` props rest against the vehicle itself, where their marks cannot be
+		// told apart from the vehicle's own artwork.
+		const noSeparateProp = new Set<JobKind>(['dig', 'roll', 'beep']);
+
+		for (const job of jobs) {
+			if (noSeparateProp.has(job)) continue;
+			const { ctx } = recorder();
+			const xs: number[] = [];
+			const at = (x: number) => xs.push(x);
+			ctx.moveTo = ((x: number) => at(x)) as CanvasRenderingContext2D['moveTo'];
+			ctx.lineTo = ((x: number) => at(x)) as CanvasRenderingContext2D['lineTo'];
+			ctx.quadraticCurveTo = ((_cx: number, _cy: number, x: number) =>
+				at(x)) as CanvasRenderingContext2D['quadraticCurveTo'];
+			ctx.arc = ((x: number) => at(x)) as CanvasRenderingContext2D['arc'];
+			ctx.ellipse = ((x: number) => at(x)) as CanvasRenderingContext2D['ellipse'];
+			ctx.rect = ((x: number) => at(x)) as CanvasRenderingContext2D['rect'];
+			ctx.fillRect = ((x: number) => at(x)) as CanvasRenderingContext2D['fillRect'];
+			ctx.strokeRect = ((x: number) => at(x)) as CanvasRenderingContext2D['strokeRect'];
+
+			drawJob(ctx, car, job, layout, 0, false, true, 0.5, 1);
+
+			// The invite ring is a single arc at propX, so a rested prop has to add its own
+			// marks near it. The 2.6× band is the widest prop reach from the bounds test.
+			const nearProp = xs.filter((x) => Math.abs(x - stage.propX) <= stage.size * 2.6);
+			expect(nearProp.length, `no prop at rest for ${job}`).toBeGreaterThan(1);
+		}
+	});
+
 	it('puts the invite ring on the prop, or on the vehicle when the prop is fused to it', () => {
 		const car = getVehicle('car');
 		const layout = computeLayout(

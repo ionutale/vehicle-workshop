@@ -53,8 +53,21 @@ test('a tap starts the job, and it plays itself if nobody taps', async ({ page }
 		{ timeout: 5000, polling: 'raf' }
 	);
 	const { jobs: before } = (await waiting.jsonValue()) as { jobs: number };
-	await page.evaluate(() => (window as any).__vw.job());
-	await expect.poll(() => page.evaluate(() => (window as any).__vw.jobs())).toBe(before + 1);
+	// Fire and read the cause in the same in-page turn. A job that starts before the 520 ms
+	// `waitMs` can only have been started on purpose; the auto-fire is always at or after it,
+	// so counting jobs alone would also pass when the tap did nothing.
+	const fired = await page.evaluate(() => {
+		const vw = (window as any).__vw;
+		vw.job();
+		const state = vw.state();
+		return {
+			jobs: vw.jobs(),
+			delta: state.jobStartedAt === null ? null : state.jobStartedAt - state.phaseStartedAt
+		};
+	});
+	expect(fired.jobs).toBe(before + 1);
+	expect(fired.delta).not.toBeNull();
+	expect(fired.delta!).toBeLessThan(520);
 	await page.waitForFunction(() => (window as any).__vw.state().phase === 'assembling');
 	await page.evaluate(() => (window as any).__vw.complete());
 	// Sample in the page: jobStartedAt is only non-null for the length of the job beat, and a
@@ -64,6 +77,78 @@ test('a tap starts the job, and it plays itself if nobody taps', async ({ page }
 		undefined,
 		{ timeout: 5000, polling: 'raf' }
 	);
+});
+
+test('a real tap on the canvas starts the job', async ({ page }) => {
+	await page.setViewportSize({ width: 390, height: 844 });
+	await page.goto('/?test=1&vehicle=car');
+	await start(page);
+	await page.evaluate(() => (window as any).__vw.complete());
+	await page.waitForFunction(
+		() => {
+			const state = (window as any).__vw.state();
+			return state.phase === 'working' && state.jobStartedAt === null;
+		},
+		undefined,
+		{ timeout: 5000, polling: 'raf' }
+	);
+	const viewport = page.viewportSize()!;
+	// The middle of the picture, not the mute corner: a real pointer event must reach the
+	// listener the page wires to the canvas, which `__vw.job()` never does.
+	await page.mouse.click(viewport.width / 2, viewport.height / 2);
+	const fired = await page.waitForFunction(
+		() => {
+			const state = (window as any).__vw.state();
+			return state.phase === 'working' && state.jobStartedAt !== null
+				? { delta: state.jobStartedAt - state.phaseStartedAt }
+				: false;
+		},
+		undefined,
+		{ timeout: 5000, polling: 'raf' }
+	);
+	const { delta } = (await fired.jsonValue()) as { delta: number };
+	// Same cause assertion as above: earlier than the 520 ms auto-fire means the tap did it.
+	expect(delta).toBeLessThan(520);
+});
+
+test('a tap where the mute note was starts the job without muting', async ({ page }) => {
+	await page.setViewportSize({ width: 390, height: 844 });
+	await page.goto('/?test=1&vehicle=car');
+	await start(page);
+	const stage = page.getByTestId('stage');
+	await expect(stage).toHaveAttribute('data-muted', 'false');
+	const corner = await page.evaluate(() => {
+		const rect = (window as any).__vw.rects().mute;
+		return { x: rect.x + rect.w / 2, y: rect.y + rect.h / 2 };
+	});
+	await page.evaluate(() => (window as any).__vw.complete());
+	await page.waitForFunction(
+		() => {
+			const state = (window as any).__vw.state();
+			return state.phase === 'working' && state.jobStartedAt === null;
+		},
+		undefined,
+		{ timeout: 5000, polling: 'raf' }
+	);
+	const frame = await page.evaluate(() => (window as any).__vw.frames());
+	// The shelf and its mute note are not drawn during the job, so this tap is a job tap only.
+	await page.mouse.click(corner.x, corner.y);
+	await page.waitForFunction(
+		() => {
+			const state = (window as any).__vw.state();
+			return state.phase === 'working' && state.jobStartedAt !== null;
+		},
+		undefined,
+		{ timeout: 5000, polling: 'raf' }
+	);
+	// `data-muted` is written by the render loop, so wait for a paint after the tap before
+	// reading it; the previous frame's value would otherwise win the race.
+	await page.waitForFunction(
+		(since: number) => (window as any).__vw.frames() > since,
+		frame,
+		{ timeout: 2000, polling: 'raf' }
+	);
+	await expect(stage).toHaveAttribute('data-muted', 'false');
 });
 
 test('reduced motion fires the job without waiting', async ({ page }) => {

@@ -305,6 +305,9 @@
 
 		const onMutePointer = (event: PointerEvent) => {
 			if (screen !== 'game') return;
+			// The shelf, and the mute icon with it, is not drawn during the job beat. A hit test
+			// there would let a corner tap silence the game with no icon left to undo it.
+			if (state.phase === 'working') return;
 			const world = toWorld({ x: event.clientX, y: event.clientY });
 			const button = layout.muteButton;
 			if (
@@ -335,8 +338,12 @@
 		element.addEventListener('pointerleave', clearClient);
 
 		// While the vehicle waits at the work site the whole scene is the button; a toddler aims
-		// at the picture, not at the prop. fireJob ignores the tap outside that wait.
-		const onJobTap = () => fireJob(nowMs());
+		// at the picture, not at the prop. fireJob ignores the tap outside that wait. Only the
+		// primary left-button contact counts: a second finger or a right-click is not a tap.
+		const onJobTap = (event: PointerEvent) => {
+			if (!event.isPrimary || event.button !== 0) return;
+			fireJob(nowMs());
+		};
 		element.addEventListener('pointerdown', onJobTap);
 
 		const detachPointer = attachPointerHandlers(element, {
