@@ -1,7 +1,7 @@
 # Job Tap — design
 
 **Date:** 2026-11-29
-**Status:** proposed
+**Status:** done (2026-11-29)
 
 ## Intent
 
@@ -68,6 +68,14 @@ child saw happen", not "vehicles that reached the site".
   working, but the timeouts must still fit within the scaled `waitMs`.
 - A tap anywhere could be hit accidentally while the child celebrates; the wait state starts
   only after the drive-off animation, which is already a natural pause.
+
+## As built
+
+- The waiting prop rests at `progress = 0`; `logs` and `cars` needed a small guard so they are visible at rest.
+- A 150 ms entry fade softens the cut into the wait; the acting branch holds `fade = 1` so the tap does not blink the scene.
+- The invite ring sits at `propX`, except `roll` and `beep`, whose prop is fused to the vehicle — there it sits on the vehicle.
+- `jobLean` is gated by `reduced`, so reduced motion keeps a static pose.
+- `dig` has no prop at rest, so its ring marks empty ground; left as the intended "tap to dig" spot.
 
 ## Left to the builder
 
