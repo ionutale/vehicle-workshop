@@ -166,7 +166,18 @@ describe('assembly reducer', () => {
 	});
 
 	it('compresses the timeline in test mode but keeps the order', () => {
-		expect(timeline(0.2)).toEqual({ readyMs: 100, driveMs: 240, workMs: 600, arriveMs: 80 });
+		expect(timeline(0.2)).toEqual({
+			readyMs: 100,
+			driveMs: 240,
+			workMs: 600,
+			waitMs: 520,
+			arriveMs: 80
+		});
+	});
+
+	it('waits before the job fires by itself', () => {
+		expect(timeline(1).waitMs).toBe(2600);
+		expect(timeline(0.2).waitMs).toBeCloseTo(520);
 	});
 
 	it('finds no candidate when the part has no empty slot left', () => {

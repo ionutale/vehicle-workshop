@@ -71,12 +71,14 @@ export function timeline(timeScale: number): {
 	readyMs: number;
 	driveMs: number;
 	workMs: number;
+	waitMs: number;
 	arriveMs: number;
 } {
 	return {
 		readyMs: 500 * timeScale,
 		driveMs: 1200 * timeScale,
 		workMs: 3000 * timeScale,
+		waitMs: 2600 * timeScale,
 		arriveMs: 400 * timeScale
 	};
 }

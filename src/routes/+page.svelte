@@ -285,6 +285,8 @@
 				placed: previous.placed,
 				phaseStartedAt: previous.phaseStartedAt,
 				arrivedAt: previous.arrivedAt,
+				// A resize must not restart a job that already fired.
+				jobStartedAt: previous.jobStartedAt,
 				drag: previous.drag
 					? {
 							...previous.drag,
@@ -329,6 +331,11 @@
 		element.addEventListener('pointermove', trackClient);
 		element.addEventListener('pointerdown', trackClient);
 		element.addEventListener('pointerleave', clearClient);
+
+		// While the vehicle waits at the work site the whole scene is the button; a toddler aims
+		// at the picture, not at the prop. fireJob ignores the tap outside that wait.
+		const onJobTap = () => fireJob(nowMs());
+		element.addEventListener('pointerdown', onJobTap);
 
 		const detachPointer = attachPointerHandlers(element, {
 			isActive: () => screen === 'game' && state.phase === 'assembling' && state.drag === null,
@@ -404,6 +411,16 @@
 			celebrate();
 			recordBuild(baseVehicle.id);
 			noteBuildFinished();
+			needsPaint = true;
+		};
+
+		// The job is the child's payoff: a tap starts it, and the wait block below starts it for
+		// them if they do not. The sound and the count land on the action, not on arrival.
+		const fireJob = (now: number) => {
+			if (state.phase !== 'working' || state.jobStartedAt !== null) return;
+			state = reduce(state, { type: 'job', now });
+			jobs++;
+			audio.job(jobOf(vehicle));
 			needsPaint = true;
 		};
 
@@ -640,8 +657,6 @@
 				if (state.phase === 'working') {
 					// The job is its own vignette; leftover paper from the cheer would clutter it.
 					confetti.clear();
-					jobs++;
-					audio.job(jobOf(vehicle));
 				}
 				if (state.phase === 'assembling' && previousPhase === 'arriving') {
 					audio.voice(familyOf(vehicle));
@@ -651,9 +666,12 @@
 			lastPhase = state.phase;
 
 			if (state.phase === 'working') {
-				const workMs = timeline(state.timeScale).workMs;
-				const elapsed = now - state.phaseStartedAt;
-				if (elapsed >= (reduced ? workMs * 0.5 : workMs)) handOff(now);
+				const t = timeline(state.timeScale);
+				if (state.jobStartedAt === null) {
+					if (now - state.phaseStartedAt >= (reduced ? 0 : t.waitMs)) fireJob(now);
+				} else if (now - state.jobStartedAt >= (reduced ? t.workMs * 0.5 : t.workMs)) {
+					handOff(now);
+				}
 			}
 
 			const hadHint = hintSlotId;
@@ -773,7 +791,8 @@
 					phase: state.phase,
 					vehicleId: state.vehicleId,
 					placed: [...state.placed],
-					tray: shelfPieces().length
+					tray: shelfPieces().length,
+					jobStartedAt: state.jobStartedAt
 				}),
 				frames: () => frames,
 				motion: () => ({ enabled: !reduced, reduced, hidden: document.hidden }),
@@ -781,7 +800,7 @@
 				confetti: () => confetti.live(),
 				level: () => prefs.difficulty.level,
 				family: () => familyOf(vehicle),
-				job: () => jobOf(vehicle),
+				job: () => fireJob(nowMs()),
 				garage: () => [...prefs.garage],
 				builds: () => builds,
 				jobs: () => jobs,
@@ -846,6 +865,7 @@
 			element.removeEventListener('pointerdown', onMutePointer);
 			element.removeEventListener('pointermove', trackClient);
 			element.removeEventListener('pointerdown', trackClient);
+			element.removeEventListener('pointerdown', onJobTap);
 			element.removeEventListener('pointerleave', clearClient);
 			document.removeEventListener('visibilitychange', onVisibility);
 			window.removeEventListener('resize', onResize);

@@ -34,3 +34,36 @@ for (const [id, job, viewport] of [
 		await expect(stage).toHaveAttribute('data-phase', 'assembling', { timeout: 3_000 });
 	});
 }
+
+test('a tap starts the job, and it plays itself if nobody taps', async ({ page }) => {
+	await page.goto('/?test=1&vehicle=car');
+	await start(page);
+	await page.evaluate(() => (window as any).__vw.complete());
+	await page.waitForFunction(() => (window as any).__vw.state().phase === 'working');
+	const before = await page.evaluate(() => (window as any).__vw.jobs());
+	expect(await page.evaluate(() => (window as any).__vw.state().jobStartedAt)).toBeNull();
+	await page.evaluate(() => (window as any).__vw.job());
+	await expect.poll(() => page.evaluate(() => (window as any).__vw.jobs())).toBe(before + 1);
+	await page.waitForFunction(() => (window as any).__vw.state().phase === 'assembling');
+	await page.evaluate(() => (window as any).__vw.complete());
+	// Sample in the page: jobStartedAt is only non-null for the length of the job beat, and a
+	// round-trip poll can land outside that window when the suite runs in parallel.
+	await page.waitForFunction(
+		() => (window as any).__vw.state().jobStartedAt !== null,
+		undefined,
+		{ timeout: 5000, polling: 'raf' }
+	);
+});
+
+test('reduced motion fires the job without waiting', async ({ page }) => {
+	await page.emulateMedia({ reducedMotion: 'reduce' });
+	await page.goto('/?test=1&vehicle=car');
+	await start(page);
+	await page.evaluate(() => (window as any).__vw.complete());
+	await page.waitForFunction(() => (window as any).__vw.state().phase === 'working');
+	await page.waitForFunction(
+		() => (window as any).__vw.state().jobStartedAt !== null,
+		undefined,
+		{ timeout: 2000, polling: 'raf' }
+	);
+});
