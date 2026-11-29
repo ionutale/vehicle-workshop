@@ -87,12 +87,12 @@
 			"id": "realAllTerrainCraneFrontBumper",
 			"role": "trim",
 			"kind": "detail",
-			"mask": "M14,260 L38,260 L38,284 L14,284 Z",
+			"mask": "M14,259 L38,259 L38,285 L14,285 Z",
 			"bounds": {
 				"x": 14,
-				"y": 260,
+				"y": 259,
 				"w": 24,
-				"h": 24
+				"h": 26
 			},
 			"name": "Front bumper"
 		},
@@ -113,12 +113,12 @@
 			"id": "realAllTerrainCraneFrontLights",
 			"role": "lamp",
 			"kind": "detail",
-			"mask": "M26,258 L50,258 L50,282 L26,282 Z",
+			"mask": "M26,257 L50,257 L50,283 L26,283 Z",
 			"bounds": {
 				"x": 26,
-				"y": 258,
+				"y": 257,
 				"w": 24,
-				"h": 24
+				"h": 26
 			},
 			"name": "Front lights"
 		}

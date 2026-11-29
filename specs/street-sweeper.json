@@ -61,11 +61,11 @@
 			"id": "realStreetSweeperFrontBumper",
 			"role": "trim",
 			"kind": "detail",
-			"mask": "M14,218 L38,218 L38,256 L14,256 Z",
+			"mask": "M13,218 L39,218 L39,256 L13,256 Z",
 			"bounds": {
-				"x": 14,
+				"x": 13,
 				"y": 218,
-				"w": 24,
+				"w": 26,
 				"h": 38
 			},
 			"name": "Front bumper"
@@ -87,11 +87,11 @@
 			"id": "realStreetSweeperFrontLights",
 			"role": "lamp",
 			"kind": "detail",
-			"mask": "M32,186 L56,186 L56,218 L32,218 Z",
+			"mask": "M31,186 L57,186 L57,218 L31,218 Z",
 			"bounds": {
-				"x": 32,
+				"x": 31,
 				"y": 186,
-				"w": 24,
+				"w": 26,
 				"h": 32
 			},
 			"name": "Front lights"

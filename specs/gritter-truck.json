@@ -74,11 +74,11 @@
 			"id": "realGritterTruckFrontLights",
 			"role": "lamp",
 			"kind": "detail",
-			"mask": "M82,196 L104,196 L104,226 L82,226 Z",
+			"mask": "M80,196 L106,196 L106,226 L80,226 Z",
 			"bounds": {
-				"x": 82,
+				"x": 80,
 				"y": 196,
-				"w": 22,
+				"w": 26,
 				"h": 30
 			},
 			"name": "Front lights"

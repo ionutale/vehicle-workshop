@@ -35,12 +35,12 @@
 			"id": "realMotorGraderDoor",
 			"role": "trim",
 			"kind": "detail",
-			"mask": "M572,104 L640,104 L640,126 L572,126 Z",
+			"mask": "M572,102 L640,102 L640,128 L572,128 Z",
 			"bounds": {
 				"x": 572,
-				"y": 104,
+				"y": 102,
 				"w": 68,
-				"h": 22
+				"h": 26
 			},
 			"name": "Door"
 		},
@@ -61,11 +61,11 @@
 			"id": "realMotorGraderRearBumper",
 			"role": "trim",
 			"kind": "detail",
-			"mask": "M764,150 L786,150 L786,206 L764,206 Z",
+			"mask": "M762,150 L788,150 L788,206 L762,206 Z",
 			"bounds": {
-				"x": 764,
+				"x": 762,
 				"y": 150,
-				"w": 22,
+				"w": 26,
 				"h": 56
 			},
 			"name": "Rear bumper"

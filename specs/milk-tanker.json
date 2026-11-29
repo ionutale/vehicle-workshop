@@ -87,12 +87,12 @@
 			"id": "realMilkTankerFrontLights",
 			"role": "lamp",
 			"kind": "detail",
-			"mask": "M26,230 L50,230 L50,254 L26,254 Z",
+			"mask": "M26,229 L50,229 L50,255 L26,255 Z",
 			"bounds": {
 				"x": 26,
-				"y": 230,
+				"y": 229,
 				"w": 24,
-				"h": 24
+				"h": 26
 			},
 			"name": "Front lights"
 		},

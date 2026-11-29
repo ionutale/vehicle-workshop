@@ -61,12 +61,12 @@
 			"id": "realRoadRollerBeacon",
 			"role": "lamp",
 			"kind": "detail",
-			"mask": "M294,62 L318,62 L318,86 L294,86 Z",
+			"mask": "M294,61 L318,61 L318,87 L294,87 Z",
 			"bounds": {
 				"x": 294,
-				"y": 62,
+				"y": 61,
 				"w": 24,
-				"h": 24
+				"h": 26
 			},
 			"name": "Beacon"
 		},
@@ -74,11 +74,11 @@
 			"id": "realRoadRollerExhaust",
 			"role": "trim",
 			"kind": "detail",
-			"mask": "M370,88 L388,88 L388,148 L370,148 Z",
+			"mask": "M366,88 L392,88 L392,148 L366,148 Z",
 			"bounds": {
-				"x": 370,
+				"x": 366,
 				"y": 88,
-				"w": 18,
+				"w": 26,
 				"h": 60
 			},
 			"name": "Exhaust stack"
@@ -87,11 +87,11 @@
 			"id": "realRoadRollerFrontLights",
 			"role": "lamp",
 			"kind": "detail",
-			"mask": "M182,160 L206,160 L206,194 L182,194 Z",
+			"mask": "M181,160 L207,160 L207,194 L181,194 Z",
 			"bounds": {
-				"x": 182,
+				"x": 181,
 				"y": 160,
-				"w": 24,
+				"w": 26,
 				"h": 34
 			},
 			"name": "Front lights"

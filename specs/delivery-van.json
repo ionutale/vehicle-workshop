@@ -74,11 +74,11 @@
 			"id": "realDeliveryVanFrontBumper",
 			"role": "trim",
 			"kind": "detail",
-			"mask": "M24,236 L36,236 L36,258 L24,258 Z",
+			"mask": "M17,236 L43,236 L43,258 L17,258 Z",
 			"bounds": {
-				"x": 24,
+				"x": 17,
 				"y": 236,
-				"w": 12,
+				"w": 26,
 				"h": 22
 			},
 			"name": "Front bumper"
@@ -87,12 +87,12 @@
 			"id": "realDeliveryVanFrontLights",
 			"role": "lamp",
 			"kind": "detail",
-			"mask": "M48,214 L72,214 L72,238 L48,238 Z",
+			"mask": "M48,213 L72,213 L72,239 L48,239 Z",
 			"bounds": {
 				"x": 48,
-				"y": 214,
+				"y": 213,
 				"w": 24,
-				"h": 24
+				"h": 26
 			},
 			"name": "Front lights"
 		},

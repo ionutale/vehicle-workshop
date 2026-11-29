@@ -87,11 +87,11 @@
 			"id": "realCombineHarvesterFrontLights",
 			"role": "lamp",
 			"kind": "detail",
-			"mask": "M240,158 L260,158 L260,190 L240,190 Z",
+			"mask": "M237,158 L263,158 L263,190 L237,190 Z",
 			"bounds": {
-				"x": 240,
+				"x": 237,
 				"y": 158,
-				"w": 20,
+				"w": 26,
 				"h": 32
 			},
 			"name": "Front lights"

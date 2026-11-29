@@ -22,12 +22,12 @@
 			"id": "realAirportShuttleShuttleSign",
 			"role": "trim",
 			"kind": "detail",
-			"mask": "M466,74 L566,74 L566,96 L466,96 Z",
+			"mask": "M466,72 L566,72 L566,98 L466,98 Z",
 			"bounds": {
 				"x": 466,
-				"y": 74,
+				"y": 72,
 				"w": 100,
-				"h": 22
+				"h": 26
 			},
 			"name": "Shuttle sign"
 		},

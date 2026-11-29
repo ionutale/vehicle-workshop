@@ -48,11 +48,11 @@
 			"id": "realHookLiftTruckFrontBumper",
 			"role": "trim",
 			"kind": "detail",
-			"mask": "M20,216 L34,216 L34,240 L20,240 Z",
+			"mask": "M14,216 L40,216 L40,240 L14,240 Z",
 			"bounds": {
-				"x": 20,
+				"x": 14,
 				"y": 216,
-				"w": 14,
+				"w": 26,
 				"h": 24
 			},
 			"name": "Front bumper"
@@ -61,11 +61,11 @@
 			"id": "realHookLiftTruckRearBumper",
 			"role": "trim",
 			"kind": "detail",
-			"mask": "M682,212 L698,212 L698,236 L682,236 Z",
+			"mask": "M677,212 L701,212 L701,236 L677,236 Z",
 			"bounds": {
-				"x": 682,
+				"x": 677,
 				"y": 212,
-				"w": 16,
+				"w": 24,
 				"h": 24
 			},
 			"name": "Rear bumper"
@@ -172,8 +172,8 @@
 			{
 				"id": "rear-bumper",
 				"part": "realHookLiftTruckRearBumper",
-				"x": 690,
-				"y": 224,
+				"x": 689.0,
+				"y": 224.0,
 				"z": 3
 			},
 			{

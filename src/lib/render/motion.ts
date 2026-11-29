@@ -30,7 +30,9 @@ export function motionAt(timeMs: number, width: number, roadY: number): MotionFr
 	if (width > 0 && period < MOTION.birdCrossMs) {
 		const progress = period / MOTION.birdCrossMs;
 		for (let index = 0; index < 4; index++) {
-			const p = Math.min(1, Math.max(0, progress - index * 0.035));
+			const p = progress - index * 0.035;
+			// Skip birds outside the crossing instead of clamping them onto the edges.
+			if (p <= 0 || p >= 1) continue;
 			birds.push({
 				x: -40 + (width + 80) * p,
 				y: roadY * (0.2 + 0.04 * Math.sin(index * 1.7)),

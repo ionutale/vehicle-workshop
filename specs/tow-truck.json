@@ -87,12 +87,12 @@
 			"id": "realTowTruckFrontLights",
 			"role": "lamp",
 			"kind": "detail",
-			"mask": "M36,216 L60,216 L60,240 L36,240 Z",
+			"mask": "M36,215 L60,215 L60,241 L36,241 Z",
 			"bounds": {
 				"x": 36,
-				"y": 216,
+				"y": 215,
 				"w": 24,
-				"h": 24
+				"h": 26
 			},
 			"name": "Front lights"
 		},

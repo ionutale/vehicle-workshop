@@ -87,11 +87,11 @@
 			"id": "realCementMixerFrontLights",
 			"role": "lamp",
 			"kind": "detail",
-			"mask": "M36,194 L60,194 L60,232 L36,232 Z",
+			"mask": "M35,194 L61,194 L61,232 L35,232 Z",
 			"bounds": {
-				"x": 36,
+				"x": 35,
 				"y": 194,
-				"w": 24,
+				"w": 26,
 				"h": 38
 			},
 			"name": "Front lights"

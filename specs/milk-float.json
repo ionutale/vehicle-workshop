@@ -61,11 +61,11 @@
 			"id": "realMilkFloatDash",
 			"role": "trim",
 			"kind": "detail",
-			"mask": "M124,158 L144,158 L144,204 L124,204 Z",
+			"mask": "M121,158 L147,158 L147,204 L121,204 Z",
 			"bounds": {
-				"x": 124,
+				"x": 121,
 				"y": 158,
-				"w": 20,
+				"w": 26,
 				"h": 46
 			},
 			"name": "Dash"

@@ -22,12 +22,12 @@
 			"id": "realMiniBusDestination",
 			"role": "trim",
 			"kind": "detail",
-			"mask": "M540,96 L592,96 L592,116 L540,116 Z",
+			"mask": "M540,93 L592,93 L592,119 L540,119 Z",
 			"bounds": {
 				"x": 540,
-				"y": 96,
+				"y": 93,
 				"w": 52,
-				"h": 20
+				"h": 26
 			},
 			"name": "Destination board"
 		},
@@ -61,12 +61,12 @@
 			"id": "realMiniBusFrontBumper",
 			"role": "trim",
 			"kind": "detail",
-			"mask": "M596,216 L620,216 L620,240 L596,240 Z",
+			"mask": "M596,215 L620,215 L620,241 L596,241 Z",
 			"bounds": {
 				"x": 596,
-				"y": 216,
+				"y": 215,
 				"w": 24,
-				"h": 24
+				"h": 26
 			},
 			"name": "Front bumper"
 		},
@@ -74,12 +74,12 @@
 			"id": "realMiniBusRearBumper",
 			"role": "trim",
 			"kind": "detail",
-			"mask": "M30,226 L54,226 L54,250 L30,250 Z",
+			"mask": "M30,225 L54,225 L54,251 L30,251 Z",
 			"bounds": {
 				"x": 30,
-				"y": 226,
+				"y": 225,
 				"w": 24,
-				"h": 24
+				"h": 26
 			},
 			"name": "Rear bumper"
 		},
@@ -87,12 +87,12 @@
 			"id": "realMiniBusFrontLights",
 			"role": "lamp",
 			"kind": "detail",
-			"mask": "M584,190 L608,190 L608,214 L584,214 Z",
+			"mask": "M584,189 L608,189 L608,215 L584,215 Z",
 			"bounds": {
 				"x": 584,
-				"y": 190,
+				"y": 189,
 				"w": 24,
-				"h": 24
+				"h": 26
 			},
 			"name": "Front lights"
 		},
@@ -137,8 +137,8 @@
 			{
 				"id": "wheel-r",
 				"part": "realMiniBusWheel",
-				"x": 500,
-				"y": 228,
+				"x": 140.0,
+				"y": 228.0,
 				"z": 4,
 				"flip": true
 			},

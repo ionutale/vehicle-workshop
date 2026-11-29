@@ -169,7 +169,7 @@ export const FLEET: Vehicle[] = [
 		realistic: true,
 		slots: [
 			{ id: 'body', part: 'realWheelLoaderBody', x: 424, y: 167, z: 0 },
-			{ id: 'bucket', part: 'realWheelLoaderBucket', x: 62.8, y: 215.3, z: 2, cue: true },
+			{ id: 'bucket', part: 'realWheelLoaderBucket', x: 62.75, y: 215.25, z: 2, cue: true },
 			{ id: 'windscreen', part: 'realWheelLoaderWindows', x: 371, y: 149, z: 1 },
 			{ id: 'door', part: 'realWheelLoaderDoor', x: 388, y: 217, z: 2 },
 			{ id: 'front-bumper', part: 'realWheelLoaderFrontBumper', x: 259, y: 219, z: 3 },
@@ -217,7 +217,7 @@ export const FLEET: Vehicle[] = [
 			{ id: 'tipper', part: 'realArticulatedHaulerTipper', x: 534, y: 128.5, z: 2, cue: true },
 			{ id: 'windscreen', part: 'realArticulatedHaulerWindows', x: 158, y: 137, z: 1 },
 			{ id: 'door', part: 'realArticulatedHaulerDoor', x: 192, y: 191, z: 2 },
-			{ id: 'front-bumper', part: 'realArticulatedHaulerFrontBumper', x: 34.5, y: 246.5, z: 3 },
+			{ id: 'front-bumper', part: 'realArticulatedHaulerFrontBumper', x: 35, y: 246.5, z: 3 },
 			{ id: 'rear-bumper', part: 'realArticulatedHaulerRearBumper', x: 686, y: 240, z: 3 },
 			{ id: 'front-lights', part: 'realArticulatedHaulerFrontLights', x: 58, y: 222, z: 4 },
 			{ id: 'wheel-l', part: 'realArticulatedHaulerWheel', x: 160, y: 236, z: 4 },
@@ -350,7 +350,7 @@ export const FLEET: Vehicle[] = [
 			{ id: 'windscreen', part: 'realHookLiftTruckWindows', x: 115.5, y: 147.5, z: 1 },
 			{ id: 'door', part: 'realHookLiftTruckDoor', x: 149, y: 204, z: 2 },
 			{ id: 'front-bumper', part: 'realHookLiftTruckFrontBumper', x: 27, y: 228, z: 3 },
-			{ id: 'rear-bumper', part: 'realHookLiftTruckRearBumper', x: 690, y: 224, z: 3 },
+			{ id: 'rear-bumper', part: 'realHookLiftTruckRearBumper', x: 689, y: 224, z: 3 },
 			{ id: 'front-lights', part: 'realHookLiftTruckFrontLights', x: 50, y: 203, z: 4 },
 			{ id: 'wheel-l', part: 'realHookLiftTruckWheel', x: 170, y: 222, z: 4 },
 			{ id: 'wheel-r', part: 'realHookLiftTruckWheelRear', x: 520, y: 222, z: 4 }
@@ -546,7 +546,7 @@ export const FLEET: Vehicle[] = [
 		slots: [
 			{ id: 'body', part: 'realAirportFuelBowserBody', x: 336, y: 157, z: 0 },
 			{ id: 'wheel-l', part: 'realAirportFuelBowserWheel', x: 170, y: 216, z: 4 },
-			{ id: 'wheel-r', part: 'realAirportFuelBowserWheel', x: 500, y: 216, z: 4, flip: true },
+			{ id: 'wheel-r', part: 'realAirportFuelBowserWheel', x: 170, y: 216, z: 4, flip: true },
 			{ id: 'special', part: 'realAirportFuelBowserTank', x: 373, y: 139, z: 1, cue: true },
 			{ id: 'windscreen', part: 'realAirportFuelBowserWindows', x: 95, y: 145, z: 1 },
 			{ id: 'door', part: 'realAirportFuelBowserDoor', x: 125, y: 186, z: 2 },
@@ -567,7 +567,7 @@ export const FLEET: Vehicle[] = [
 		realistic: true,
 		slots: [
 			{ id: 'body', part: 'realMobileLibraryBody', x: 423, y: 154, z: 0 },
-			{ id: 'wheel-l', part: 'realMobileLibraryWheel', x: 160, y: 236, z: 4 },
+			{ id: 'wheel-l', part: 'realMobileLibraryWheel', x: 620, y: 236, z: 4 },
 			{ id: 'wheel-r', part: 'realMobileLibraryWheel', x: 620, y: 236, z: 4, flip: true },
 			{ id: 'special', part: 'realMobileLibraryShelves', x: 320, y: 148, z: 1, cue: true },
 			{ id: 'windscreen', part: 'realMobileLibraryRoofVent', x: 332, y: 72, z: 1 },
@@ -589,7 +589,7 @@ export const FLEET: Vehicle[] = [
 		realistic: true,
 		slots: [
 			{ id: 'body', part: 'realMobileClinicBody', x: 423, y: 152, z: 0 },
-			{ id: 'wheel-l', part: 'realMobileClinicWheel', x: 160, y: 236, z: 4 },
+			{ id: 'wheel-l', part: 'realMobileClinicWheel', x: 620, y: 236, z: 4 },
 			{ id: 'wheel-r', part: 'realMobileClinicWheel', x: 620, y: 236, z: 4, flip: true },
 			{ id: 'special', part: 'realMobileClinicCross', x: 376, y: 68, z: 1, cue: true },
 			{ id: 'windscreen', part: 'realMobileClinicWindscreen', x: 368, y: 144, z: 1 },
@@ -612,7 +612,7 @@ export const FLEET: Vehicle[] = [
 		slots: [
 			{ id: 'body', part: 'realParcelLorryBody', x: 394, y: 150, z: 0 },
 			{ id: 'wheel-l', part: 'realParcelLorryWheel', x: 150, y: 236, z: 4 },
-			{ id: 'wheel-r', part: 'realParcelLorryWheel', x: 620, y: 236, z: 4, flip: true },
+			{ id: 'wheel-r', part: 'realParcelLorryWheel', x: 150, y: 236, z: 4, flip: true },
 			{ id: 'special', part: 'realParcelLorryParcels', x: 336, y: 140, z: 2, cue: true },
 			{ id: 'windscreen', part: 'realParcelLorryWindows', x: 111, y: 144, z: 1 },
 			{ id: 'door', part: 'realParcelLorryDoor', x: 520, y: 151, z: 2 },
@@ -634,7 +634,7 @@ export const FLEET: Vehicle[] = [
 		slots: [
 			{ id: 'body', part: 'realRemovalsVanBody', x: 390, y: 143, z: 0 },
 			{ id: 'wheel-l', part: 'realRemovalsVanWheel', x: 150, y: 236, z: 4 },
-			{ id: 'wheel-r', part: 'realRemovalsVanWheel', x: 620, y: 236, z: 4, flip: true },
+			{ id: 'wheel-r', part: 'realRemovalsVanWheel', x: 150, y: 236, z: 4, flip: true },
 			{ id: 'special', part: 'realRemovalsVanSofa', x: 297, y: 130, z: 2, cue: true },
 			{ id: 'windscreen', part: 'realRemovalsVanWindows', x: 111, y: 142, z: 1 },
 			{ id: 'door', part: 'realRemovalsVanDoor', x: 516, y: 151, z: 2 },
@@ -1010,7 +1010,7 @@ export const FLEET: Vehicle[] = [
 		slots: [
 			{ id: 'body', part: 'realRecyclingTruckBody', x: 356, y: 166, z: 0 },
 			{ id: 'wheel-l', part: 'realRecyclingTruckWheel', x: 170, y: 262, z: 4 },
-			{ id: 'wheel-r', part: 'realRecyclingTruckWheel', x: 550, y: 262, z: 4, flip: true },
+			{ id: 'wheel-r', part: 'realRecyclingTruckWheel', x: 170, y: 262, z: 4, flip: true },
 			{ id: 'special', part: 'realRecyclingTruckBays', x: 394, y: 198, z: 2, cue: true },
 			{ id: 'windscreen', part: 'realRecyclingTruckWindows', x: 134, y: 160, z: 1 },
 			{ id: 'door', part: 'realRecyclingTruckDoor', x: 174, y: 235, z: 2 },
@@ -1054,7 +1054,7 @@ export const FLEET: Vehicle[] = [
 		slots: [
 			{ id: 'body', part: 'realIceCreamTruckBody', x: 305, y: 201, z: 0 },
 			{ id: 'wheel-l', part: 'realIceCreamTruckWheel', x: 150, y: 258, z: 4 },
-			{ id: 'wheel-r', part: 'realIceCreamTruckWheel', x: 480, y: 258, z: 4, flip: true },
+			{ id: 'wheel-r', part: 'realIceCreamTruckWheel', x: 150, y: 258, z: 4, flip: true },
 			{ id: 'special', part: 'realIceCreamTruckCone', x: 349.5, y: 86.5, z: 1, cue: true },
 			{ id: 'windscreen', part: 'realIceCreamTruckWindows', x: 144, y: 172, z: 1 },
 			{ id: 'door', part: 'realIceCreamTruckDoor', x: 178, y: 227, z: 2 },
@@ -1070,6 +1070,7 @@ export const FLEET: Vehicle[] = [
 		height: 300,
 		groundY: 264,
 		palette: pal('#F7F9FC', '#457B9D'),
+		
 		chassisPath: slab(560, 264, 140),
 		realistic: true,
 		slots: [
@@ -1113,6 +1114,7 @@ export const FLEET: Vehicle[] = [
 		height: 300,
 		groundY: 266,
 		palette: pal('#E63946', '#2B2D42'),
+		
 		chassisPath: slab(560, 266, 110),
 		realistic: true,
 		slots: [
@@ -1121,7 +1123,7 @@ export const FLEET: Vehicle[] = [
 			{ id: 'seat', part: 'realQuadBikeSeat', x: 311, y: 184, z: 1 },
 			{ id: 'bars', part: 'realQuadBikeBars', x: 204, y: 172, z: 1 },
 			{ id: 'front-rack', part: 'realQuadBikeFrontRack', x: 143, y: 180, z: 2 },
-			{ id: 'engine', part: 'realQuadBikeEngine', x: 312, y: 222.5, z: 2 },
+			{ id: 'engine', part: 'realQuadBikeEngine', x: 312, y: 223, z: 2 },
 			{ id: 'footboards', part: 'realQuadBikeFootboards', x: 282, y: 234, z: 2 },
 			{ id: 'wheel-l', part: 'realQuadBikeWheelFront', x: 130, y: 236, z: 4 },
 			{ id: 'wheel-r', part: 'realQuadBikeWheelRear', x: 400, y: 236, z: 4 }

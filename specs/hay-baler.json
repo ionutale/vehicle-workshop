@@ -113,11 +113,11 @@
 			"id": "realHayBalerTailLights",
 			"role": "lamp",
 			"kind": "detail",
-			"mask": "M646,185 L668,185 L668,217 L646,217 Z",
+			"mask": "M644,185 L670,185 L670,217 L644,217 Z",
 			"bounds": {
-				"x": 646,
+				"x": 644,
 				"y": 185,
-				"w": 22,
+				"w": 26,
 				"h": 32
 			},
 			"name": "Tail lights"

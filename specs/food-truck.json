@@ -74,11 +74,11 @@
 			"id": "realFoodTruckFrontBumper",
 			"role": "trim",
 			"kind": "detail",
-			"mask": "M22,236 L36,236 L36,258 L22,258 Z",
+			"mask": "M16,236 L42,236 L42,258 L16,258 Z",
 			"bounds": {
-				"x": 22,
+				"x": 16,
 				"y": 236,
-				"w": 14,
+				"w": 26,
 				"h": 22
 			},
 			"name": "Front bumper"
@@ -87,11 +87,11 @@
 			"id": "realFoodTruckFrontLights",
 			"role": "lamp",
 			"kind": "detail",
-			"mask": "M42,222 L66,222 L66,248 L42,248 Z",
+			"mask": "M41,222 L67,222 L67,248 L41,248 Z",
 			"bounds": {
-				"x": 42,
+				"x": 41,
 				"y": 222,
-				"w": 24,
+				"w": 26,
 				"h": 26
 			},
 			"name": "Front lights"

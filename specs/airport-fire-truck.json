@@ -61,11 +61,11 @@
 			"id": "realAirportFireTruckFrontBumper",
 			"role": "trim",
 			"kind": "detail",
-			"mask": "M18,226 L42,226 L42,270 L18,270 Z",
+			"mask": "M17,226 L43,226 L43,270 L17,270 Z",
 			"bounds": {
-				"x": 18,
+				"x": 17,
 				"y": 226,
-				"w": 24,
+				"w": 26,
 				"h": 44
 			},
 			"name": "Front bumper"
@@ -74,11 +74,11 @@
 			"id": "realAirportFireTruckRearStep",
 			"role": "trim",
 			"kind": "detail",
-			"mask": "M692,240 L708,240 L708,262 L692,262 Z",
+			"mask": "M687,240 L713,240 L713,262 L687,262 Z",
 			"bounds": {
-				"x": 692,
+				"x": 687,
 				"y": 240,
-				"w": 16,
+				"w": 26,
 				"h": 22
 			},
 			"name": "Rear step"

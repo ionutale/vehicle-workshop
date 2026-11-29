@@ -48,12 +48,12 @@
 			"id": "realBackhoeLoaderFrontBumper",
 			"role": "trim",
 			"kind": "detail",
-			"mask": "M186,248 L266,248 L266,272 L186,272 Z",
+			"mask": "M186,247 L266,247 L266,273 L186,273 Z",
 			"bounds": {
 				"x": 186,
-				"y": 248,
+				"y": 247,
 				"w": 80,
-				"h": 24
+				"h": 26
 			},
 			"name": "Front bumper"
 		},
@@ -61,12 +61,12 @@
 			"id": "realBackhoeLoaderRearBumper",
 			"role": "trim",
 			"kind": "detail",
-			"mask": "M634,248 L668,248 L668,272 L634,272 Z",
+			"mask": "M634,247 L668,247 L668,273 L634,273 Z",
 			"bounds": {
 				"x": 634,
-				"y": 248,
+				"y": 247,
 				"w": 34,
-				"h": 24
+				"h": 26
 			},
 			"name": "Rear bumper"
 		},

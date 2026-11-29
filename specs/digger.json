@@ -100,11 +100,11 @@
 			"id": "realDiggerExhaust",
 			"role": "trim",
 			"kind": "detail",
-			"mask": "M353,134 L377,134 L377,170 L353,170 Z",
+			"mask": "M352,134 L378,134 L378,170 L352,170 Z",
 			"bounds": {
-				"x": 353,
+				"x": 352,
 				"y": 134,
-				"w": 24,
+				"w": 26,
 				"h": 36
 			},
 			"name": "Exhaust stack"
@@ -113,12 +113,12 @@
 			"id": "realDiggerBeacon",
 			"role": "lamp",
 			"kind": "detail",
-			"mask": "M189,80 L213,80 L213,104 L189,104 Z",
+			"mask": "M189,79 L213,79 L213,105 L189,105 Z",
 			"bounds": {
 				"x": 189,
-				"y": 80,
+				"y": 79,
 				"w": 24,
-				"h": 24
+				"h": 26
 			},
 			"name": "Beacon"
 		}

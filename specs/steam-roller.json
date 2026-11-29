@@ -100,12 +100,12 @@
 			"id": "realSteamRollerDrawbar",
 			"role": "trim",
 			"kind": "detail",
-			"mask": "M644,216 L670,216 L670,240 L644,240 Z",
+			"mask": "M644,215 L670,215 L670,241 L644,241 Z",
 			"bounds": {
 				"x": 644,
-				"y": 216,
+				"y": 215,
 				"w": 26,
-				"h": 24
+				"h": 26
 			},
 			"name": "Drawbar"
 		},

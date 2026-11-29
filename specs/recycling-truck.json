@@ -74,11 +74,11 @@
 			"id": "realRecyclingTruckFrontBumper",
 			"role": "trim",
 			"kind": "detail",
-			"mask": "M16,248 L40,248 L40,282 L16,282 Z",
+			"mask": "M15,248 L41,248 L41,282 L15,282 Z",
 			"bounds": {
-				"x": 16,
+				"x": 15,
 				"y": 248,
-				"w": 24,
+				"w": 26,
 				"h": 34
 			},
 			"name": "Front bumper"
@@ -87,12 +87,12 @@
 			"id": "realRecyclingTruckFrontLights",
 			"role": "lamp",
 			"kind": "detail",
-			"mask": "M40,208 L64,208 L64,232 L40,232 Z",
+			"mask": "M40,207 L64,207 L64,233 L40,233 Z",
 			"bounds": {
 				"x": 40,
-				"y": 208,
+				"y": 207,
 				"w": 24,
-				"h": 24
+				"h": 26
 			},
 			"name": "Front lights"
 		},
@@ -137,8 +137,8 @@
 			{
 				"id": "wheel-r",
 				"part": "realRecyclingTruckWheel",
-				"x": 550,
-				"y": 262,
+				"x": 170.0,
+				"y": 262.0,
 				"z": 4,
 				"flip": true
 			},

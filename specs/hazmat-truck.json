@@ -61,11 +61,11 @@
 			"id": "realHazmatTruckFrontBumper",
 			"role": "trim",
 			"kind": "detail",
-			"mask": "M14,246 L24,246 L24,270 L14,270 Z",
+			"mask": "M6,246 L32,246 L32,270 L6,270 Z",
 			"bounds": {
-				"x": 14,
+				"x": 6,
 				"y": 246,
-				"w": 10,
+				"w": 26,
 				"h": 24
 			},
 			"name": "Front bumper"
@@ -74,12 +74,12 @@
 			"id": "realHazmatTruckRearBumper",
 			"role": "trim",
 			"kind": "detail",
-			"mask": "M583,256 L656,256 L656,278 L583,278 Z",
+			"mask": "M583,254 L656,254 L656,280 L583,280 Z",
 			"bounds": {
 				"x": 583,
-				"y": 256,
+				"y": 254,
 				"w": 73,
-				"h": 22
+				"h": 26
 			},
 			"name": "Rear bumper"
 		},
@@ -87,11 +87,11 @@
 			"id": "realHazmatTruckFrontLights",
 			"role": "lamp",
 			"kind": "detail",
-			"mask": "M30,216 L50,216 L50,258 L30,258 Z",
+			"mask": "M27,216 L53,216 L53,258 L27,258 Z",
 			"bounds": {
-				"x": 30,
+				"x": 27,
 				"y": 216,
-				"w": 20,
+				"w": 26,
 				"h": 42
 			},
 			"name": "Front lights"

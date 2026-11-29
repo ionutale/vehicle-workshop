@@ -61,11 +61,11 @@
 			"id": "realRescueTruckFrontBumper",
 			"role": "trim",
 			"kind": "detail",
-			"mask": "M20,244 L38,244 L38,270 L20,270 Z",
+			"mask": "M16,244 L42,244 L42,270 L16,270 Z",
 			"bounds": {
-				"x": 20,
+				"x": 16,
 				"y": 244,
-				"w": 18,
+				"w": 26,
 				"h": 26
 			},
 			"name": "Front bumper"
@@ -74,11 +74,11 @@
 			"id": "realRescueTruckRearBumper",
 			"role": "trim",
 			"kind": "detail",
-			"mask": "M662,244 L682,244 L682,268 L662,268 Z",
+			"mask": "M659,244 L685,244 L685,268 L659,268 Z",
 			"bounds": {
-				"x": 662,
+				"x": 659,
 				"y": 244,
-				"w": 20,
+				"w": 26,
 				"h": 24
 			},
 			"name": "Rear bumper"
@@ -87,11 +87,11 @@
 			"id": "realRescueTruckFrontLights",
 			"role": "lamp",
 			"kind": "detail",
-			"mask": "M40,220 L64,220 L64,246 L40,246 Z",
+			"mask": "M39,220 L65,220 L65,246 L39,246 Z",
 			"bounds": {
-				"x": 40,
+				"x": 39,
 				"y": 220,
-				"w": 24,
+				"w": 26,
 				"h": 26
 			},
 			"name": "Front lights"

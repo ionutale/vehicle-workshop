@@ -61,12 +61,12 @@
 			"id": "realAirportFuelBowserFrontBumper",
 			"role": "trim",
 			"kind": "detail",
-			"mask": "M14,198 L38,198 L38,222 L14,222 Z",
+			"mask": "M14,197 L38,197 L38,223 L14,223 Z",
 			"bounds": {
 				"x": 14,
-				"y": 198,
+				"y": 197,
 				"w": 24,
-				"h": 24
+				"h": 26
 			},
 			"name": "Front bumper"
 		},
@@ -74,12 +74,12 @@
 			"id": "realAirportFuelBowserRearBumper",
 			"role": "trim",
 			"kind": "detail",
-			"mask": "M634,194 L658,194 L658,218 L634,218 Z",
+			"mask": "M634,193 L658,193 L658,219 L634,219 Z",
 			"bounds": {
 				"x": 634,
-				"y": 194,
+				"y": 193,
 				"w": 24,
-				"h": 24
+				"h": 26
 			},
 			"name": "Rear bumper"
 		},
@@ -87,12 +87,12 @@
 			"id": "realAirportFuelBowserFrontLights",
 			"role": "lamp",
 			"kind": "detail",
-			"mask": "M38,178 L62,178 L62,202 L38,202 Z",
+			"mask": "M38,177 L62,177 L62,203 L38,203 Z",
 			"bounds": {
 				"x": 38,
-				"y": 178,
+				"y": 177,
 				"w": 24,
-				"h": 24
+				"h": 26
 			},
 			"name": "Front lights"
 		},
@@ -137,8 +137,8 @@
 			{
 				"id": "wheel-r",
 				"part": "realAirportFuelBowserWheel",
-				"x": 500,
-				"y": 216,
+				"x": 170.0,
+				"y": 216.0,
 				"z": 4,
 				"flip": true
 			},

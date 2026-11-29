@@ -113,12 +113,12 @@
 			"id": "realAsphaltPaverFrontLights",
 			"role": "lamp",
 			"kind": "detail",
-			"mask": "M40,172 L64,172 L64,196 L40,196 Z",
+			"mask": "M40,171 L64,171 L64,197 L40,197 Z",
 			"bounds": {
 				"x": 40,
-				"y": 172,
+				"y": 171,
 				"w": 24,
-				"h": 24
+				"h": 26
 			},
 			"name": "Front lights"
 		}

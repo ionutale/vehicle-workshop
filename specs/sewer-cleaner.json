@@ -87,11 +87,11 @@
 			"id": "realSewerCleanerFrontBumper",
 			"role": "trim",
 			"kind": "detail",
-			"mask": "M12,204 L36,204 L36,232 L12,232 Z",
+			"mask": "M11,204 L37,204 L37,232 L11,232 Z",
 			"bounds": {
-				"x": 12,
+				"x": 11,
 				"y": 204,
-				"w": 24,
+				"w": 26,
 				"h": 28
 			},
 			"name": "Front bumper"
@@ -100,12 +100,12 @@
 			"id": "realSewerCleanerRearBumper",
 			"role": "trim",
 			"kind": "detail",
-			"mask": "M616,216 L658,216 L658,240 L616,240 Z",
+			"mask": "M616,215 L658,215 L658,241 L616,241 Z",
 			"bounds": {
 				"x": 616,
-				"y": 216,
+				"y": 215,
 				"w": 42,
-				"h": 24
+				"h": 26
 			},
 			"name": "Rear bumper"
 		},
@@ -113,12 +113,12 @@
 			"id": "realSewerCleanerFrontLights",
 			"role": "lamp",
 			"kind": "detail",
-			"mask": "M28,199 L52,199 L52,223 L28,223 Z",
+			"mask": "M28,198 L52,198 L52,224 L28,224 Z",
 			"bounds": {
 				"x": 28,
-				"y": 199,
+				"y": 198,
 				"w": 24,
-				"h": 24
+				"h": 26
 			},
 			"name": "Front lights"
 		}

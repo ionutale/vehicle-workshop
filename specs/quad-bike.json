@@ -74,12 +74,12 @@
 			"id": "realQuadBikeEngine",
 			"role": "trim",
 			"kind": "detail",
-			"mask": "M294,211 L330,211 L330,234 L294,234 Z",
+			"mask": "M294,210 L330,210 L330,236 L294,236 Z",
 			"bounds": {
 				"x": 294,
-				"y": 211,
+				"y": 210,
 				"w": 36,
-				"h": 23
+				"h": 26
 			},
 			"name": "Engine"
 		},
@@ -172,8 +172,8 @@
 			{
 				"id": "engine",
 				"part": "realQuadBikeEngine",
-				"x": 312,
-				"y": 222.5,
+				"x": 312.0,
+				"y": 223.0,
 				"z": 2
 			},
 			{

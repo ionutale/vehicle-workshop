@@ -113,12 +113,12 @@
 			"id": "realScissorLiftBasePlate",
 			"role": "trim",
 			"kind": "detail",
-			"mask": "M96,236 L434,236 L434,252 L96,252 Z",
+			"mask": "M96,231 L434,231 L434,257 L96,257 Z",
 			"bounds": {
 				"x": 96,
-				"y": 236,
+				"y": 231,
 				"w": 338,
-				"h": 16
+				"h": 26
 			},
 			"name": "Base plate"
 		}

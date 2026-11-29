@@ -61,11 +61,11 @@
 			"id": "realIceCreamTruckFrontBumper",
 			"role": "trim",
 			"kind": "detail",
-			"mask": "M8,248 L32,248 L32,276 L8,276 Z",
+			"mask": "M7,248 L33,248 L33,276 L7,276 Z",
 			"bounds": {
-				"x": 8,
+				"x": 7,
 				"y": 248,
-				"w": 24,
+				"w": 26,
 				"h": 28
 			},
 			"name": "Front bumper"
@@ -74,12 +74,12 @@
 			"id": "realIceCreamTruckRearBumper",
 			"role": "trim",
 			"kind": "detail",
-			"mask": "M578,248 L602,248 L602,272 L578,272 Z",
+			"mask": "M578,247 L602,247 L602,273 L578,273 Z",
 			"bounds": {
 				"x": 578,
-				"y": 248,
+				"y": 247,
 				"w": 24,
-				"h": 24
+				"h": 26
 			},
 			"name": "Rear bumper"
 		},
@@ -137,8 +137,8 @@
 			{
 				"id": "wheel-r",
 				"part": "realIceCreamTruckWheel",
-				"x": 480,
-				"y": 258,
+				"x": 150.0,
+				"y": 258.0,
 				"z": 4,
 				"flip": true
 			},

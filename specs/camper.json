@@ -61,12 +61,12 @@
 			"id": "realCamperAwning",
 			"role": "trim",
 			"kind": "detail",
-			"mask": "M300,104 L628,104 L628,120 L300,120 Z",
+			"mask": "M300,99 L628,99 L628,125 L300,125 Z",
 			"bounds": {
 				"x": 300,
-				"y": 104,
+				"y": 99,
 				"w": 328,
-				"h": 16
+				"h": 26
 			},
 			"name": "Awning"
 		},
@@ -74,12 +74,12 @@
 			"id": "realCamperRoofRack",
 			"role": "trim",
 			"kind": "detail",
-			"mask": "M220,28 L520,28 L520,46 L220,46 Z",
+			"mask": "M220,24 L520,24 L520,50 L220,50 Z",
 			"bounds": {
 				"x": 220,
-				"y": 28,
+				"y": 24,
 				"w": 300,
-				"h": 18
+				"h": 26
 			},
 			"name": "Roof rack"
 		},
@@ -87,12 +87,12 @@
 			"id": "realCamperFrontLights",
 			"role": "lamp",
 			"kind": "detail",
-			"mask": "M44,204 L68,204 L68,228 L44,228 Z",
+			"mask": "M44,203 L68,203 L68,229 L44,229 Z",
 			"bounds": {
 				"x": 44,
-				"y": 204,
+				"y": 203,
 				"w": 24,
-				"h": 24
+				"h": 26
 			},
 			"name": "Front lights"
 		},

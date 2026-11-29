@@ -87,11 +87,11 @@
 			"id": "realCherryPickerFrontBumper",
 			"role": "trim",
 			"kind": "detail",
-			"mask": "M18,238 L42,238 L42,266 L18,266 Z",
+			"mask": "M17,238 L43,238 L43,266 L17,266 Z",
 			"bounds": {
-				"x": 18,
+				"x": 17,
 				"y": 238,
-				"w": 24,
+				"w": 26,
 				"h": 28
 			},
 			"name": "Front bumper"
@@ -100,11 +100,11 @@
 			"id": "realCherryPickerRearBumper",
 			"role": "trim",
 			"kind": "detail",
-			"mask": "M616,238 L640,238 L640,266 L616,266 Z",
+			"mask": "M615,238 L641,238 L641,266 L615,266 Z",
 			"bounds": {
-				"x": 616,
+				"x": 615,
 				"y": 238,
-				"w": 24,
+				"w": 26,
 				"h": 28
 			},
 			"name": "Rear bumper"

@@ -74,11 +74,11 @@
 			"id": "realPickupTailgate",
 			"role": "trim",
 			"kind": "detail",
-			"mask": "M654,154 L676,154 L676,248 L654,248 Z",
+			"mask": "M652,154 L678,154 L678,248 L652,248 Z",
 			"bounds": {
-				"x": 654,
+				"x": 652,
 				"y": 154,
-				"w": 22,
+				"w": 26,
 				"h": 94
 			},
 			"name": "Tailgate"
@@ -87,12 +87,12 @@
 			"id": "realPickupFrontLights",
 			"role": "lamp",
 			"kind": "detail",
-			"mask": "M42,194 L66,194 L66,218 L42,218 Z",
+			"mask": "M42,193 L66,193 L66,219 L42,219 Z",
 			"bounds": {
 				"x": 42,
-				"y": 194,
+				"y": 193,
 				"w": 24,
-				"h": 24
+				"h": 26
 			},
 			"name": "Front lights"
 		},

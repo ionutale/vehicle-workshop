@@ -87,12 +87,12 @@
 			"id": "realFuelTankerFrontLights",
 			"role": "lamp",
 			"kind": "detail",
-			"mask": "M28,228 L52,228 L52,252 L28,252 Z",
+			"mask": "M28,227 L52,227 L52,253 L28,253 Z",
 			"bounds": {
 				"x": 28,
-				"y": 228,
+				"y": 227,
 				"w": 24,
-				"h": 24
+				"h": 26
 			},
 			"name": "Front lights"
 		},

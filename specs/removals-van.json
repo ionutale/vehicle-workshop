@@ -61,12 +61,12 @@
 			"id": "realRemovalsVanFrontBumper",
 			"role": "trim",
 			"kind": "detail",
-			"mask": "M4,242 L28,242 L28,266 L4,266 Z",
+			"mask": "M4,241 L28,241 L28,267 L4,267 Z",
 			"bounds": {
 				"x": 4,
-				"y": 242,
+				"y": 241,
 				"w": 24,
-				"h": 24
+				"h": 26
 			},
 			"name": "Front bumper"
 		},
@@ -74,12 +74,12 @@
 			"id": "realRemovalsVanRearBumper",
 			"role": "trim",
 			"kind": "detail",
-			"mask": "M750,244 L774,244 L774,268 L750,268 Z",
+			"mask": "M750,243 L774,243 L774,269 L750,269 Z",
 			"bounds": {
 				"x": 750,
-				"y": 244,
+				"y": 243,
 				"w": 24,
-				"h": 24
+				"h": 26
 			},
 			"name": "Rear bumper"
 		},
@@ -87,12 +87,12 @@
 			"id": "realRemovalsVanFrontLights",
 			"role": "lamp",
 			"kind": "detail",
-			"mask": "M24,216 L48,216 L48,240 L24,240 Z",
+			"mask": "M24,215 L48,215 L48,241 L24,241 Z",
 			"bounds": {
 				"x": 24,
-				"y": 216,
+				"y": 215,
 				"w": 24,
-				"h": 24
+				"h": 26
 			},
 			"name": "Front lights"
 		},
@@ -137,8 +137,8 @@
 			{
 				"id": "wheel-r",
 				"part": "realRemovalsVanWheel",
-				"x": 620,
-				"y": 236,
+				"x": 150.0,
+				"y": 236.0,
 				"z": 4,
 				"flip": true
 			},

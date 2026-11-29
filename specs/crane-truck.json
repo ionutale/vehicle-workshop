@@ -87,12 +87,12 @@
 			"id": "realCraneTruckFrontLights",
 			"role": "lamp",
 			"kind": "detail",
-			"mask": "M34,215 L58,215 L58,239 L34,239 Z",
+			"mask": "M34,214 L58,214 L58,240 L34,240 Z",
 			"bounds": {
 				"x": 34,
-				"y": 215,
+				"y": 214,
 				"w": 24,
-				"h": 24
+				"h": 26
 			},
 			"name": "Front lights"
 		},

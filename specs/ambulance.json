@@ -35,12 +35,12 @@
 			"id": "realAmbulanceLightBar",
 			"role": "lamp",
 			"kind": "detail",
-			"mask": "M252,40 L372,40 L372,56 L252,56 Z",
+			"mask": "M252,35 L372,35 L372,61 L252,61 Z",
 			"bounds": {
 				"x": 252,
-				"y": 40,
+				"y": 35,
 				"w": 120,
-				"h": 16
+				"h": 26
 			},
 			"name": "Light bar"
 		},
@@ -61,11 +61,11 @@
 			"id": "realAmbulanceFrontBumper",
 			"role": "trim",
 			"kind": "detail",
-			"mask": "M18,230 L36,230 L36,258 L18,258 Z",
+			"mask": "M14,230 L40,230 L40,258 L14,258 Z",
 			"bounds": {
-				"x": 18,
+				"x": 14,
 				"y": 230,
-				"w": 18,
+				"w": 26,
 				"h": 28
 			},
 			"name": "Front bumper"
@@ -74,11 +74,11 @@
 			"id": "realAmbulanceRearBumper",
 			"role": "trim",
 			"kind": "detail",
-			"mask": "M668,236 L686,236 L686,256 L668,256 Z",
+			"mask": "M664,236 L690,236 L690,256 L664,256 Z",
 			"bounds": {
-				"x": 668,
+				"x": 664,
 				"y": 236,
-				"w": 18,
+				"w": 26,
 				"h": 20
 			},
 			"name": "Rear bumper"

@@ -61,11 +61,11 @@
 			"id": "realTractorFrontWeight",
 			"role": "trim",
 			"kind": "detail",
-			"mask": "M18,208 L30,208 L30,244 L18,244 Z",
+			"mask": "M11,208 L37,208 L37,244 L11,244 Z",
 			"bounds": {
-				"x": 18,
+				"x": 11,
 				"y": 208,
-				"w": 12,
+				"w": 26,
 				"h": 36
 			},
 			"name": "Front weight"
@@ -87,12 +87,12 @@
 			"id": "realTractorFrontLights",
 			"role": "lamp",
 			"kind": "detail",
-			"mask": "M40,176 L66,176 L66,200 L40,200 Z",
+			"mask": "M40,175 L66,175 L66,201 L40,201 Z",
 			"bounds": {
 				"x": 40,
-				"y": 176,
+				"y": 175,
 				"w": 26,
-				"h": 24
+				"h": 26
 			},
 			"name": "Front lights"
 		},
@@ -180,8 +180,8 @@
 			{
 				"id": "wheel-r",
 				"part": "realTractorWheel",
-				"x": 500,
-				"y": 236,
+				"x": 150.0,
+				"y": 236.0,
 				"z": 4,
 				"flip": true
 			}

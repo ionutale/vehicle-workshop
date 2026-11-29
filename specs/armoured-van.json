@@ -61,12 +61,12 @@
 			"id": "realArmouredVanHatch",
 			"role": "trim",
 			"kind": "detail",
-			"mask": "M408,42 L492,42 L492,56 L408,56 Z",
+			"mask": "M408,36 L492,36 L492,62 L408,62 Z",
 			"bounds": {
 				"x": 408,
-				"y": 42,
+				"y": 36,
 				"w": 84,
-				"h": 14
+				"h": 26
 			},
 			"name": "Roof hatch"
 		},
@@ -74,12 +74,12 @@
 			"id": "realArmouredVanSideBoard",
 			"role": "trim",
 			"kind": "detail",
-			"mask": "M190,250 L526,250 L526,259 L190,259 Z",
+			"mask": "M190,242 L526,242 L526,268 L190,268 Z",
 			"bounds": {
 				"x": 190,
-				"y": 250,
+				"y": 242,
 				"w": 336,
-				"h": 9
+				"h": 26
 			},
 			"name": "Side board"
 		},
@@ -173,7 +173,7 @@
 				"id": "side-board",
 				"part": "realArmouredVanSideBoard",
 				"x": 358.0,
-				"y": 254.5,
+				"y": 255.0,
 				"z": 3
 			},
 			{

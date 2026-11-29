@@ -87,12 +87,12 @@
 			"id": "realRoadPlanerFrontBumper",
 			"role": "trim",
 			"kind": "detail",
-			"mask": "M62,190 L88,190 L88,214 L62,214 Z",
+			"mask": "M62,189 L88,189 L88,215 L62,215 Z",
 			"bounds": {
 				"x": 62,
-				"y": 190,
+				"y": 189,
 				"w": 26,
-				"h": 24
+				"h": 26
 			},
 			"name": "Front bumper"
 		},
@@ -100,12 +100,12 @@
 			"id": "realRoadPlanerRearBumper",
 			"role": "trim",
 			"kind": "detail",
-			"mask": "M636,190 L718,190 L718,214 L636,214 Z",
+			"mask": "M636,189 L718,189 L718,215 L636,215 Z",
 			"bounds": {
 				"x": 636,
-				"y": 190,
+				"y": 189,
 				"w": 82,
-				"h": 24
+				"h": 26
 			},
 			"name": "Rear bumper"
 		},

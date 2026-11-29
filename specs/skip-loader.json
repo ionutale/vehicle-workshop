@@ -61,11 +61,11 @@
 			"id": "realSkipLoaderRearBumper",
 			"role": "trim",
 			"kind": "detail",
-			"mask": "M640,184 L664,184 L664,226 L640,226 Z",
+			"mask": "M639,184 L665,184 L665,226 L639,226 Z",
 			"bounds": {
-				"x": 640,
+				"x": 639,
 				"y": 184,
-				"w": 24,
+				"w": 26,
 				"h": 42
 			},
 			"name": "Rear bumper"

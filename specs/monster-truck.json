@@ -48,11 +48,11 @@
 			"id": "realMonsterTruckFrontBumper",
 			"role": "trim",
 			"kind": "detail",
-			"mask": "M34,160 L58,160 L58,192 L34,192 Z",
+			"mask": "M33,160 L59,160 L59,192 L33,192 Z",
 			"bounds": {
-				"x": 34,
+				"x": 33,
 				"y": 160,
-				"w": 24,
+				"w": 26,
 				"h": 32
 			},
 			"name": "Front bumper"

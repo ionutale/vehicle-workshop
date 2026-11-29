@@ -48,11 +48,11 @@
 			"id": "realDumpTruckFrontBumper",
 			"role": "trim",
 			"kind": "detail",
-			"mask": "M26,222 L50,222 L50,250 L26,250 Z",
+			"mask": "M25,222 L51,222 L51,250 L25,250 Z",
 			"bounds": {
-				"x": 26,
+				"x": 25,
 				"y": 222,
-				"w": 24,
+				"w": 26,
 				"h": 28
 			},
 			"name": "Front bumper"
@@ -61,12 +61,12 @@
 			"id": "realDumpTruckRearBumper",
 			"role": "trim",
 			"kind": "detail",
-			"mask": "M726,236 L750,236 L750,254 L726,254 Z",
+			"mask": "M726,232 L750,232 L750,258 L726,258 Z",
 			"bounds": {
 				"x": 726,
-				"y": 236,
+				"y": 232,
 				"w": 24,
-				"h": 18
+				"h": 26
 			},
 			"name": "Rear bumper"
 		},

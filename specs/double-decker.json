@@ -22,12 +22,12 @@
 			"id": "realDoubleDeckerDestination",
 			"role": "trim",
 			"kind": "detail",
-			"mask": "M646,70 L715,70 L715,94 L646,94 Z",
+			"mask": "M646,69 L715,69 L715,95 L646,95 Z",
 			"bounds": {
 				"x": 646,
-				"y": 70,
+				"y": 69,
 				"w": 69,
-				"h": 24
+				"h": 26
 			},
 			"name": "Destination board"
 		},

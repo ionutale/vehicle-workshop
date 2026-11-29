@@ -61,12 +61,12 @@
 			"id": "realCarFrontBumper",
 			"role": "trim",
 			"kind": "detail",
-			"mask": "M26,202 L50,202 L50,226 L26,226 Z",
+			"mask": "M26,201 L50,201 L50,227 L26,227 Z",
 			"bounds": {
 				"x": 26,
-				"y": 202,
+				"y": 201,
 				"w": 24,
-				"h": 24
+				"h": 26
 			},
 			"name": "Front bumper"
 		},
@@ -74,12 +74,12 @@
 			"id": "realCarRearBumper",
 			"role": "trim",
 			"kind": "detail",
-			"mask": "M466,204 L494,204 L494,226 L466,226 Z",
+			"mask": "M466,202 L494,202 L494,228 L466,228 Z",
 			"bounds": {
 				"x": 466,
-				"y": 204,
+				"y": 202,
 				"w": 28,
-				"h": 22
+				"h": 26
 			},
 			"name": "Rear bumper"
 		},
@@ -87,12 +87,12 @@
 			"id": "realCarBackLights",
 			"role": "lamp",
 			"kind": "detail",
-			"mask": "M470,180 L494,180 L494,204 L470,204 Z",
+			"mask": "M470,179 L494,179 L494,205 L470,205 Z",
 			"bounds": {
 				"x": 470,
-				"y": 180,
+				"y": 179,
 				"w": 24,
-				"h": 24
+				"h": 26
 			},
 			"name": "Back lights"
 		},

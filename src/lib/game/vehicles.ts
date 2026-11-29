@@ -47,6 +47,7 @@ export const VEHICLES: Vehicle[] = [
 		height: 260,
 		groundY: 235,
 		palette: palette('#4EA8DE', '#FFF9EC'),
+		
 		chassisPath: 'M20,150 Q20,145 26,145 L150,145 L170,105 Q178,90 196,90 L274,90 Q292,90 300,105 L320,145 L454,145 Q460,145 460,155 L460,185 Q460,200 445,200 L35,200 Q20,200 20,185 Z',
 		realistic: true,
 		slots: [
@@ -96,7 +97,7 @@ export const VEHICLES: Vehicle[] = [
 		slots: [
 			{ id: 'body', part: 'realBusBody', x: 388, y: 176, z: 0 },
 			{ id: 'wheel-l', part: 'realBusWheel', x: 165, y: 246, z: 4 },
-			{ id: 'wheel-r', part: 'realBusWheel', x: 590, y: 246, z: 4, flip: true },
+			{ id: 'wheel-r', part: 'realBusWheel', x: 165, y: 246, z: 4, flip: true },
 			{ id: 'special', part: 'realBusDestination', x: 684, y: 108, z: 1, cue: true },
 			{ id: 'windscreen', part: 'realBusWindscreen', x: 681, y: 157, z: 1 },
 			{ id: 'door', part: 'realBusDoor', x: 629, y: 184, z: 2 },
@@ -124,7 +125,7 @@ export const VEHICLES: Vehicle[] = [
 			{ id: 'rear-bumper', part: 'realTractorRearLinkage', x: 590, y: 244, z: 3 },
 			{ id: 'front-lights', part: 'realTractorFrontLights', x: 53, y: 188, z: 4 },
 			{ id: 'wheel-l', part: 'realTractorWheel', x: 150, y: 236, z: 4 },
-			{ id: 'wheel-r', part: 'realTractorWheel', x: 500, y: 236, z: 4, flip: true }
+			{ id: 'wheel-r', part: 'realTractorWheel', x: 150, y: 236, z: 4, flip: true }
 		]
 	},
 	{
@@ -233,6 +234,7 @@ VEHICLES.push(
 		height: 300,
 		groundY: 272,
 		palette: palette('#2E2B3A', '#C9A227'),
+		
 		chassisPath: slabPath(820, 272, 200),
 		realistic: true,
 		slots: [
@@ -370,7 +372,7 @@ VEHICLES.push(
 		slots: [
 			{ id: 'body', part: 'realMiniBusBody', x: 326.5, y: 173, z: 0 },
 			{ id: 'wheel-l', part: 'realMiniBusWheel', x: 140, y: 228, z: 4 },
-			{ id: 'wheel-r', part: 'realMiniBusWheel', x: 500, y: 228, z: 4, flip: true },
+			{ id: 'wheel-r', part: 'realMiniBusWheel', x: 140, y: 228, z: 4, flip: true },
 			{ id: 'special', part: 'realMiniBusDestination', x: 566, y: 106, z: 1, cue: true },
 			{ id: 'windscreen', part: 'realMiniBusWindscreen', x: 566, y: 148, z: 1 },
 			{ id: 'door', part: 'realMiniBusDoor', x: 517.5, y: 172, z: 2 },
@@ -439,7 +441,7 @@ VEHICLES.push(
 			{ id: 'door', part: 'realArmouredVanDoor', x: 346, y: 165, z: 2 },
 			{ id: 'rear-door', part: 'realArmouredVanRearDoor', x: 648, y: 167, z: 3 },
 			{ id: 'hatch', part: 'realArmouredVanHatch', x: 450, y: 49, z: 3, cue: true },
-			{ id: 'side-board', part: 'realArmouredVanSideBoard', x: 358, y: 254.5, z: 3 },
+			{ id: 'side-board', part: 'realArmouredVanSideBoard', x: 358, y: 255, z: 3 },
 			{ id: 'front-lights', part: 'realArmouredVanFrontLights', x: 59, y: 223, z: 4 },
 			{ id: 'wheel-l', part: 'realArmouredVanWheelFront', x: 150, y: 236, z: 4 },
 			{ id: 'wheel-r', part: 'realArmouredVanWheelRear', x: 580, y: 236, z: 4 }
@@ -480,7 +482,7 @@ VEHICLES.push(
 		slots: [
 			{ id: 'body', part: 'realSchoolBusBody', x: 388, y: 176, z: 0 },
 			{ id: 'wheel-l', part: 'realSchoolBusWheel', x: 165, y: 246, z: 4 },
-			{ id: 'wheel-r', part: 'realSchoolBusWheel', x: 590, y: 246, z: 4, flip: true },
+			{ id: 'wheel-r', part: 'realSchoolBusWheel', x: 165, y: 246, z: 4, flip: true },
 			{ id: 'special', part: 'realSchoolBusStopSign', x: 165, y: 164, z: 2, cue: true },
 			{ id: 'windscreen', part: 'realSchoolBusWindscreen', x: 681, y: 157, z: 1 },
 			{ id: 'door', part: 'realSchoolBusDoor', x: 629, y: 184, z: 2 },

@@ -4,7 +4,7 @@
 
 A touch game for ages 2–4. Parts sit on a shelf across the top; a child drags each one onto the empty chassis at the bottom. When the last piece lands, the vehicle drives off and the next one rolls in. Eighty-six vehicles, no text, no score, no losing.
 
-It opens on a menu with one big **Play** button and a **Settings** screen: three big sliders for music, sound and sound effects, saved as you drag. A synthesised music loop plays under the game and stops when the tab is hidden. The gear in the bottom-left corner brings the menu back; the speaker in the shelf toggles mute.
+It opens on a menu with one big **Play** button and a **Settings** screen: four sliders for music, master, sound effects and voices, saved as you drag. A synthesised music loop plays under the game and stops when the tab is hidden. The gear in the bottom-left corner brings the menu back; the speaker in the shelf toggles mute.
 
 ## Run it
 
@@ -30,7 +30,7 @@ pnpm icons          # regenerate static/icons from tools/icon.html
 
 Query flags useful in development and tests:
 
-- `?test=1` — skips the menu, compresses the drive-off timeline and exposes `window.__vw` (`rects()`, `state()`, `complete()`, `drag()`, `pickOne()`).
+- `?test=1` — compresses the drive-off timeline and exposes `window.__vw` (`rects()`, `state()`, `complete()`, `drag()`, `pickOne()`). The menu still shows; tap **Play**.
 - `?vehicle=<id>` — force any of the 86 vehicles; the full id list is `VEHICLES` in `src/lib/game/vehicles.ts` plus `FLEET` in `src/lib/game/fleet.ts`.
 - `?order=fixed` — accepted for deterministic runs; shelf order is already size-sorted, so it currently changes nothing.
 

@@ -322,8 +322,13 @@
 			lastClient = { x: event.clientX, y: event.clientY };
 			lastInteraction = nowMs();
 		};
+		// A stale hover would keep the last piece lifted after the pointer left the canvas.
+		const clearClient = () => {
+			lastClient = null;
+		};
 		element.addEventListener('pointermove', trackClient);
 		element.addEventListener('pointerdown', trackClient);
+		element.addEventListener('pointerleave', clearClient);
 
 		const detachPointer = attachPointerHandlers(element, {
 			isActive: () => screen === 'game' && state.phase === 'assembling' && state.drag === null,
@@ -404,6 +409,7 @@
 
 		const handOff = (now: number) => {
 			confetti.clear();
+			sparks = [];
 			completedVehicleId = null;
 			stallNoted = false;
 			movingPart = null;
@@ -440,7 +446,8 @@
 			const frame = frozen ? undefined : motionAt(now, layout.worldWidth, layout.roadY);
 			drawFarLayer(ctx, layout, scroll, scene, frame);
 			drawRoad(ctx, layout, driving ? roadScroll(driveOffset, reduced) : 0);
-			const breathe = reduced ? 0 : 0.5 * Math.sin(now / 900);
+			// 0.6 Hz as specified; /265 ms is one radian at that period.
+			const breathe = reduced ? 0 : 0.5 * Math.sin(now / 265);
 			const hovered =
 				reduced || state.drag || state.phase !== 'assembling' || !lastClient
 					? null
@@ -839,6 +846,7 @@
 			element.removeEventListener('pointerdown', onMutePointer);
 			element.removeEventListener('pointermove', trackClient);
 			element.removeEventListener('pointerdown', trackClient);
+			element.removeEventListener('pointerleave', clearClient);
 			document.removeEventListener('visibilitychange', onVisibility);
 			window.removeEventListener('resize', onResize);
 			window.visualViewport?.removeEventListener('resize', onResize);

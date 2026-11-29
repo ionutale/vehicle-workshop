@@ -84,9 +84,12 @@ export function drawFarLayer(
 	if (frame) {
 		ctx.fillStyle = 'rgba(58, 39, 27, 0.55)';
 		for (const bird of frame.birds) {
+			// Flap the wing arcs, not the whole bird: changing the radius reads as motion
+			// at this size, while translating y reads as the bird hopping through the sky.
+			const wing = 4.4 + bird.flap * 1.4;
 			ctx.beginPath();
-			ctx.arc(bird.x - 5, bird.y - bird.flap * 3, 5, Math.PI * 1.1, Math.PI * 1.9);
-			ctx.arc(bird.x + 5, bird.y - bird.flap * 3, 5, Math.PI * 1.1, Math.PI * 1.9);
+			ctx.arc(bird.x - 5, bird.y, wing, Math.PI * 1.1, Math.PI * 1.9);
+			ctx.arc(bird.x + 5, bird.y, wing, Math.PI * 1.1, Math.PI * 1.9);
 			ctx.fill();
 		}
 	}

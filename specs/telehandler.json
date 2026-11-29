@@ -87,12 +87,12 @@
 			"id": "realTelehandlerFrontLights",
 			"role": "lamp",
 			"kind": "detail",
-			"mask": "M81,125 L105,125 L105,149 L81,149 Z",
+			"mask": "M81,124 L105,124 L105,150 L81,150 Z",
 			"bounds": {
 				"x": 81,
-				"y": 125,
+				"y": 124,
 				"w": 24,
-				"h": 24
+				"h": 26
 			},
 			"name": "Front lights"
 		},

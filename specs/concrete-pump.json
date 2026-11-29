@@ -48,11 +48,11 @@
 			"id": "realConcretePumpFrontBumper",
 			"role": "trim",
 			"kind": "detail",
-			"mask": "M10,196 L24,196 L24,234 L10,234 Z",
+			"mask": "M4,196 L30,196 L30,234 L4,234 Z",
 			"bounds": {
-				"x": 10,
+				"x": 4,
 				"y": 196,
-				"w": 14,
+				"w": 26,
 				"h": 38
 			},
 			"name": "Front bumper"

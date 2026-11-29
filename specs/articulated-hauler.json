@@ -48,11 +48,11 @@
 			"id": "realArticulatedHaulerFrontBumper",
 			"role": "trim",
 			"kind": "detail",
-			"mask": "M24,232 L45,232 L45,261 L24,261 Z",
+			"mask": "M22,232 L48,232 L48,261 L22,261 Z",
 			"bounds": {
-				"x": 24,
+				"x": 22,
 				"y": 232,
-				"w": 21,
+				"w": 26,
 				"h": 29
 			},
 			"name": "Front bumper"
@@ -165,7 +165,7 @@
 			{
 				"id": "front-bumper",
 				"part": "realArticulatedHaulerFrontBumper",
-				"x": 34.5,
+				"x": 35.0,
 				"y": 246.5,
 				"z": 3
 			},

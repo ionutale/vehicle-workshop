@@ -87,11 +87,11 @@
 			"id": "realMailVanFrontLights",
 			"role": "lamp",
 			"kind": "detail",
-			"mask": "M46,212 L68,212 L68,236 L46,236 Z",
+			"mask": "M44,212 L70,212 L70,236 L44,236 Z",
 			"bounds": {
-				"x": 46,
+				"x": 44,
 				"y": 212,
-				"w": 22,
+				"w": 26,
 				"h": 24
 			},
 			"name": "Front lights"

@@ -61,11 +61,11 @@
 			"id": "realAerialLadderFrontBumper",
 			"role": "trim",
 			"kind": "detail",
-			"mask": "M16,240 L30,240 L30,264 L16,264 Z",
+			"mask": "M10,240 L36,240 L36,264 L10,264 Z",
 			"bounds": {
-				"x": 16,
+				"x": 10,
 				"y": 240,
-				"w": 14,
+				"w": 26,
 				"h": 24
 			},
 			"name": "Front bumper"
@@ -87,11 +87,11 @@
 			"id": "realAerialLadderFrontLights",
 			"role": "lamp",
 			"kind": "detail",
-			"mask": "M30,214 L48,214 L48,246 L30,246 Z",
+			"mask": "M26,214 L52,214 L52,246 L26,246 Z",
 			"bounds": {
-				"x": 30,
+				"x": 26,
 				"y": 214,
-				"w": 18,
+				"w": 26,
 				"h": 32
 			},
 			"name": "Front lights"

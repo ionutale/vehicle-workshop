@@ -22,12 +22,12 @@
 			"id": "realMetroTrainDestination",
 			"role": "trim",
 			"kind": "detail",
-			"mask": "M690,74 L762,74 L762,98 L690,98 Z",
+			"mask": "M690,73 L762,73 L762,99 L690,99 Z",
 			"bounds": {
 				"x": 690,
-				"y": 74,
+				"y": 73,
 				"w": 72,
-				"h": 24
+				"h": 26
 			},
 			"name": "Destination board"
 		},

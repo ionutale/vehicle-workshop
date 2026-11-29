@@ -61,11 +61,11 @@
 			"id": "realPoliceVanFrontBumper",
 			"role": "trim",
 			"kind": "detail",
-			"mask": "M16,236 L30,236 L30,262 L16,262 Z",
+			"mask": "M10,236 L36,236 L36,262 L10,262 Z",
 			"bounds": {
-				"x": 16,
+				"x": 10,
 				"y": 236,
-				"w": 14,
+				"w": 26,
 				"h": 26
 			},
 			"name": "Front bumper"
@@ -74,11 +74,11 @@
 			"id": "realPoliceVanRearBumper",
 			"role": "trim",
 			"kind": "detail",
-			"mask": "M690,232 L704,232 L704,258 L690,258 Z",
+			"mask": "M684,232 L710,232 L710,258 L684,258 Z",
 			"bounds": {
-				"x": 690,
+				"x": 684,
 				"y": 232,
-				"w": 14,
+				"w": 26,
 				"h": 26
 			},
 			"name": "Rear bumper"

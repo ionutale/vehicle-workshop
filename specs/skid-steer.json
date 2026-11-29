@@ -87,12 +87,12 @@
 			"id": "realSkidSteerTailLights",
 			"role": "lamp",
 			"kind": "detail",
-			"mask": "M490,228 L532,228 L532,252 L490,252 Z",
+			"mask": "M490,227 L532,227 L532,253 L490,253 Z",
 			"bounds": {
 				"x": 490,
-				"y": 228,
+				"y": 227,
 				"w": 42,
-				"h": 24
+				"h": 26
 			},
 			"name": "Tail lights"
 		},

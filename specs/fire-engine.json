@@ -74,12 +74,12 @@
 			"id": "realFireRearBumper",
 			"role": "trim",
 			"kind": "detail",
-			"mask": "M641,236 L685,236 L685,260 L641,260 Z",
+			"mask": "M641,235 L685,235 L685,261 L641,261 Z",
 			"bounds": {
 				"x": 641,
-				"y": 236,
+				"y": 235,
 				"w": 44,
-				"h": 24
+				"h": 26
 			},
 			"name": "Rear bumper"
 		},
@@ -87,12 +87,12 @@
 			"id": "realFireFrontLights",
 			"role": "lamp",
 			"kind": "detail",
-			"mask": "M70,78 L160,78 L160,102 L70,102 Z",
+			"mask": "M70,77 L160,77 L160,103 L70,103 Z",
 			"bounds": {
 				"x": 70,
-				"y": 78,
+				"y": 77,
 				"w": 90,
-				"h": 24
+				"h": 26
 			},
 			"name": "Light bar"
 		},

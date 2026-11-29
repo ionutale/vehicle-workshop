@@ -61,12 +61,12 @@
 			"id": "realParcelLorryFrontBumper",
 			"role": "trim",
 			"kind": "detail",
-			"mask": "M4,242 L28,242 L28,266 L4,266 Z",
+			"mask": "M4,241 L28,241 L28,267 L4,267 Z",
 			"bounds": {
 				"x": 4,
-				"y": 242,
+				"y": 241,
 				"w": 24,
-				"h": 24
+				"h": 26
 			},
 			"name": "Front bumper"
 		},
@@ -74,12 +74,12 @@
 			"id": "realParcelLorryRearBumper",
 			"role": "trim",
 			"kind": "detail",
-			"mask": "M756,242 L780,242 L780,266 L756,266 Z",
+			"mask": "M756,241 L780,241 L780,267 L756,267 Z",
 			"bounds": {
 				"x": 756,
-				"y": 242,
+				"y": 241,
 				"w": 24,
-				"h": 24
+				"h": 26
 			},
 			"name": "Rear bumper"
 		},
@@ -87,12 +87,12 @@
 			"id": "realParcelLorryFrontLights",
 			"role": "lamp",
 			"kind": "detail",
-			"mask": "M24,214 L48,214 L48,238 L24,238 Z",
+			"mask": "M24,213 L48,213 L48,239 L24,239 Z",
 			"bounds": {
 				"x": 24,
-				"y": 214,
+				"y": 213,
 				"w": 24,
-				"h": 24
+				"h": 26
 			},
 			"name": "Front lights"
 		},
@@ -137,8 +137,8 @@
 			{
 				"id": "wheel-r",
 				"part": "realParcelLorryWheel",
-				"x": 620,
-				"y": 236,
+				"x": 150.0,
+				"y": 236.0,
 				"z": 4,
 				"flip": true
 			},

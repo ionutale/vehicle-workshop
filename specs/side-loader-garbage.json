@@ -87,11 +87,11 @@
 			"id": "realSideLoaderGarbageFrontBumper",
 			"role": "trim",
 			"kind": "detail",
-			"mask": "M14,242 L38,242 L38,272 L14,272 Z",
+			"mask": "M13,242 L39,242 L39,272 L13,272 Z",
 			"bounds": {
-				"x": 14,
+				"x": 13,
 				"y": 242,
-				"w": 24,
+				"w": 26,
 				"h": 30
 			},
 			"name": "Front bumper"
@@ -113,12 +113,12 @@
 			"id": "realSideLoaderGarbageFrontLights",
 			"role": "lamp",
 			"kind": "detail",
-			"mask": "M32,216 L56,216 L56,240 L32,240 Z",
+			"mask": "M32,215 L56,215 L56,241 L32,241 Z",
 			"bounds": {
 				"x": 32,
-				"y": 216,
+				"y": 215,
 				"w": 24,
-				"h": 24
+				"h": 26
 			},
 			"name": "Front lights"
 		}

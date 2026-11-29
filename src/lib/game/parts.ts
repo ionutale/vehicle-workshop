@@ -898,8 +898,8 @@ export const PARTS: Record<PartId, PartShape> = {
 		'lamp',
 		'detail',
 		'digger',
-		'M189,80 L213,80 L213,104 L189,104 Z',
-		{ x: 189, y: 80, w: 24, h: 24 }
+		'M189,79 L213,79 L213,105 L189,105 Z',
+		{ x: 189, y: 79, w: 24, h: 26 }
 	),
 	realBusBody: realPart(
 		'realBusBody',
@@ -2794,16 +2794,16 @@ export const PARTS: Record<PartId, PartShape> = {
 		'trim',
 		'detail',
 		'limousine',
-		'M32,222 L46,222 L46,248 L32,248 Z',
-		{ x: 32, y: 222, w: 14, h: 26 }
+		'M26,222 L52,222 L52,248 L26,248 Z',
+		{ x: 26, y: 222, w: 26, h: 26 }
 	),
 	realLimousineRearBumper: realPart(
 		'realLimousineRearBumper',
 		'trim',
 		'detail',
 		'limousine',
-		'M798,234 L812,234 L812,254 L798,254 Z',
-		{ x: 798, y: 234, w: 14, h: 20 }
+		'M792,234 L818,234 L818,254 L792,254 Z',
+		{ x: 792, y: 234, w: 26, h: 20 }
 	),
 	realLimousineFrontLights: realPart(
 		'realLimousineFrontLights',
@@ -2898,8 +2898,8 @@ export const PARTS: Record<PartId, PartShape> = {
 		'trim',
 		'detail',
 		'milk-float',
-		'M124,158 L144,158 L144,204 L124,204 Z',
-		{ x: 124, y: 158, w: 20, h: 46 }
+		'M121,158 L147,158 L147,204 L121,204 Z',
+		{ x: 121, y: 158, w: 26, h: 46 }
 	),
 	realMilkFloatSeat: realPart(
 		'realMilkFloatSeat',
@@ -2954,8 +2954,8 @@ export const PARTS: Record<PartId, PartShape> = {
 		'trim',
 		'detail',
 		'quad-bike',
-		'M294,211 L330,211 L330,234 L294,234 Z',
-		{ x: 294, y: 211, w: 36, h: 23 }
+		'M294,210 L330,210 L330,236 L294,236 Z',
+		{ x: 294, y: 210, w: 36, h: 26 }
 	),
 	realQuadBikeFootboards: realPart(
 		'realQuadBikeFootboards',
@@ -2994,24 +2994,24 @@ export const PARTS: Record<PartId, PartShape> = {
 		'trim',
 		'detail',
 		'car',
-		'M26,202 L50,202 L50,226 L26,226 Z',
-		{ x: 26, y: 202, w: 24, h: 24 }
+		'M26,201 L50,201 L50,227 L26,227 Z',
+		{ x: 26, y: 201, w: 24, h: 26 }
 	),
 	realCarRearBumper: realPart(
 		'realCarRearBumper',
 		'trim',
 		'detail',
 		'car',
-		'M466,204 L494,204 L494,226 L466,226 Z',
-		{ x: 466, y: 204, w: 28, h: 22 }
+		'M466,202 L494,202 L494,228 L466,228 Z',
+		{ x: 466, y: 202, w: 28, h: 26 }
 	),
 	realCarBackLights: realPart(
 		'realCarBackLights',
 		'lamp',
 		'detail',
 		'car',
-		'M470,180 L494,180 L494,204 L470,204 Z',
-		{ x: 470, y: 180, w: 24, h: 24 }
+		'M470,179 L494,179 L494,205 L470,205 Z',
+		{ x: 470, y: 179, w: 24, h: 26 }
 	),
 	realCarWheelFront: realPart(
 		'realCarWheelFront',
@@ -3050,24 +3050,24 @@ export const PARTS: Record<PartId, PartShape> = {
 		'trim',
 		'detail',
 		'camper',
-		'M300,104 L628,104 L628,120 L300,120 Z',
-		{ x: 300, y: 104, w: 328, h: 16 }
+		'M300,99 L628,99 L628,125 L300,125 Z',
+		{ x: 300, y: 99, w: 328, h: 26 }
 	),
 	realCamperRoofRack: realPart(
 		'realCamperRoofRack',
 		'trim',
 		'detail',
 		'camper',
-		'M220,28 L520,28 L520,46 L220,46 Z',
-		{ x: 220, y: 28, w: 300, h: 18 }
+		'M220,24 L520,24 L520,50 L220,50 Z',
+		{ x: 220, y: 24, w: 300, h: 26 }
 	),
 	realCamperFrontLights: realPart(
 		'realCamperFrontLights',
 		'lamp',
 		'detail',
 		'camper',
-		'M44,204 L68,204 L68,228 L44,228 Z',
-		{ x: 44, y: 204, w: 24, h: 24 }
+		'M44,203 L68,203 L68,229 L44,229 Z',
+		{ x: 44, y: 203, w: 24, h: 26 }
 	),
 	realCamperWheelFront: realPart(
 		'realCamperWheelFront',
@@ -3114,16 +3114,16 @@ export const PARTS: Record<PartId, PartShape> = {
 		'trim',
 		'detail',
 		'food-truck',
-		'M22,236 L36,236 L36,258 L22,258 Z',
-		{ x: 22, y: 236, w: 14, h: 22 }
+		'M16,236 L42,236 L42,258 L16,258 Z',
+		{ x: 16, y: 236, w: 26, h: 22 }
 	),
 	realFoodTruckFrontLights: realPart(
 		'realFoodTruckFrontLights',
 		'lamp',
 		'detail',
 		'food-truck',
-		'M42,222 L66,222 L66,248 L42,248 Z',
-		{ x: 42, y: 222, w: 24, h: 26 }
+		'M41,222 L67,222 L67,248 L41,248 Z',
+		{ x: 41, y: 222, w: 26, h: 26 }
 	),
 	realFoodTruckWheelFront: realPart(
 		'realFoodTruckWheelFront',
@@ -3234,8 +3234,8 @@ export const PARTS: Record<PartId, PartShape> = {
 		'lamp',
 		'detail',
 		'mail-van',
-		'M46,212 L68,212 L68,236 L46,236 Z',
-		{ x: 46, y: 212, w: 22, h: 24 }
+		'M44,212 L70,212 L70,236 L44,236 Z',
+		{ x: 44, y: 212, w: 26, h: 24 }
 	),
 	realMailVanWheelFront: realPart(
 		'realMailVanWheelFront',
@@ -3282,16 +3282,16 @@ export const PARTS: Record<PartId, PartShape> = {
 		'trim',
 		'detail',
 		'delivery-van',
-		'M24,236 L36,236 L36,258 L24,258 Z',
-		{ x: 24, y: 236, w: 12, h: 22 }
+		'M17,236 L43,236 L43,258 L17,258 Z',
+		{ x: 17, y: 236, w: 26, h: 22 }
 	),
 	realDeliveryVanFrontLights: realPart(
 		'realDeliveryVanFrontLights',
 		'lamp',
 		'detail',
 		'delivery-van',
-		'M48,214 L72,214 L72,238 L48,238 Z',
-		{ x: 48, y: 214, w: 24, h: 24 }
+		'M48,213 L72,213 L72,239 L48,239 Z',
+		{ x: 48, y: 213, w: 24, h: 26 }
 	),
 	realDeliveryVanWheelFront: realPart(
 		'realDeliveryVanWheelFront',
@@ -3330,16 +3330,16 @@ export const PARTS: Record<PartId, PartShape> = {
 		'trim',
 		'detail',
 		'armoured-van',
-		'M408,42 L492,42 L492,56 L408,56 Z',
-		{ x: 408, y: 42, w: 84, h: 14 }
+		'M408,36 L492,36 L492,62 L408,62 Z',
+		{ x: 408, y: 36, w: 84, h: 26 }
 	),
 	realArmouredVanSideBoard: realPart(
 		'realArmouredVanSideBoard',
 		'trim',
 		'detail',
 		'armoured-van',
-		'M190,250 L526,250 L526,259 L190,259 Z',
-		{ x: 190, y: 250, w: 336, h: 9 }
+		'M190,242 L526,242 L526,268 L190,268 Z',
+		{ x: 190, y: 242, w: 336, h: 26 }
 	),
 	realArmouredVanFrontLights: realPart(
 		'realArmouredVanFrontLights',
@@ -3402,16 +3402,16 @@ export const PARTS: Record<PartId, PartShape> = {
 		'trim',
 		'detail',
 		'pickup',
-		'M654,154 L676,154 L676,248 L654,248 Z',
-		{ x: 654, y: 154, w: 22, h: 94 }
+		'M652,154 L678,154 L678,248 L652,248 Z',
+		{ x: 652, y: 154, w: 26, h: 94 }
 	),
 	realPickupFrontLights: realPart(
 		'realPickupFrontLights',
 		'lamp',
 		'detail',
 		'pickup',
-		'M42,194 L66,194 L66,218 L42,218 Z',
-		{ x: 42, y: 194, w: 24, h: 24 }
+		'M42,193 L66,193 L66,219 L42,219 Z',
+		{ x: 42, y: 193, w: 24, h: 26 }
 	),
 	realPickupWheelFront: realPart(
 		'realPickupWheelFront',
@@ -3466,8 +3466,8 @@ export const PARTS: Record<PartId, PartShape> = {
 		'lamp',
 		'detail',
 		'milk-tanker',
-		'M26,230 L50,230 L50,254 L26,254 Z',
-		{ x: 26, y: 230, w: 24, h: 24 }
+		'M26,229 L50,229 L50,255 L26,255 Z',
+		{ x: 26, y: 229, w: 24, h: 26 }
 	),
 	realMilkTankerWheelFront: realPart(
 		'realMilkTankerWheelFront',
@@ -3522,8 +3522,8 @@ export const PARTS: Record<PartId, PartShape> = {
 		'lamp',
 		'detail',
 		'fuel-tanker',
-		'M28,228 L52,228 L52,252 L28,252 Z',
-		{ x: 28, y: 228, w: 24, h: 24 }
+		'M28,227 L52,227 L52,253 L28,253 Z',
+		{ x: 28, y: 227, w: 24, h: 26 }
 	),
 	realFuelTankerWheelFront: realPart(
 		'realFuelTankerWheelFront',
@@ -3578,8 +3578,8 @@ export const PARTS: Record<PartId, PartShape> = {
 		'lamp',
 		'detail',
 		'tow-truck',
-		'M36,216 L60,216 L60,240 L36,240 Z',
-		{ x: 36, y: 216, w: 24, h: 24 }
+		'M36,215 L60,215 L60,241 L36,241 Z',
+		{ x: 36, y: 215, w: 24, h: 26 }
 	),
 	realTowTruckWheelFront: realPart(
 		'realTowTruckWheelFront',
@@ -3618,8 +3618,8 @@ export const PARTS: Record<PartId, PartShape> = {
 		'trim',
 		'detail',
 		'aerial-ladder',
-		'M16,240 L30,240 L30,264 L16,264 Z',
-		{ x: 16, y: 240, w: 14, h: 24 }
+		'M10,240 L36,240 L36,264 L10,264 Z',
+		{ x: 10, y: 240, w: 26, h: 24 }
 	),
 	realAerialLadderRearStep: realPart(
 		'realAerialLadderRearStep',
@@ -3634,8 +3634,8 @@ export const PARTS: Record<PartId, PartShape> = {
 		'lamp',
 		'detail',
 		'aerial-ladder',
-		'M30,214 L48,214 L48,246 L30,246 Z',
-		{ x: 30, y: 214, w: 18, h: 32 }
+		'M26,214 L52,214 L52,246 L26,246 Z',
+		{ x: 26, y: 214, w: 26, h: 32 }
 	),
 	realAerialLadderWheelFront: realPart(
 		'realAerialLadderWheelFront',
@@ -3674,16 +3674,16 @@ export const PARTS: Record<PartId, PartShape> = {
 		'trim',
 		'detail',
 		'airport-fire-truck',
-		'M18,226 L42,226 L42,270 L18,270 Z',
-		{ x: 18, y: 226, w: 24, h: 44 }
+		'M17,226 L43,226 L43,270 L17,270 Z',
+		{ x: 17, y: 226, w: 26, h: 44 }
 	),
 	realAirportFireTruckRearStep: realPart(
 		'realAirportFireTruckRearStep',
 		'trim',
 		'detail',
 		'airport-fire-truck',
-		'M692,240 L708,240 L708,262 L692,262 Z',
-		{ x: 692, y: 240, w: 16, h: 22 }
+		'M687,240 L713,240 L713,262 L687,262 Z',
+		{ x: 687, y: 240, w: 26, h: 22 }
 	),
 	realAirportFireTruckGrille: realPart(
 		'realAirportFireTruckGrille',
@@ -3722,32 +3722,32 @@ export const PARTS: Record<PartId, PartShape> = {
 		'trim',
 		'detail',
 		'airport-fuel-bowser',
-		'M14,198 L38,198 L38,222 L14,222 Z',
-		{ x: 14, y: 198, w: 24, h: 24 }
+		'M14,197 L38,197 L38,223 L14,223 Z',
+		{ x: 14, y: 197, w: 24, h: 26 }
 	),
 	realAirportFuelBowserRearBumper: realPart(
 		'realAirportFuelBowserRearBumper',
 		'trim',
 		'detail',
 		'airport-fuel-bowser',
-		'M634,194 L658,194 L658,218 L634,218 Z',
-		{ x: 634, y: 194, w: 24, h: 24 }
+		'M634,193 L658,193 L658,219 L634,219 Z',
+		{ x: 634, y: 193, w: 24, h: 26 }
 	),
 	realAirportFuelBowserFrontLights: realPart(
 		'realAirportFuelBowserFrontLights',
 		'lamp',
 		'detail',
 		'airport-fuel-bowser',
-		'M38,178 L62,178 L62,202 L38,202 Z',
-		{ x: 38, y: 178, w: 24, h: 24 }
+		'M38,177 L62,177 L62,203 L38,203 Z',
+		{ x: 38, y: 177, w: 24, h: 26 }
 	),
 	realAirportShuttleShuttleSign: realPart(
 		'realAirportShuttleShuttleSign',
 		'trim',
 		'detail',
 		'airport-shuttle',
-		'M466,74 L566,74 L566,96 L466,96 Z',
-		{ x: 466, y: 74, w: 100, h: 22 }
+		'M466,72 L566,72 L566,98 L466,98 Z',
+		{ x: 466, y: 72, w: 100, h: 26 }
 	),
 	realAirportShuttleWindscreen: realPart(
 		'realAirportShuttleWindscreen',
@@ -3834,8 +3834,8 @@ export const PARTS: Record<PartId, PartShape> = {
 		'trim',
 		'detail',
 		'all-terrain-crane',
-		'M14,260 L38,260 L38,284 L14,284 Z',
-		{ x: 14, y: 260, w: 24, h: 24 }
+		'M14,259 L38,259 L38,285 L14,285 Z',
+		{ x: 14, y: 259, w: 24, h: 26 }
 	),
 	realAllTerrainCraneRearOutrigger: realPart(
 		'realAllTerrainCraneRearOutrigger',
@@ -3850,8 +3850,8 @@ export const PARTS: Record<PartId, PartShape> = {
 		'lamp',
 		'detail',
 		'all-terrain-crane',
-		'M26,258 L50,258 L50,282 L26,282 Z',
-		{ x: 26, y: 258, w: 24, h: 24 }
+		'M26,257 L50,257 L50,283 L26,283 Z',
+		{ x: 26, y: 257, w: 24, h: 26 }
 	),
 	realAmbulanceWindscreen: realPart(
 		'realAmbulanceWindscreen',
@@ -3866,24 +3866,24 @@ export const PARTS: Record<PartId, PartShape> = {
 		'lamp',
 		'detail',
 		'ambulance',
-		'M252,40 L372,40 L372,56 L252,56 Z',
-		{ x: 252, y: 40, w: 120, h: 16 }
+		'M252,35 L372,35 L372,61 L252,61 Z',
+		{ x: 252, y: 35, w: 120, h: 26 }
 	),
 	realAmbulanceFrontBumper: realPart(
 		'realAmbulanceFrontBumper',
 		'trim',
 		'detail',
 		'ambulance',
-		'M18,230 L36,230 L36,258 L18,258 Z',
-		{ x: 18, y: 230, w: 18, h: 28 }
+		'M14,230 L40,230 L40,258 L14,258 Z',
+		{ x: 14, y: 230, w: 26, h: 28 }
 	),
 	realAmbulanceRearBumper: realPart(
 		'realAmbulanceRearBumper',
 		'trim',
 		'detail',
 		'ambulance',
-		'M668,236 L686,236 L686,256 L668,256 Z',
-		{ x: 668, y: 236, w: 18, h: 20 }
+		'M664,236 L690,236 L690,256 L664,256 Z',
+		{ x: 664, y: 236, w: 26, h: 20 }
 	),
 	realAmbulanceFrontLights: realPart(
 		'realAmbulanceFrontLights',
@@ -3922,8 +3922,8 @@ export const PARTS: Record<PartId, PartShape> = {
 		'trim',
 		'detail',
 		'articulated-hauler',
-		'M24,232 L45,232 L45,261 L24,261 Z',
-		{ x: 24, y: 232, w: 21, h: 29 }
+		'M22,232 L48,232 L48,261 L22,261 Z',
+		{ x: 22, y: 232, w: 26, h: 29 }
 	),
 	realArticulatedHaulerRearBumper: realPart(
 		'realArticulatedHaulerRearBumper',
@@ -4002,8 +4002,8 @@ export const PARTS: Record<PartId, PartShape> = {
 		'lamp',
 		'detail',
 		'asphalt-paver',
-		'M40,172 L64,172 L64,196 L40,196 Z',
-		{ x: 40, y: 172, w: 24, h: 24 }
+		'M40,171 L64,171 L64,197 L40,197 Z',
+		{ x: 40, y: 171, w: 24, h: 26 }
 	),
 	realBackhoeLoaderDoor: realPart(
 		'realBackhoeLoaderDoor',
@@ -4018,16 +4018,16 @@ export const PARTS: Record<PartId, PartShape> = {
 		'trim',
 		'detail',
 		'backhoe-loader',
-		'M186,248 L266,248 L266,272 L186,272 Z',
-		{ x: 186, y: 248, w: 80, h: 24 }
+		'M186,247 L266,247 L266,273 L186,273 Z',
+		{ x: 186, y: 247, w: 80, h: 26 }
 	),
 	realBackhoeLoaderRearBumper: realPart(
 		'realBackhoeLoaderRearBumper',
 		'trim',
 		'detail',
 		'backhoe-loader',
-		'M634,248 L668,248 L668,272 L634,272 Z',
-		{ x: 634, y: 248, w: 34, h: 24 }
+		'M634,247 L668,247 L668,273 L634,273 Z',
+		{ x: 634, y: 247, w: 34, h: 26 }
 	),
 	realBackhoeLoaderFrontLights: realPart(
 		'realBackhoeLoaderFrontLights',
@@ -4130,8 +4130,8 @@ export const PARTS: Record<PartId, PartShape> = {
 		'trim',
 		'detail',
 		'box-truck',
-		'M32,240 L80,240 L80,264 L32,264 Z',
-		{ x: 32, y: 240, w: 48, h: 24 }
+		'M32,239 L80,239 L80,265 L32,265 Z',
+		{ x: 32, y: 239, w: 48, h: 26 }
 	),
 	realBoxTruckRearBumper: realPart(
 		'realBoxTruckRearBumper',
@@ -4178,40 +4178,40 @@ export const PARTS: Record<PartId, PartShape> = {
 		'lamp',
 		'detail',
 		'bulldozer',
-		'M310,52 L334,52 L334,76 L310,76 Z',
-		{ x: 310, y: 52, w: 24, h: 24 }
+		'M310,51 L334,51 L334,77 L310,77 Z',
+		{ x: 310, y: 51, w: 24, h: 26 }
 	),
 	realBulldozerExhaust: realPart(
 		'realBulldozerExhaust',
 		'trim',
 		'detail',
 		'bulldozer',
-		'M468,86 L492,86 L492,142 L468,142 Z',
-		{ x: 468, y: 86, w: 24, h: 56 }
+		'M467,86 L493,86 L493,142 L467,142 Z',
+		{ x: 467, y: 86, w: 26, h: 56 }
 	),
 	realBulldozerFrontLights: realPart(
 		'realBulldozerFrontLights',
 		'lamp',
 		'detail',
 		'bulldozer',
-		'M196,146 L220,146 L220,186 L196,186 Z',
-		{ x: 196, y: 146, w: 24, h: 40 }
+		'M195,146 L221,146 L221,186 L195,186 Z',
+		{ x: 195, y: 146, w: 26, h: 40 }
 	),
 	realBulldozerTailLights: realPart(
 		'realBulldozerTailLights',
 		'lamp',
 		'detail',
 		'bulldozer',
-		'M548,174 L572,174 L572,198 L548,198 Z',
-		{ x: 548, y: 174, w: 24, h: 24 }
+		'M548,173 L572,173 L572,199 L548,199 Z',
+		{ x: 548, y: 173, w: 24, h: 26 }
 	),
 	realBusDestination: realPart(
 		'realBusDestination',
 		'trim',
 		'detail',
 		'bus',
-		'M650,96 L718,96 L718,120 L650,120 Z',
-		{ x: 650, y: 96, w: 68, h: 24 }
+		'M650,95 L718,95 L718,121 L650,121 Z',
+		{ x: 650, y: 95, w: 68, h: 26 }
 	),
 	realBusWindscreen: realPart(
 		'realBusWindscreen',
@@ -4226,24 +4226,24 @@ export const PARTS: Record<PartId, PartShape> = {
 		'trim',
 		'detail',
 		'bus',
-		'M710,226 L740,226 L740,250 L710,250 Z',
-		{ x: 710, y: 226, w: 30, h: 24 }
+		'M710,225 L740,225 L740,251 L710,251 Z',
+		{ x: 710, y: 225, w: 30, h: 26 }
 	),
 	realBusRearBumper: realPart(
 		'realBusRearBumper',
 		'trim',
 		'detail',
 		'bus',
-		'M30,232 L60,232 L60,256 L30,256 Z',
-		{ x: 30, y: 232, w: 30, h: 24 }
+		'M30,231 L60,231 L60,257 L30,257 Z',
+		{ x: 30, y: 231, w: 30, h: 26 }
 	),
 	realBusFrontLights: realPart(
 		'realBusFrontLights',
 		'lamp',
 		'detail',
 		'bus',
-		'M704,200 L728,200 L728,224 L704,224 Z',
-		{ x: 704, y: 200, w: 24, h: 24 }
+		'M704,199 L728,199 L728,225 L704,225 Z',
+		{ x: 704, y: 199, w: 24, h: 26 }
 	),
 	realCarTransporterWindscreen: realPart(
 		'realCarTransporterWindscreen',
@@ -4266,8 +4266,8 @@ export const PARTS: Record<PartId, PartShape> = {
 		'trim',
 		'detail',
 		'car-transporter',
-		'M788,244 L826,244 L826,268 L788,268 Z',
-		{ x: 788, y: 244, w: 38, h: 24 }
+		'M788,243 L826,243 L826,269 L788,269 Z',
+		{ x: 788, y: 243, w: 38, h: 26 }
 	),
 	realCarTransporterFrontLights: realPart(
 		'realCarTransporterFrontLights',
@@ -4330,8 +4330,8 @@ export const PARTS: Record<PartId, PartShape> = {
 		'lamp',
 		'detail',
 		'cement-mixer',
-		'M36,194 L60,194 L60,232 L36,232 Z',
-		{ x: 36, y: 194, w: 24, h: 38 }
+		'M35,194 L61,194 L61,232 L35,232 Z',
+		{ x: 35, y: 194, w: 26, h: 38 }
 	),
 	realCementMixerWheelFront: realPart(
 		'realCementMixerWheelFront',
@@ -4386,16 +4386,16 @@ export const PARTS: Record<PartId, PartShape> = {
 		'trim',
 		'detail',
 		'cherry-picker',
-		'M18,238 L42,238 L42,266 L18,266 Z',
-		{ x: 18, y: 238, w: 24, h: 28 }
+		'M17,238 L43,238 L43,266 L17,266 Z',
+		{ x: 17, y: 238, w: 26, h: 28 }
 	),
 	realCherryPickerRearBumper: realPart(
 		'realCherryPickerRearBumper',
 		'trim',
 		'detail',
 		'cherry-picker',
-		'M616,238 L640,238 L640,266 L616,266 Z',
-		{ x: 616, y: 238, w: 24, h: 28 }
+		'M615,238 L641,238 L641,266 L615,266 Z',
+		{ x: 615, y: 238, w: 26, h: 28 }
 	),
 	realCherryPickerFrontLights: realPart(
 		'realCherryPickerFrontLights',
@@ -4490,8 +4490,8 @@ export const PARTS: Record<PartId, PartShape> = {
 		'lamp',
 		'detail',
 		'combine-harvester',
-		'M240,158 L260,158 L260,190 L240,190 Z',
-		{ x: 240, y: 158, w: 20, h: 32 }
+		'M237,158 L263,158 L263,190 L237,190 Z',
+		{ x: 237, y: 158, w: 26, h: 32 }
 	),
 	realCombineHarvesterWheelFront: realPart(
 		'realCombineHarvesterWheelFront',
@@ -4522,8 +4522,8 @@ export const PARTS: Record<PartId, PartShape> = {
 		'trim',
 		'detail',
 		'concrete-pump',
-		'M10,196 L24,196 L24,234 L10,234 Z',
-		{ x: 10, y: 196, w: 14, h: 38 }
+		'M4,196 L30,196 L30,234 L4,234 Z',
+		{ x: 4, y: 196, w: 26, h: 38 }
 	),
 	realConcretePumpRearBumper: realPart(
 		'realConcretePumpRearBumper',
@@ -4578,8 +4578,8 @@ export const PARTS: Record<PartId, PartShape> = {
 		'lamp',
 		'detail',
 		'crane-truck',
-		'M34,215 L58,215 L58,239 L34,239 Z',
-		{ x: 34, y: 215, w: 24, h: 24 }
+		'M34,214 L58,214 L58,240 L34,240 Z',
+		{ x: 34, y: 214, w: 24, h: 26 }
 	),
 	realCraneTruckWheelFront: realPart(
 		'realCraneTruckWheelFront',
@@ -4618,8 +4618,8 @@ export const PARTS: Record<PartId, PartShape> = {
 		'trim',
 		'detail',
 		'crop-sprayer',
-		'M20,178 L38,178 L38,196 L20,196 Z',
-		{ x: 20, y: 178, w: 18, h: 18 }
+		'M20,174 L38,174 L38,200 L20,200 Z',
+		{ x: 20, y: 174, w: 18, h: 26 }
 	),
 	realCropSprayerRearBumper: realPart(
 		'realCropSprayerRearBumper',
@@ -4738,16 +4738,16 @@ export const PARTS: Record<PartId, PartShape> = {
 		'trim',
 		'detail',
 		'digger',
-		'M353,134 L377,134 L377,170 L353,170 Z',
-		{ x: 353, y: 134, w: 24, h: 36 }
+		'M352,134 L378,134 L378,170 L352,170 Z',
+		{ x: 352, y: 134, w: 26, h: 36 }
 	),
 	realDoubleDeckerDestination: realPart(
 		'realDoubleDeckerDestination',
 		'trim',
 		'detail',
 		'double-decker',
-		'M646,70 L715,70 L715,94 L646,94 Z',
-		{ x: 646, y: 70, w: 69, h: 24 }
+		'M646,69 L715,69 L715,95 L646,95 Z',
+		{ x: 646, y: 69, w: 69, h: 26 }
 	),
 	realDoubleDeckerWindscreen: realPart(
 		'realDoubleDeckerWindscreen',
@@ -4802,16 +4802,16 @@ export const PARTS: Record<PartId, PartShape> = {
 		'trim',
 		'detail',
 		'dump-truck',
-		'M26,222 L50,222 L50,250 L26,250 Z',
-		{ x: 26, y: 222, w: 24, h: 28 }
+		'M25,222 L51,222 L51,250 L25,250 Z',
+		{ x: 25, y: 222, w: 26, h: 28 }
 	),
 	realDumpTruckRearBumper: realPart(
 		'realDumpTruckRearBumper',
 		'trim',
 		'detail',
 		'dump-truck',
-		'M726,236 L750,236 L750,254 L726,254 Z',
-		{ x: 726, y: 236, w: 24, h: 18 }
+		'M726,232 L750,232 L750,258 L726,258 Z',
+		{ x: 726, y: 232, w: 24, h: 26 }
 	),
 	realDumpTruckFrontLights: realPart(
 		'realDumpTruckFrontLights',
@@ -4866,16 +4866,16 @@ export const PARTS: Record<PartId, PartShape> = {
 		'trim',
 		'detail',
 		'fire-engine',
-		'M641,236 L685,236 L685,260 L641,260 Z',
-		{ x: 641, y: 236, w: 44, h: 24 }
+		'M641,235 L685,235 L685,261 L641,261 Z',
+		{ x: 641, y: 235, w: 44, h: 26 }
 	),
 	realFireFrontLights: realPart(
 		'realFireFrontLights',
 		'lamp',
 		'detail',
 		'fire-engine',
-		'M70,78 L160,78 L160,102 L70,102 Z',
-		{ x: 70, y: 78, w: 90, h: 24 }
+		'M70,77 L160,77 L160,103 L70,103 Z',
+		{ x: 70, y: 77, w: 90, h: 26 }
 	),
 	realFireWheelFront: realPart(
 		'realFireWheelFront',
@@ -4914,8 +4914,8 @@ export const PARTS: Record<PartId, PartShape> = {
 		'trim',
 		'detail',
 		'flatbed-lorry',
-		'M730,244 L756,244 L756,268 L730,268 Z',
-		{ x: 730, y: 244, w: 26, h: 24 }
+		'M730,243 L756,243 L756,269 L730,269 Z',
+		{ x: 730, y: 243, w: 26, h: 26 }
 	),
 	realFlatbedLorryFrontLights: realPart(
 		'realFlatbedLorryFrontLights',
@@ -4970,16 +4970,16 @@ export const PARTS: Record<PartId, PartShape> = {
 		'lamp',
 		'detail',
 		'forklift',
-		'M512,198 L536,198 L536,238 L512,238 Z',
-		{ x: 512, y: 198, w: 24, h: 40 }
+		'M511,198 L537,198 L537,238 L511,238 Z',
+		{ x: 511, y: 198, w: 26, h: 40 }
 	),
 	realForkliftFrontLights: realPart(
 		'realForkliftFrontLights',
 		'lamp',
 		'detail',
 		'forklift',
-		'M196,200 L220,200 L220,236 L196,236 Z',
-		{ x: 196, y: 200, w: 24, h: 36 }
+		'M195,200 L221,200 L221,236 L195,236 Z',
+		{ x: 195, y: 200, w: 26, h: 36 }
 	),
 	realForkliftWheelFront: realPart(
 		'realForkliftWheelFront',
@@ -5018,16 +5018,16 @@ export const PARTS: Record<PartId, PartShape> = {
 		'trim',
 		'detail',
 		'garbage-truck',
-		'M686,244 L730,244 L730,268 L686,268 Z',
-		{ x: 686, y: 244, w: 44, h: 24 }
+		'M686,243 L730,243 L730,269 L686,269 Z',
+		{ x: 686, y: 243, w: 44, h: 26 }
 	),
 	realGarbageTruckFrontLights: realPart(
 		'realGarbageTruckFrontLights',
 		'lamp',
 		'detail',
 		'garbage-truck',
-		'M28,196 L52,196 L52,228 L28,228 Z',
-		{ x: 28, y: 196, w: 24, h: 32 }
+		'M27,196 L53,196 L53,228 L27,228 Z',
+		{ x: 27, y: 196, w: 26, h: 32 }
 	),
 	realGarbageTruckHopper: realPart(
 		'realGarbageTruckHopper',
@@ -5082,8 +5082,8 @@ export const PARTS: Record<PartId, PartShape> = {
 		'lamp',
 		'detail',
 		'gritter-truck',
-		'M82,196 L104,196 L104,226 L82,226 Z',
-		{ x: 82, y: 196, w: 22, h: 30 }
+		'M80,196 L106,196 L106,226 L80,226 Z',
+		{ x: 80, y: 196, w: 26, h: 30 }
 	),
 	realGritterTruckWheelRear: realPart(
 		'realGritterTruckWheelRear',
@@ -5138,8 +5138,8 @@ export const PARTS: Record<PartId, PartShape> = {
 		'lamp',
 		'detail',
 		'hay-baler',
-		'M646,185 L668,185 L668,217 L646,217 Z',
-		{ x: 646, y: 185, w: 22, h: 32 }
+		'M644,185 L670,185 L670,217 L644,217 Z',
+		{ x: 644, y: 185, w: 26, h: 32 }
 	),
 	realHazmatTruckWindscreen: realPart(
 		'realHazmatTruckWindscreen',
@@ -5162,24 +5162,24 @@ export const PARTS: Record<PartId, PartShape> = {
 		'trim',
 		'detail',
 		'hazmat-truck',
-		'M14,246 L24,246 L24,270 L14,270 Z',
-		{ x: 14, y: 246, w: 10, h: 24 }
+		'M6,246 L32,246 L32,270 L6,270 Z',
+		{ x: 6, y: 246, w: 26, h: 24 }
 	),
 	realHazmatTruckRearBumper: realPart(
 		'realHazmatTruckRearBumper',
 		'trim',
 		'detail',
 		'hazmat-truck',
-		'M583,256 L656,256 L656,278 L583,278 Z',
-		{ x: 583, y: 256, w: 73, h: 22 }
+		'M583,254 L656,254 L656,280 L583,280 Z',
+		{ x: 583, y: 254, w: 73, h: 26 }
 	),
 	realHazmatTruckFrontLights: realPart(
 		'realHazmatTruckFrontLights',
 		'lamp',
 		'detail',
 		'hazmat-truck',
-		'M30,216 L50,216 L50,258 L30,258 Z',
-		{ x: 30, y: 216, w: 20, h: 42 }
+		'M27,216 L53,216 L53,258 L27,258 Z',
+		{ x: 27, y: 216, w: 26, h: 42 }
 	),
 	realHazmatTruckWheelFront: realPart(
 		'realHazmatTruckWheelFront',
@@ -5210,16 +5210,16 @@ export const PARTS: Record<PartId, PartShape> = {
 		'trim',
 		'detail',
 		'hook-lift-truck',
-		'M20,216 L34,216 L34,240 L20,240 Z',
-		{ x: 20, y: 216, w: 14, h: 24 }
+		'M14,216 L40,216 L40,240 L14,240 Z',
+		{ x: 14, y: 216, w: 26, h: 24 }
 	),
 	realHookLiftTruckRearBumper: realPart(
 		'realHookLiftTruckRearBumper',
 		'trim',
 		'detail',
 		'hook-lift-truck',
-		'M682,212 L698,212 L698,236 L682,236 Z',
-		{ x: 682, y: 212, w: 16, h: 24 }
+		'M677,212 L701,212 L701,236 L677,236 Z',
+		{ x: 677, y: 212, w: 24, h: 24 }
 	),
 	realHookLiftTruckFrontLights: realPart(
 		'realHookLiftTruckFrontLights',
@@ -5258,16 +5258,16 @@ export const PARTS: Record<PartId, PartShape> = {
 		'trim',
 		'detail',
 		'ice-cream-truck',
-		'M8,248 L32,248 L32,276 L8,276 Z',
-		{ x: 8, y: 248, w: 24, h: 28 }
+		'M7,248 L33,248 L33,276 L7,276 Z',
+		{ x: 7, y: 248, w: 26, h: 28 }
 	),
 	realIceCreamTruckRearBumper: realPart(
 		'realIceCreamTruckRearBumper',
 		'trim',
 		'detail',
 		'ice-cream-truck',
-		'M578,248 L602,248 L602,272 L578,272 Z',
-		{ x: 578, y: 248, w: 24, h: 24 }
+		'M578,247 L602,247 L602,273 L578,273 Z',
+		{ x: 578, y: 247, w: 24, h: 26 }
 	),
 	realIceCreamTruckFrontLights: realPart(
 		'realIceCreamTruckFrontLights',
@@ -5290,16 +5290,16 @@ export const PARTS: Record<PartId, PartShape> = {
 		'trim',
 		'detail',
 		'light-rail-train',
-		'M860,232 L884,232 L884,258 L860,258 Z',
-		{ x: 860, y: 232, w: 24, h: 26 }
+		'M859,232 L885,232 L885,258 L859,258 Z',
+		{ x: 859, y: 232, w: 26, h: 26 }
 	),
 	realLightRailTrainRearBumper: realPart(
 		'realLightRailTrainRearBumper',
 		'trim',
 		'detail',
 		'light-rail-train',
-		'M32,234 L56,234 L56,260 L32,260 Z',
-		{ x: 32, y: 234, w: 24, h: 26 }
+		'M31,234 L57,234 L57,260 L31,260 Z',
+		{ x: 31, y: 234, w: 26, h: 26 }
 	),
 	realLightRailTrainFrontLights: realPart(
 		'realLightRailTrainFrontLights',
@@ -5354,8 +5354,8 @@ export const PARTS: Record<PartId, PartShape> = {
 		'lamp',
 		'detail',
 		'livestock-truck',
-		'M20,204 L44,204 L44,242 L20,242 Z',
-		{ x: 20, y: 204, w: 24, h: 38 }
+		'M19,204 L45,204 L45,242 L19,242 Z',
+		{ x: 19, y: 204, w: 26, h: 38 }
 	),
 	realLivestockTruckRoofVents: realPart(
 		'realLivestockTruckRoofVents',
@@ -5442,8 +5442,8 @@ export const PARTS: Record<PartId, PartShape> = {
 		'trim',
 		'detail',
 		'metro-train',
-		'M690,74 L762,74 L762,98 L690,98 Z',
-		{ x: 690, y: 74, w: 72, h: 24 }
+		'M690,73 L762,73 L762,99 L690,99 Z',
+		{ x: 690, y: 73, w: 72, h: 26 }
 	),
 	realMetroTrainRearDoors: realPart(
 		'realMetroTrainRearDoors',
@@ -5490,8 +5490,8 @@ export const PARTS: Record<PartId, PartShape> = {
 		'trim',
 		'detail',
 		'mini-bus',
-		'M540,96 L592,96 L592,116 L540,116 Z',
-		{ x: 540, y: 96, w: 52, h: 20 }
+		'M540,93 L592,93 L592,119 L540,119 Z',
+		{ x: 540, y: 93, w: 52, h: 26 }
 	),
 	realMiniBusWindscreen: realPart(
 		'realMiniBusWindscreen',
@@ -5506,24 +5506,24 @@ export const PARTS: Record<PartId, PartShape> = {
 		'trim',
 		'detail',
 		'mini-bus',
-		'M596,216 L620,216 L620,240 L596,240 Z',
-		{ x: 596, y: 216, w: 24, h: 24 }
+		'M596,215 L620,215 L620,241 L596,241 Z',
+		{ x: 596, y: 215, w: 24, h: 26 }
 	),
 	realMiniBusRearBumper: realPart(
 		'realMiniBusRearBumper',
 		'trim',
 		'detail',
 		'mini-bus',
-		'M30,226 L54,226 L54,250 L30,250 Z',
-		{ x: 30, y: 226, w: 24, h: 24 }
+		'M30,225 L54,225 L54,251 L30,251 Z',
+		{ x: 30, y: 225, w: 24, h: 26 }
 	),
 	realMiniBusFrontLights: realPart(
 		'realMiniBusFrontLights',
 		'lamp',
 		'detail',
 		'mini-bus',
-		'M584,190 L608,190 L608,214 L584,214 Z',
-		{ x: 584, y: 190, w: 24, h: 24 }
+		'M584,189 L608,189 L608,215 L584,215 Z',
+		{ x: 584, y: 189, w: 24, h: 26 }
 	),
 	realMiniDumperWheelFront: realPart(
 		'realMiniDumperWheelFront',
@@ -5578,8 +5578,8 @@ export const PARTS: Record<PartId, PartShape> = {
 		'trim',
 		'detail',
 		'mobile-clinic',
-		'M330,56 L422,56 L422,80 L330,80 Z',
-		{ x: 330, y: 56, w: 92, h: 24 }
+		'M330,55 L422,55 L422,81 L330,81 Z',
+		{ x: 330, y: 55, w: 92, h: 26 }
 	),
 	realMobileClinicWindscreen: realPart(
 		'realMobileClinicWindscreen',
@@ -5594,24 +5594,24 @@ export const PARTS: Record<PartId, PartShape> = {
 		'trim',
 		'detail',
 		'mobile-clinic',
-		'M756,224 L780,224 L780,248 L756,248 Z',
-		{ x: 756, y: 224, w: 24, h: 24 }
+		'M756,223 L780,223 L780,249 L756,249 Z',
+		{ x: 756, y: 223, w: 24, h: 26 }
 	),
 	realMobileClinicRearBumper: realPart(
 		'realMobileClinicRearBumper',
 		'trim',
 		'detail',
 		'mobile-clinic',
-		'M54,222 L78,222 L78,246 L54,246 Z',
-		{ x: 54, y: 222, w: 24, h: 24 }
+		'M54,221 L78,221 L78,247 L54,247 Z',
+		{ x: 54, y: 221, w: 24, h: 26 }
 	),
 	realMobileClinicFrontLights: realPart(
 		'realMobileClinicFrontLights',
 		'lamp',
 		'detail',
 		'mobile-clinic',
-		'M750,196 L774,196 L774,220 L750,220 Z',
-		{ x: 750, y: 196, w: 24, h: 24 }
+		'M750,195 L774,195 L774,221 L750,221 Z',
+		{ x: 750, y: 195, w: 24, h: 26 }
 	),
 	realMobileLibraryShelves: realPart(
 		'realMobileLibraryShelves',
@@ -5626,32 +5626,32 @@ export const PARTS: Record<PartId, PartShape> = {
 		'trim',
 		'detail',
 		'mobile-library',
-		'M300,60 L364,60 L364,84 L300,84 Z',
-		{ x: 300, y: 60, w: 64, h: 24 }
+		'M300,59 L364,59 L364,85 L300,85 Z',
+		{ x: 300, y: 59, w: 64, h: 26 }
 	),
 	realMobileLibraryFrontBumper: realPart(
 		'realMobileLibraryFrontBumper',
 		'trim',
 		'detail',
 		'mobile-library',
-		'M756,224 L780,224 L780,248 L756,248 Z',
-		{ x: 756, y: 224, w: 24, h: 24 }
+		'M756,223 L780,223 L780,249 L756,249 Z',
+		{ x: 756, y: 223, w: 24, h: 26 }
 	),
 	realMobileLibraryRearBumper: realPart(
 		'realMobileLibraryRearBumper',
 		'trim',
 		'detail',
 		'mobile-library',
-		'M54,222 L78,222 L78,246 L54,246 Z',
-		{ x: 54, y: 222, w: 24, h: 24 }
+		'M54,221 L78,221 L78,247 L54,247 Z',
+		{ x: 54, y: 221, w: 24, h: 26 }
 	),
 	realMobileLibraryFrontLights: realPart(
 		'realMobileLibraryFrontLights',
 		'lamp',
 		'detail',
 		'mobile-library',
-		'M750,196 L774,196 L774,220 L750,220 Z',
-		{ x: 750, y: 196, w: 24, h: 24 }
+		'M750,195 L774,195 L774,221 L750,221 Z',
+		{ x: 750, y: 195, w: 24, h: 26 }
 	),
 	realMonsterTruckWindscreen: realPart(
 		'realMonsterTruckWindscreen',
@@ -5666,8 +5666,8 @@ export const PARTS: Record<PartId, PartShape> = {
 		'trim',
 		'detail',
 		'monster-truck',
-		'M34,160 L58,160 L58,192 L34,192 Z',
-		{ x: 34, y: 160, w: 24, h: 32 }
+		'M33,160 L59,160 L59,192 L33,192 Z',
+		{ x: 33, y: 160, w: 26, h: 32 }
 	),
 	realMonsterTruckRearBumper: realPart(
 		'realMonsterTruckRearBumper',
@@ -5706,8 +5706,8 @@ export const PARTS: Record<PartId, PartShape> = {
 		'trim',
 		'detail',
 		'motor-grader',
-		'M572,104 L640,104 L640,126 L572,126 Z',
-		{ x: 572, y: 104, w: 68, h: 22 }
+		'M572,102 L640,102 L640,128 L572,128 Z',
+		{ x: 572, y: 102, w: 68, h: 26 }
 	),
 	realMotorGraderFrontBumper: realPart(
 		'realMotorGraderFrontBumper',
@@ -5722,8 +5722,8 @@ export const PARTS: Record<PartId, PartShape> = {
 		'trim',
 		'detail',
 		'motor-grader',
-		'M764,150 L786,150 L786,206 L764,206 Z',
-		{ x: 764, y: 150, w: 22, h: 56 }
+		'M762,150 L788,150 L788,206 L762,206 Z',
+		{ x: 762, y: 150, w: 26, h: 56 }
 	),
 	realMotorGraderFrontLights: realPart(
 		'realMotorGraderFrontLights',
@@ -5754,24 +5754,24 @@ export const PARTS: Record<PartId, PartShape> = {
 		'trim',
 		'detail',
 		'parcel-lorry',
-		'M4,242 L28,242 L28,266 L4,266 Z',
-		{ x: 4, y: 242, w: 24, h: 24 }
+		'M4,241 L28,241 L28,267 L4,267 Z',
+		{ x: 4, y: 241, w: 24, h: 26 }
 	),
 	realParcelLorryRearBumper: realPart(
 		'realParcelLorryRearBumper',
 		'trim',
 		'detail',
 		'parcel-lorry',
-		'M756,242 L780,242 L780,266 L756,266 Z',
-		{ x: 756, y: 242, w: 24, h: 24 }
+		'M756,241 L780,241 L780,267 L756,267 Z',
+		{ x: 756, y: 241, w: 24, h: 26 }
 	),
 	realParcelLorryFrontLights: realPart(
 		'realParcelLorryFrontLights',
 		'lamp',
 		'detail',
 		'parcel-lorry',
-		'M24,214 L48,214 L48,238 L24,238 Z',
-		{ x: 24, y: 214, w: 24, h: 24 }
+		'M24,213 L48,213 L48,239 L24,239 Z',
+		{ x: 24, y: 213, w: 24, h: 26 }
 	),
 	realPoliceCarLightBar: realPart(
 		'realPoliceCarLightBar',
@@ -5794,8 +5794,8 @@ export const PARTS: Record<PartId, PartShape> = {
 		'trim',
 		'detail',
 		'police-car',
-		'M602,234 L626,234 L626,260 L602,260 Z',
-		{ x: 602, y: 234, w: 24, h: 26 }
+		'M601,234 L627,234 L627,260 L601,260 Z',
+		{ x: 601, y: 234, w: 26, h: 26 }
 	),
 	realPoliceCarFrontLights: realPart(
 		'realPoliceCarFrontLights',
@@ -5842,16 +5842,16 @@ export const PARTS: Record<PartId, PartShape> = {
 		'trim',
 		'detail',
 		'police-van',
-		'M16,236 L30,236 L30,262 L16,262 Z',
-		{ x: 16, y: 236, w: 14, h: 26 }
+		'M10,236 L36,236 L36,262 L10,262 Z',
+		{ x: 10, y: 236, w: 26, h: 26 }
 	),
 	realPoliceVanRearBumper: realPart(
 		'realPoliceVanRearBumper',
 		'trim',
 		'detail',
 		'police-van',
-		'M690,232 L704,232 L704,258 L690,258 Z',
-		{ x: 690, y: 232, w: 14, h: 26 }
+		'M684,232 L710,232 L710,258 L684,258 Z',
+		{ x: 684, y: 232, w: 26, h: 26 }
 	),
 	realPoliceVanFrontLights: realPart(
 		'realPoliceVanFrontLights',
@@ -5898,16 +5898,16 @@ export const PARTS: Record<PartId, PartShape> = {
 		'trim',
 		'detail',
 		'recycling-truck',
-		'M16,248 L40,248 L40,282 L16,282 Z',
-		{ x: 16, y: 248, w: 24, h: 34 }
+		'M15,248 L41,248 L41,282 L15,282 Z',
+		{ x: 15, y: 248, w: 26, h: 34 }
 	),
 	realRecyclingTruckFrontLights: realPart(
 		'realRecyclingTruckFrontLights',
 		'lamp',
 		'detail',
 		'recycling-truck',
-		'M40,208 L64,208 L64,232 L40,232 Z',
-		{ x: 40, y: 208, w: 24, h: 24 }
+		'M40,207 L64,207 L64,233 L40,233 Z',
+		{ x: 40, y: 207, w: 24, h: 26 }
 	),
 	realRefrigeratedTruckWindscreen: realPart(
 		'realRefrigeratedTruckWindscreen',
@@ -5978,24 +5978,24 @@ export const PARTS: Record<PartId, PartShape> = {
 		'trim',
 		'detail',
 		'removals-van',
-		'M4,242 L28,242 L28,266 L4,266 Z',
-		{ x: 4, y: 242, w: 24, h: 24 }
+		'M4,241 L28,241 L28,267 L4,267 Z',
+		{ x: 4, y: 241, w: 24, h: 26 }
 	),
 	realRemovalsVanRearBumper: realPart(
 		'realRemovalsVanRearBumper',
 		'trim',
 		'detail',
 		'removals-van',
-		'M750,244 L774,244 L774,268 L750,268 Z',
-		{ x: 750, y: 244, w: 24, h: 24 }
+		'M750,243 L774,243 L774,269 L750,269 Z',
+		{ x: 750, y: 243, w: 24, h: 26 }
 	),
 	realRemovalsVanFrontLights: realPart(
 		'realRemovalsVanFrontLights',
 		'lamp',
 		'detail',
 		'removals-van',
-		'M24,216 L48,216 L48,240 L24,240 Z',
-		{ x: 24, y: 216, w: 24, h: 24 }
+		'M24,215 L48,215 L48,241 L24,241 Z',
+		{ x: 24, y: 215, w: 24, h: 26 }
 	),
 	realRescueTruckWindscreen: realPart(
 		'realRescueTruckWindscreen',
@@ -6026,24 +6026,24 @@ export const PARTS: Record<PartId, PartShape> = {
 		'trim',
 		'detail',
 		'rescue-truck',
-		'M20,244 L38,244 L38,270 L20,270 Z',
-		{ x: 20, y: 244, w: 18, h: 26 }
+		'M16,244 L42,244 L42,270 L16,270 Z',
+		{ x: 16, y: 244, w: 26, h: 26 }
 	),
 	realRescueTruckRearBumper: realPart(
 		'realRescueTruckRearBumper',
 		'trim',
 		'detail',
 		'rescue-truck',
-		'M662,244 L682,244 L682,268 L662,268 Z',
-		{ x: 662, y: 244, w: 20, h: 24 }
+		'M659,244 L685,244 L685,268 L659,268 Z',
+		{ x: 659, y: 244, w: 26, h: 24 }
 	),
 	realRescueTruckFrontLights: realPart(
 		'realRescueTruckFrontLights',
 		'lamp',
 		'detail',
 		'rescue-truck',
-		'M40,220 L64,220 L64,246 L40,246 Z',
-		{ x: 40, y: 220, w: 24, h: 26 }
+		'M39,220 L65,220 L65,246 L39,246 Z',
+		{ x: 39, y: 220, w: 26, h: 26 }
 	),
 	realRescueTruckWheelFront: realPart(
 		'realRescueTruckWheelFront',
@@ -6098,16 +6098,16 @@ export const PARTS: Record<PartId, PartShape> = {
 		'trim',
 		'detail',
 		'road-planer',
-		'M62,190 L88,190 L88,214 L62,214 Z',
-		{ x: 62, y: 190, w: 26, h: 24 }
+		'M62,189 L88,189 L88,215 L62,215 Z',
+		{ x: 62, y: 189, w: 26, h: 26 }
 	),
 	realRoadPlanerRearBumper: realPart(
 		'realRoadPlanerRearBumper',
 		'trim',
 		'detail',
 		'road-planer',
-		'M636,190 L718,190 L718,214 L636,214 Z',
-		{ x: 636, y: 190, w: 82, h: 24 }
+		'M636,189 L718,189 L718,215 L636,215 Z',
+		{ x: 636, y: 189, w: 82, h: 26 }
 	),
 	realRoadPlanerFrontLights: realPart(
 		'realRoadPlanerFrontLights',
@@ -6130,24 +6130,24 @@ export const PARTS: Record<PartId, PartShape> = {
 		'lamp',
 		'detail',
 		'road-roller',
-		'M294,62 L318,62 L318,86 L294,86 Z',
-		{ x: 294, y: 62, w: 24, h: 24 }
+		'M294,61 L318,61 L318,87 L294,87 Z',
+		{ x: 294, y: 61, w: 24, h: 26 }
 	),
 	realRoadRollerExhaust: realPart(
 		'realRoadRollerExhaust',
 		'trim',
 		'detail',
 		'road-roller',
-		'M370,88 L388,88 L388,148 L370,148 Z',
-		{ x: 370, y: 88, w: 18, h: 60 }
+		'M366,88 L392,88 L392,148 L366,148 Z',
+		{ x: 366, y: 88, w: 26, h: 60 }
 	),
 	realRoadRollerFrontLights: realPart(
 		'realRoadRollerFrontLights',
 		'lamp',
 		'detail',
 		'road-roller',
-		'M182,160 L206,160 L206,194 L182,194 Z',
-		{ x: 182, y: 160, w: 24, h: 34 }
+		'M181,160 L207,160 L207,194 L181,194 Z',
+		{ x: 181, y: 160, w: 26, h: 34 }
 	),
 	realRoadRollerDrumFront: realPart(
 		'realRoadRollerDrumFront',
@@ -6186,24 +6186,24 @@ export const PARTS: Record<PartId, PartShape> = {
 		'trim',
 		'detail',
 		'school-bus',
-		'M710,226 L740,226 L740,250 L710,250 Z',
-		{ x: 710, y: 226, w: 30, h: 24 }
+		'M710,225 L740,225 L740,251 L710,251 Z',
+		{ x: 710, y: 225, w: 30, h: 26 }
 	),
 	realSchoolBusRearBumper: realPart(
 		'realSchoolBusRearBumper',
 		'trim',
 		'detail',
 		'school-bus',
-		'M30,232 L60,232 L60,256 L30,256 Z',
-		{ x: 30, y: 232, w: 30, h: 24 }
+		'M30,231 L60,231 L60,257 L30,257 Z',
+		{ x: 30, y: 231, w: 30, h: 26 }
 	),
 	realSchoolBusFrontLights: realPart(
 		'realSchoolBusFrontLights',
 		'lamp',
 		'detail',
 		'school-bus',
-		'M704,200 L728,200 L728,224 L704,224 Z',
-		{ x: 704, y: 200, w: 24, h: 24 }
+		'M704,199 L728,199 L728,225 L704,225 Z',
+		{ x: 704, y: 199, w: 24, h: 26 }
 	),
 	realScissorLiftWheelFront: realPart(
 		'realScissorLiftWheelFront',
@@ -6250,8 +6250,8 @@ export const PARTS: Record<PartId, PartShape> = {
 		'trim',
 		'detail',
 		'scissor-lift',
-		'M96,236 L434,236 L434,252 L96,252 Z',
-		{ x: 96, y: 236, w: 338, h: 16 }
+		'M96,231 L434,231 L434,257 L96,257 Z',
+		{ x: 96, y: 231, w: 338, h: 26 }
 	),
 	realSewerCleanerWheelFront: realPart(
 		'realSewerCleanerWheelFront',
@@ -6290,24 +6290,24 @@ export const PARTS: Record<PartId, PartShape> = {
 		'trim',
 		'detail',
 		'sewer-cleaner',
-		'M12,204 L36,204 L36,232 L12,232 Z',
-		{ x: 12, y: 204, w: 24, h: 28 }
+		'M11,204 L37,204 L37,232 L11,232 Z',
+		{ x: 11, y: 204, w: 26, h: 28 }
 	),
 	realSewerCleanerRearBumper: realPart(
 		'realSewerCleanerRearBumper',
 		'trim',
 		'detail',
 		'sewer-cleaner',
-		'M616,216 L658,216 L658,240 L616,240 Z',
-		{ x: 616, y: 216, w: 42, h: 24 }
+		'M616,215 L658,215 L658,241 L616,241 Z',
+		{ x: 616, y: 215, w: 42, h: 26 }
 	),
 	realSewerCleanerFrontLights: realPart(
 		'realSewerCleanerFrontLights',
 		'lamp',
 		'detail',
 		'sewer-cleaner',
-		'M28,199 L52,199 L52,223 L28,223 Z',
-		{ x: 28, y: 199, w: 24, h: 24 }
+		'M28,198 L52,198 L52,224 L28,224 Z',
+		{ x: 28, y: 198, w: 24, h: 26 }
 	),
 	realSideLoaderGarbageWheelFront: realPart(
 		'realSideLoaderGarbageWheelFront',
@@ -6346,8 +6346,8 @@ export const PARTS: Record<PartId, PartShape> = {
 		'trim',
 		'detail',
 		'side-loader-garbage',
-		'M14,242 L38,242 L38,272 L14,272 Z',
-		{ x: 14, y: 242, w: 24, h: 30 }
+		'M13,242 L39,242 L39,272 L13,272 Z',
+		{ x: 13, y: 242, w: 26, h: 30 }
 	),
 	realSideLoaderGarbageRearPanel: realPart(
 		'realSideLoaderGarbageRearPanel',
@@ -6362,8 +6362,8 @@ export const PARTS: Record<PartId, PartShape> = {
 		'lamp',
 		'detail',
 		'side-loader-garbage',
-		'M32,216 L56,216 L56,240 L32,240 Z',
-		{ x: 32, y: 216, w: 24, h: 24 }
+		'M32,215 L56,215 L56,241 L32,241 Z',
+		{ x: 32, y: 215, w: 24, h: 26 }
 	),
 	realSkidSteerCanopy: realPart(
 		'realSkidSteerCanopy',
@@ -6394,8 +6394,8 @@ export const PARTS: Record<PartId, PartShape> = {
 		'lamp',
 		'detail',
 		'skid-steer',
-		'M490,228 L532,228 L532,252 L490,252 Z',
-		{ x: 490, y: 228, w: 42, h: 24 }
+		'M490,227 L532,227 L532,253 L490,253 Z',
+		{ x: 490, y: 227, w: 42, h: 26 }
 	),
 	realSkidSteerWheelFront: realPart(
 		'realSkidSteerWheelFront',
@@ -6434,8 +6434,8 @@ export const PARTS: Record<PartId, PartShape> = {
 		'trim',
 		'detail',
 		'skip-loader',
-		'M640,184 L664,184 L664,226 L640,226 Z',
-		{ x: 640, y: 184, w: 24, h: 42 }
+		'M639,184 L665,184 L665,226 L639,226 Z',
+		{ x: 639, y: 184, w: 26, h: 42 }
 	),
 	realSkipLoaderFrontLights: realPart(
 		'realSkipLoaderFrontLights',
@@ -6498,24 +6498,24 @@ export const PARTS: Record<PartId, PartShape> = {
 		'trim',
 		'detail',
 		'snow-plough',
-		'M104,212 L128,212 L128,256 L104,256 Z',
-		{ x: 104, y: 212, w: 24, h: 44 }
+		'M103,212 L129,212 L129,256 L103,256 Z',
+		{ x: 103, y: 212, w: 26, h: 44 }
 	),
 	realSnowPloughRearBumper: realPart(
 		'realSnowPloughRearBumper',
 		'trim',
 		'detail',
 		'snow-plough',
-		'M740,232 L764,232 L764,256 L740,256 Z',
-		{ x: 740, y: 232, w: 24, h: 24 }
+		'M740,231 L764,231 L764,257 L740,257 Z',
+		{ x: 740, y: 231, w: 24, h: 26 }
 	),
 	realSnowPloughFrontLights: realPart(
 		'realSnowPloughFrontLights',
 		'lamp',
 		'detail',
 		'snow-plough',
-		'M125,180 L163,180 L163,204 L125,204 Z',
-		{ x: 125, y: 180, w: 38, h: 24 }
+		'M125,179 L163,179 L163,205 L125,205 Z',
+		{ x: 125, y: 179, w: 38, h: 26 }
 	),
 	realSnowPloughWheelFront: realPart(
 		'realSnowPloughWheelFront',
@@ -6570,8 +6570,8 @@ export const PARTS: Record<PartId, PartShape> = {
 		'trim',
 		'detail',
 		'steam-roller',
-		'M644,216 L670,216 L670,240 L644,240 Z',
-		{ x: 644, y: 216, w: 26, h: 24 }
+		'M644,215 L670,215 L670,241 L644,241 Z',
+		{ x: 644, y: 215, w: 26, h: 26 }
 	),
 	realSteamRollerChimney: realPart(
 		'realSteamRollerChimney',
@@ -6594,8 +6594,8 @@ export const PARTS: Record<PartId, PartShape> = {
 		'trim',
 		'detail',
 		'street-sweeper',
-		'M14,218 L38,218 L38,256 L14,256 Z',
-		{ x: 14, y: 218, w: 24, h: 38 }
+		'M13,218 L39,218 L39,256 L13,256 Z',
+		{ x: 13, y: 218, w: 26, h: 38 }
 	),
 	realStreetSweeperRearBumper: realPart(
 		'realStreetSweeperRearBumper',
@@ -6610,8 +6610,8 @@ export const PARTS: Record<PartId, PartShape> = {
 		'lamp',
 		'detail',
 		'street-sweeper',
-		'M32,186 L56,186 L56,218 L32,218 Z',
-		{ x: 32, y: 186, w: 24, h: 32 }
+		'M31,186 L57,186 L57,218 L31,218 Z',
+		{ x: 31, y: 186, w: 26, h: 32 }
 	),
 	realStreetSweeperWheelFront: realPart(
 		'realStreetSweeperWheelFront',
@@ -6658,8 +6658,8 @@ export const PARTS: Record<PartId, PartShape> = {
 		'lamp',
 		'detail',
 		'telehandler',
-		'M81,125 L105,125 L105,149 L81,149 Z',
-		{ x: 81, y: 125, w: 24, h: 24 }
+		'M81,124 L105,124 L105,150 L81,150 Z',
+		{ x: 81, y: 124, w: 24, h: 26 }
 	),
 	realTelehandlerWheelFront: realPart(
 		'realTelehandlerWheelFront',
@@ -6698,8 +6698,8 @@ export const PARTS: Record<PartId, PartShape> = {
 		'trim',
 		'detail',
 		'tractor',
-		'M18,208 L30,208 L30,244 L18,244 Z',
-		{ x: 18, y: 208, w: 12, h: 36 }
+		'M11,208 L37,208 L37,244 L11,244 Z',
+		{ x: 11, y: 208, w: 26, h: 36 }
 	),
 	realTractorRearLinkage: realPart(
 		'realTractorRearLinkage',
@@ -6714,8 +6714,8 @@ export const PARTS: Record<PartId, PartShape> = {
 		'lamp',
 		'detail',
 		'tractor',
-		'M40,176 L66,176 L66,200 L40,200 Z',
-		{ x: 40, y: 176, w: 26, h: 24 }
+		'M40,175 L66,175 L66,201 L40,201 Z',
+		{ x: 40, y: 175, w: 26, h: 26 }
 	),
 	realTramPantograph: realPart(
 		'realTramPantograph',
@@ -6842,8 +6842,8 @@ export const PARTS: Record<PartId, PartShape> = {
 		'trim',
 		'detail',
 		'water-tanker',
-		'M666,246 L758,246 L758,270 L666,270 Z',
-		{ x: 666, y: 246, w: 92, h: 24 }
+		'M666,245 L758,245 L758,271 L666,271 Z',
+		{ x: 666, y: 245, w: 92, h: 26 }
 	),
 	realWaterTankerFrontLights: realPart(
 		'realWaterTankerFrontLights',
@@ -6906,8 +6906,8 @@ export const PARTS: Record<PartId, PartShape> = {
 		'lamp',
 		'detail',
 		'wheel-loader',
-		'M318,82 L352,82 L352,106 L318,106 Z',
-		{ x: 318, y: 82, w: 34, h: 24 }
+		'M318,81 L352,81 L352,107 L318,107 Z',
+		{ x: 318, y: 81, w: 34, h: 26 }
 	),
 	realWheelLoaderWheelRear: realPart(
 		'realWheelLoaderWheelRear',

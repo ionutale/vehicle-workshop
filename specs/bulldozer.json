@@ -61,12 +61,12 @@
 			"id": "realBulldozerBeacon",
 			"role": "lamp",
 			"kind": "detail",
-			"mask": "M310,52 L334,52 L334,76 L310,76 Z",
+			"mask": "M310,51 L334,51 L334,77 L310,77 Z",
 			"bounds": {
 				"x": 310,
-				"y": 52,
+				"y": 51,
 				"w": 24,
-				"h": 24
+				"h": 26
 			},
 			"name": "Beacon"
 		},
@@ -74,11 +74,11 @@
 			"id": "realBulldozerExhaust",
 			"role": "trim",
 			"kind": "detail",
-			"mask": "M468,86 L492,86 L492,142 L468,142 Z",
+			"mask": "M467,86 L493,86 L493,142 L467,142 Z",
 			"bounds": {
-				"x": 468,
+				"x": 467,
 				"y": 86,
-				"w": 24,
+				"w": 26,
 				"h": 56
 			},
 			"name": "Exhaust stack"
@@ -87,11 +87,11 @@
 			"id": "realBulldozerFrontLights",
 			"role": "lamp",
 			"kind": "detail",
-			"mask": "M196,146 L220,146 L220,186 L196,186 Z",
+			"mask": "M195,146 L221,146 L221,186 L195,186 Z",
 			"bounds": {
-				"x": 196,
+				"x": 195,
 				"y": 146,
-				"w": 24,
+				"w": 26,
 				"h": 40
 			},
 			"name": "Front lights"
@@ -100,12 +100,12 @@
 			"id": "realBulldozerTailLights",
 			"role": "lamp",
 			"kind": "detail",
-			"mask": "M548,174 L572,174 L572,198 L548,198 Z",
+			"mask": "M548,173 L572,173 L572,199 L548,199 Z",
 			"bounds": {
 				"x": 548,
-				"y": 174,
+				"y": 173,
 				"w": 24,
-				"h": 24
+				"h": 26
 			},
 			"name": "Tail lights"
 		},

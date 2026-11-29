@@ -74,12 +74,12 @@
 			"id": "realWheelLoaderFrontLights",
 			"role": "lamp",
 			"kind": "detail",
-			"mask": "M318,82 L352,82 L352,106 L318,106 Z",
+			"mask": "M318,81 L352,81 L352,107 L318,107 Z",
 			"bounds": {
 				"x": 318,
-				"y": 82,
+				"y": 81,
 				"w": 34,
-				"h": 24
+				"h": 26
 			},
 			"name": "Front lights"
 		},
@@ -143,8 +143,8 @@
 			{
 				"id": "bucket",
 				"part": "realWheelLoaderBucket",
-				"x": 62.8,
-				"y": 215.3,
+				"x": 62.75,
+				"y": 215.25,
 				"z": 2,
 				"cue": true
 			},

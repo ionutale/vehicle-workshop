@@ -61,12 +61,12 @@
 			"id": "realCropSprayerFrontWeight",
 			"role": "trim",
 			"kind": "detail",
-			"mask": "M20,178 L38,178 L38,196 L20,196 Z",
+			"mask": "M20,174 L38,174 L38,200 L20,200 Z",
 			"bounds": {
 				"x": 20,
-				"y": 178,
+				"y": 174,
 				"w": 18,
-				"h": 18
+				"h": 26
 			},
 			"name": "Front weight"
 		},

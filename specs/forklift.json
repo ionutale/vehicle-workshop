@@ -74,11 +74,11 @@
 			"id": "realForkliftRearLights",
 			"role": "lamp",
 			"kind": "detail",
-			"mask": "M512,198 L536,198 L536,238 L512,238 Z",
+			"mask": "M511,198 L537,198 L537,238 L511,238 Z",
 			"bounds": {
-				"x": 512,
+				"x": 511,
 				"y": 198,
-				"w": 24,
+				"w": 26,
 				"h": 40
 			},
 			"name": "Rear lights"
@@ -87,11 +87,11 @@
 			"id": "realForkliftFrontLights",
 			"role": "lamp",
 			"kind": "detail",
-			"mask": "M196,200 L220,200 L220,236 L196,236 Z",
+			"mask": "M195,200 L221,200 L221,236 L195,236 Z",
 			"bounds": {
-				"x": 196,
+				"x": 195,
 				"y": 200,
-				"w": 24,
+				"w": 26,
 				"h": 36
 			},
 			"name": "Front lights"

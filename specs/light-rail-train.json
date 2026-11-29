@@ -61,11 +61,11 @@
 			"id": "realLightRailTrainFrontBumper",
 			"role": "trim",
 			"kind": "detail",
-			"mask": "M860,232 L884,232 L884,258 L860,258 Z",
+			"mask": "M859,232 L885,232 L885,258 L859,258 Z",
 			"bounds": {
-				"x": 860,
+				"x": 859,
 				"y": 232,
-				"w": 24,
+				"w": 26,
 				"h": 26
 			},
 			"name": "Front bumper"
@@ -74,11 +74,11 @@
 			"id": "realLightRailTrainRearBumper",
 			"role": "trim",
 			"kind": "detail",
-			"mask": "M32,234 L56,234 L56,260 L32,260 Z",
+			"mask": "M31,234 L57,234 L57,260 L31,260 Z",
 			"bounds": {
-				"x": 32,
+				"x": 31,
 				"y": 234,
-				"w": 24,
+				"w": 26,
 				"h": 26
 			},
 			"name": "Rear bumper"

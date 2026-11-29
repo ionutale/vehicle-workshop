@@ -22,12 +22,12 @@
 			"id": "realBusDestination",
 			"role": "trim",
 			"kind": "detail",
-			"mask": "M650,96 L718,96 L718,120 L650,120 Z",
+			"mask": "M650,95 L718,95 L718,121 L650,121 Z",
 			"bounds": {
 				"x": 650,
-				"y": 96,
+				"y": 95,
 				"w": 68,
-				"h": 24
+				"h": 26
 			},
 			"name": "Destination board"
 		},
@@ -61,12 +61,12 @@
 			"id": "realBusFrontBumper",
 			"role": "trim",
 			"kind": "detail",
-			"mask": "M710,226 L740,226 L740,250 L710,250 Z",
+			"mask": "M710,225 L740,225 L740,251 L710,251 Z",
 			"bounds": {
 				"x": 710,
-				"y": 226,
+				"y": 225,
 				"w": 30,
-				"h": 24
+				"h": 26
 			},
 			"name": "Front bumper"
 		},
@@ -74,12 +74,12 @@
 			"id": "realBusRearBumper",
 			"role": "trim",
 			"kind": "detail",
-			"mask": "M30,232 L60,232 L60,256 L30,256 Z",
+			"mask": "M30,231 L60,231 L60,257 L30,257 Z",
 			"bounds": {
 				"x": 30,
-				"y": 232,
+				"y": 231,
 				"w": 30,
-				"h": 24
+				"h": 26
 			},
 			"name": "Rear bumper"
 		},
@@ -87,12 +87,12 @@
 			"id": "realBusFrontLights",
 			"role": "lamp",
 			"kind": "detail",
-			"mask": "M704,200 L728,200 L728,224 L704,224 Z",
+			"mask": "M704,199 L728,199 L728,225 L704,225 Z",
 			"bounds": {
 				"x": 704,
-				"y": 200,
+				"y": 199,
 				"w": 24,
-				"h": 24
+				"h": 26
 			},
 			"name": "Front lights"
 		},
@@ -137,8 +137,8 @@
 			{
 				"id": "wheel-r",
 				"part": "realBusWheel",
-				"x": 590,
-				"y": 246,
+				"x": 165.0,
+				"y": 246.0,
 				"z": 4,
 				"flip": true
 			},

@@ -61,11 +61,11 @@
 			"id": "realSnowPloughFrontBumper",
 			"role": "trim",
 			"kind": "detail",
-			"mask": "M104,212 L128,212 L128,256 L104,256 Z",
+			"mask": "M103,212 L129,212 L129,256 L103,256 Z",
 			"bounds": {
-				"x": 104,
+				"x": 103,
 				"y": 212,
-				"w": 24,
+				"w": 26,
 				"h": 44
 			},
 			"name": "Front bumper"
@@ -74,12 +74,12 @@
 			"id": "realSnowPloughRearBumper",
 			"role": "trim",
 			"kind": "detail",
-			"mask": "M740,232 L764,232 L764,256 L740,256 Z",
+			"mask": "M740,231 L764,231 L764,257 L740,257 Z",
 			"bounds": {
 				"x": 740,
-				"y": 232,
+				"y": 231,
 				"w": 24,
-				"h": 24
+				"h": 26
 			},
 			"name": "Rear bumper"
 		},
@@ -87,12 +87,12 @@
 			"id": "realSnowPloughFrontLights",
 			"role": "lamp",
 			"kind": "detail",
-			"mask": "M125,180 L163,180 L163,204 L125,204 Z",
+			"mask": "M125,179 L163,179 L163,205 L125,205 Z",
 			"bounds": {
 				"x": 125,
-				"y": 180,
+				"y": 179,
 				"w": 38,
-				"h": 24
+				"h": 26
 			},
 			"name": "Front lights"
 		},

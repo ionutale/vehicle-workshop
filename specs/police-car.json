@@ -74,11 +74,11 @@
 			"id": "realPoliceCarRearBumper",
 			"role": "trim",
 			"kind": "detail",
-			"mask": "M602,234 L626,234 L626,260 L602,260 Z",
+			"mask": "M601,234 L627,234 L627,260 L601,260 Z",
 			"bounds": {
-				"x": 602,
+				"x": 601,
 				"y": 234,
-				"w": 24,
+				"w": 26,
 				"h": 26
 			},
 			"name": "Rear bumper"

@@ -61,11 +61,11 @@
 			"id": "realLimousineFrontBumper",
 			"role": "trim",
 			"kind": "detail",
-			"mask": "M32,222 L46,222 L46,248 L32,248 Z",
+			"mask": "M26,222 L52,222 L52,248 L26,248 Z",
 			"bounds": {
-				"x": 32,
+				"x": 26,
 				"y": 222,
-				"w": 14,
+				"w": 26,
 				"h": 26
 			},
 			"name": "Front bumper"
@@ -74,11 +74,11 @@
 			"id": "realLimousineRearBumper",
 			"role": "trim",
 			"kind": "detail",
-			"mask": "M798,234 L812,234 L812,254 L798,254 Z",
+			"mask": "M792,234 L818,234 L818,254 L792,254 Z",
 			"bounds": {
-				"x": 798,
+				"x": 792,
 				"y": 234,
-				"w": 14,
+				"w": 26,
 				"h": 20
 			},
 			"name": "Rear bumper"
