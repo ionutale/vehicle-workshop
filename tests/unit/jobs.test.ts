@@ -88,4 +88,35 @@ describe('job cutscene', () => {
 			expect(calls.length).toBeGreaterThan(8);
 		}
 	});
+
+	it('puts the invite ring on the prop, or on the vehicle when the prop is fused to it', () => {
+		const car = getVehicle('car');
+		const layout = computeLayout(
+			{ width: 390, height: 844 },
+			car,
+			pieceBoxes(car),
+			{ top: 0, right: 0, bottom: 0, left: 0 },
+			34
+		);
+		const stage = jobStage(car, layout);
+
+		for (const [job, fused] of [
+			['dig', false],
+			['beep', true],
+			['roll', true]
+		] as const) {
+			const { ctx } = recorder();
+			const arcs: { x: number; r: number; color: string }[] = [];
+			ctx.arc = ((x: number, _y: number, r: number) => {
+				arcs.push({ x, r, color: String(ctx.strokeStyle) });
+			}) as CanvasRenderingContext2D['arc'];
+			drawJob(ctx, car, job, layout, 0, false, true, 0.5, 1);
+
+			const ring = arcs.find(
+				(arc) => arc.color === '#FFD166' && Math.abs(arc.r - stage.size * 1.225) < 0.001
+			);
+			expect(ring, `no invite ring for ${job}`).toBeTruthy();
+			expect(ring!.x).toBeCloseTo(fused ? stage.centreX : stage.propX, 6);
+		}
+	});
 });

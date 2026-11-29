@@ -137,6 +137,12 @@ export function jobLean(progress: number): number {
 	return Math.sin(Math.max(0, Math.min(1, progress)) * Math.PI) * 0.035;
 }
 
+/**
+ * Jobs whose prop is fused to the vehicle — the beep arcs come from the cab, the roller starts
+ * at the vehicle's front. Their invite ring marks the vehicle, not an empty patch of road.
+ */
+const FUSED_TO_VEHICLE: ReadonlySet<JobKind> = new Set<JobKind>(['roll', 'beep']);
+
 export function drawJob(
 	ctx: CanvasRenderingContext2D,
 	vehicle: Vehicle,
@@ -162,6 +168,7 @@ export function drawJob(
 	const { scale, centreX, propX, size, ground, right, top, origin } = jobStage(vehicle, layout);
 	const state = createAssembly(vehicle, scale, 0, 0, 1, origin);
 	const placed = { ...state, placed: vehicle.slots.map((slot) => slot.id) };
+	const fused = FUSED_TO_VEHICLE.has(job);
 	const jobLayout: Layout = {
 		...layout,
 		gameScale: scale,
@@ -176,7 +183,7 @@ export function drawJob(
 	ctx.ellipse(centreX, ground, (vehicle.width * scale) / 2 + size, size * 0.3, 0, 0, Math.PI * 2);
 	ctx.fill();
 
-	if (waiting) inviteRing(ctx, propX, ground - size * 0.9, size, reduced ? 0.5 : pulse, fade);
+	if (waiting && !fused) inviteRing(ctx, propX, ground - size * 0.9, size, reduced ? 0.5 : pulse, fade);
 
 	ctx.globalAlpha = fade;
 	drawProp(ctx, job, waiting ? 0 : progress, reduced, fade, {
@@ -197,6 +204,8 @@ export function drawJob(
 	}
 	drawVehicle(ctx, vehicle, placed, jobLayout, 0, 1, 0, fade);
 	ctx.restore();
+	// A fused prop would be hidden under its own vehicle, so the ring goes on top of it.
+	if (waiting && fused) inviteRing(ctx, centreX, ground - size * 0.35, size, reduced ? 0.5 : pulse, fade);
 	ctx.restore();
 }
 
