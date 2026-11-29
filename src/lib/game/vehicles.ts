@@ -266,14 +266,19 @@ VEHICLES.push(
 		height: 340,
 		groundY: 272,
 		palette: palette('#F2E8CF', '#A44A3F'),
+		
 		chassisPath: slabPath(720, 272, 200),
 		realistic: true,
 		slots: [
 			{ id: 'body', part: 'realCamperBody', x: 355, y: 143, z: 0 },
-			{ id: 'windows', part: 'realCamperWindows', x: 352, y: 145, z: 1 },
+			{ id: 'windscreen', part: 'realCamperWindscreen', x: 74, y: 151, z: 1 },
+			{ id: 'side-window', part: 'realCamperSideWindow', x: 412, y: 147, z: 2 },
 			{ id: 'door', part: 'realCamperDoor', x: 294, y: 214, z: 2 },
-			{ id: 'wheel-l', part: 'realCamperWheel', x: 150, y: 236, z: 4 },
-			{ id: 'wheel-r', part: 'realCamperWheel', x: 560, y: 236, z: 4, flip: true }
+			{ id: 'awning', part: 'realCamperAwning', x: 464, y: 112, z: 3, cue: true },
+			{ id: 'roof-rack', part: 'realCamperRoofRack', x: 370, y: 37, z: 3 },
+			{ id: 'front-lights', part: 'realCamperFrontLights', x: 56, y: 216, z: 4 },
+			{ id: 'wheel-l', part: 'realCamperWheelFront', x: 150, y: 236, z: 4 },
+			{ id: 'wheel-r', part: 'realCamperWheelRear', x: 560, y: 236, z: 4 }
 		]
 	},
 	{
@@ -283,14 +288,19 @@ VEHICLES.push(
 		height: 350,
 		groundY: 272,
 		palette: palette('#F4A261', '#2A9D8F'),
+		
 		chassisPath: slabPath(720, 272, 200),
 		realistic: true,
 		slots: [
 			{ id: 'body', part: 'realFoodTruckBody', x: 362, y: 154, z: 0 },
-			{ id: 'windows', part: 'realFoodTruckWindows', x: 158, y: 145, z: 1 },
+			{ id: 'windscreen', part: 'realFoodTruckWindscreen', x: 125, y: 145, z: 1 },
 			{ id: 'door', part: 'realFoodTruckDoor', x: 294, y: 173, z: 2 },
-			{ id: 'wheel-l', part: 'realFoodTruckWheel', x: 150, y: 236, z: 4 },
-			{ id: 'wheel-r', part: 'realFoodTruckWheel', x: 560, y: 236, z: 4, flip: true }
+			{ id: 'hatch', part: 'realFoodTruckHatch', x: 443, y: 175, z: 2 },
+			{ id: 'menu', part: 'realFoodTruckMenu', x: 626, y: 144, z: 3, cue: true },
+			{ id: 'front-bumper', part: 'realFoodTruckFrontBumper', x: 29, y: 247, z: 3 },
+			{ id: 'front-lights', part: 'realFoodTruckFrontLights', x: 54, y: 235, z: 4 },
+			{ id: 'wheel-l', part: 'realFoodTruckWheelFront', x: 150, y: 236, z: 4 },
+			{ id: 'wheel-r', part: 'realFoodTruckWheelRear', x: 560, y: 236, z: 4 }
 		]
 	},
 	{
@@ -300,14 +310,19 @@ VEHICLES.push(
 		height: 330,
 		groundY: 272,
 		palette: palette('#F7C8E0', '#6D597A'),
+		
 		chassisPath: slabPath(700, 272, 200),
 		realistic: true,
 		slots: [
 			{ id: 'body', part: 'realIceCreamVanBody', x: 343, y: 143, z: 0 },
-			{ id: 'windows', part: 'realIceCreamVanWindows', x: 133, y: 141, z: 1 },
+			{ id: 'windscreen', part: 'realIceCreamVanWindscreen', x: 103, y: 141, z: 1 },
 			{ id: 'door', part: 'realIceCreamVanDoor', x: 160, y: 207, z: 2 },
-			{ id: 'wheel-l', part: 'realIceCreamVanWheel', x: 150, y: 236, z: 4 },
-			{ id: 'wheel-r', part: 'realIceCreamVanWheel', x: 560, y: 236, z: 4, flip: true }
+			{ id: 'hatch', part: 'realIceCreamVanHatch', x: 401, y: 178, z: 2 },
+			{ id: 'cone', part: 'realIceCreamVanCone', x: 250, y: 64.5, z: 3, cue: true },
+			{ id: 'menu', part: 'realIceCreamVanMenu', x: 555, y: 155, z: 3 },
+			{ id: 'front-lights', part: 'realIceCreamVanFrontLights', x: 43, y: 241, z: 4 },
+			{ id: 'wheel-l', part: 'realIceCreamVanWheelFront', x: 150, y: 236, z: 4 },
+			{ id: 'wheel-r', part: 'realIceCreamVanWheelRear', x: 560, y: 236, z: 4 }
 		]
 	},
 	{
@@ -334,14 +349,19 @@ VEHICLES.push(
 		height: 330,
 		groundY: 272,
 		palette: palette('#FFD166', '#1D3557'),
+		
 		chassisPath: slabPath(700, 272, 200),
 		realistic: true,
 		slots: [
 			{ id: 'body', part: 'realMailVanBody', x: 350, y: 155, z: 0 },
-			{ id: 'windows', part: 'realMailVanWindows', x: 182, y: 132, z: 1 },
+			{ id: 'windscreen', part: 'realMailVanWindscreen', x: 151, y: 132, z: 1 },
 			{ id: 'door', part: 'realMailVanDoor', x: 347, y: 170, z: 2 },
-			{ id: 'wheel-l', part: 'realMailVanWheel', x: 150, y: 236, z: 4 },
-			{ id: 'wheel-r', part: 'realMailVanWheel', x: 560, y: 236, z: 4, flip: true }
+			{ id: 'mail-slot', part: 'realMailVanMailSlot', x: 470, y: 156, z: 2 },
+			{ id: 'rear-door', part: 'realMailVanRearDoor', x: 632, y: 160, z: 3 },
+			{ id: 'sign', part: 'realMailVanSign', x: 323, y: 59, z: 3, cue: true },
+			{ id: 'front-lights', part: 'realMailVanFrontLights', x: 57, y: 224, z: 4 },
+			{ id: 'wheel-l', part: 'realMailVanWheelFront', x: 150, y: 236, z: 4 },
+			{ id: 'wheel-r', part: 'realMailVanWheelRear', x: 560, y: 236, z: 4 }
 		]
 	},
 	{
@@ -351,14 +371,19 @@ VEHICLES.push(
 		height: 330,
 		groundY: 272,
 		palette: palette('#6A994E', '#F2E8CF'),
+		
 		chassisPath: slabPath(720, 272, 200),
 		realistic: true,
 		slots: [
 			{ id: 'body', part: 'realDeliveryVanBody', x: 362, y: 168, z: 0 },
-			{ id: 'windows', part: 'realDeliveryVanWindows', x: 159, y: 143, z: 1 },
+			{ id: 'windscreen', part: 'realDeliveryVanWindscreen', x: 123, y: 146, z: 1 },
 			{ id: 'door', part: 'realDeliveryVanDoor', x: 305, y: 170, z: 2 },
-			{ id: 'wheel-l', part: 'realDeliveryVanWheel', x: 150, y: 236, z: 4 },
-			{ id: 'wheel-r', part: 'realDeliveryVanWheel', x: 560, y: 236, z: 4, flip: true }
+			{ id: 'rear-door', part: 'realDeliveryVanRearDoor', x: 641, y: 165, z: 3 },
+			{ id: 'roundel', part: 'realDeliveryVanRoundel', x: 446, y: 140, z: 3, cue: true },
+			{ id: 'front-bumper', part: 'realDeliveryVanFrontBumper', x: 30, y: 247, z: 3 },
+			{ id: 'front-lights', part: 'realDeliveryVanFrontLights', x: 60, y: 226, z: 4 },
+			{ id: 'wheel-l', part: 'realDeliveryVanWheelFront', x: 150, y: 236, z: 4 },
+			{ id: 'wheel-r', part: 'realDeliveryVanWheelRear', x: 560, y: 236, z: 4 }
 		]
 	},
 	{

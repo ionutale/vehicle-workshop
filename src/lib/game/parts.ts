@@ -400,7 +400,42 @@ export type PartId =
 	| 'realCarRearBumper'
 	| 'realCarBackLights'
 	| 'realCarWheelFront'
-	| 'realCarWheelRear';
+	| 'realCarWheelRear'
+	| 'realCamperWindscreen'
+	| 'realCamperSideWindow'
+	| 'realCamperAwning'
+	| 'realCamperRoofRack'
+	| 'realCamperFrontLights'
+	| 'realCamperWheelFront'
+	| 'realCamperWheelRear'
+	| 'realFoodTruckWindscreen'
+	| 'realFoodTruckHatch'
+	| 'realFoodTruckMenu'
+	| 'realFoodTruckFrontBumper'
+	| 'realFoodTruckFrontLights'
+	| 'realFoodTruckWheelFront'
+	| 'realFoodTruckWheelRear'
+	| 'realIceCreamVanWindscreen'
+	| 'realIceCreamVanHatch'
+	| 'realIceCreamVanCone'
+	| 'realIceCreamVanMenu'
+	| 'realIceCreamVanFrontLights'
+	| 'realIceCreamVanWheelFront'
+	| 'realIceCreamVanWheelRear'
+	| 'realMailVanWindscreen'
+	| 'realMailVanMailSlot'
+	| 'realMailVanRearDoor'
+	| 'realMailVanSign'
+	| 'realMailVanFrontLights'
+	| 'realMailVanWheelFront'
+	| 'realMailVanWheelRear'
+	| 'realDeliveryVanWindscreen'
+	| 'realDeliveryVanRearDoor'
+	| 'realDeliveryVanRoundel'
+	| 'realDeliveryVanFrontBumper'
+	| 'realDeliveryVanFrontLights'
+	| 'realDeliveryVanWheelFront'
+	| 'realDeliveryVanWheelRear';
 
 export type Role = 'shell' | 'glass' | 'rubber' | 'trim' | 'lamp';
 
@@ -1491,7 +1526,7 @@ export const PARTS: Record<PartId, PartShape> = {
 		'shell',
 		'body',
 		'ice-cream-van',
-		'M34,258 L34,206 Q34,196 42,192 L58,180 L82,118 Q84,110 92,110 L638,110 Q652,110 652,124 L652,242 Q652,258 636,258 Z M250,100 L230,72 Q218,68 228,58 Q218,50 230,42 Q228,30 242,30 Q250,19 258,30 Q272,30 270,42 Q282,50 272,58 Q282,68 270,72 Z M240,100 L260,100 L260,110 L240,110 Z M20,242 L34,242 L34,262 L20,262 Z M652,246 L666,246 L666,262 L652,262 Z',
+		'M34,258 L34,206 Q34,196 42,192 L58,180 L82,118 Q84,110 92,110 L638,110 Q652,110 652,124 L652,242 Q652,258 636,258 Z M250,100 L230,72 Q218,68 228,58 Q218,50 230,42 Q228,30 242,30 Q250,19 258,30 Q272,30 270,42 Q282,50 272,58 Q282,68 270,72 Z M240,100 L260,100 L260,110 L240,110 Z M20,242 L34,242 L34,262 L20,262 Z M652,246 L666,246 L666,262 L652,262 Z M72,162 L90,124 Q92,120 98,120 L130,120 Q134,120 134,124 L118,162 Z M122,162 L198,162 L198,252 L122,252 Z M302,206 L302,164 Q302,150 316,150 L486,150 Q500,150 500,164 L500,206 Z M250,100 L230,72 Q218,68 228,58 Q218,50 230,42 Q228,30 242,30 Q250,19 258,30 Q272,30 270,42 Q282,50 272,58 Q282,68 270,72 Z M240,100 L260,100 L260,110 L240,110 Z M522,122 L588,122 L588,188 L522,188 Z M30,228 L56,228 L56,254 L30,254 Z',
 		{ x: 20, y: 24, w: 646, h: 238 }
 	),
 	realIceCreamVanWindows: realPart(
@@ -1523,7 +1558,7 @@ export const PARTS: Record<PartId, PartShape> = {
 		'shell',
 		'body',
 		'mail-van',
-		'M40,258 L40,198 Q40,188 50,184 L104,170 L166,88 Q170,78 182,78 L646,78 Q662,78 662,94 L662,244 Q662,258 648,258 Z M262,44 L384,44 L384,74 L262,74 Z M278,74 L287,74 L287,78 L278,78 Z M359,74 L368,74 L368,78 L359,78 Z M26,232 L40,232 L40,252 L26,252 Z M662,240 L674,240 L674,256 L662,256 Z M86,124 L106,124 L106,146 L122.1,146 L116.1,154 L106,154 L106,158 L86,158 Z M190,258 L524,258 L524,266 L190,266 Z',
+		'M40,258 L40,198 Q40,188 50,184 L104,170 L166,88 Q170,78 182,78 L646,78 Q662,78 662,94 L662,244 Q662,258 648,258 Z M262,44 L384,44 L384,74 L262,74 Z M278,74 L287,74 L287,78 L278,78 Z M359,74 L368,74 L368,78 L359,78 Z M26,232 L40,232 L40,252 L26,252 Z M662,240 L674,240 L674,256 L662,256 Z M86,124 L106,124 L106,146 L122.1,146 L116.1,154 L106,154 L106,158 L86,158 Z M190,258 L524,258 L524,266 L190,266 Z M112,164 L164,94 L190,102 L132,170 Z M272,104 L422,104 L422,236 L272,236 Z M442,124 L498,124 L498,188 L442,188 Z M606,100 L658,100 L658,220 L606,220 Z M262,44 L384,44 L384,74 L262,74 Z M46,212 L68,212 L68,236 L46,236 Z',
 		{ x: 26, y: 44, w: 648, h: 222 }
 	),
 	realMailVanWindows: realPart(
@@ -1555,7 +1590,7 @@ export const PARTS: Record<PartId, PartShape> = {
 		'shell',
 		'body',
 		'camper',
-		'M52,252 Q44,252 44,244 L44,156 Q44,138 52,126 Q60,114 78,108 Q94,102 120,98 L150,98 L146,64 Q146,46 160,46 L580,46 Q594,46 594,64 L590,98 L650,98 Q682,98 682,120 L682,244 Q682,252 674,252 Z M24,238 L44,238 L44,258 L24,258 Z M682,240 L700,240 L700,258 L682,258 Z M10,120 L30,120 L30,152 L10,152 Z M30,130 L46,130 L46,138 L30,138 Z M220,28 L520,28 L520,33 L220,33 Z M234,33 L239,33 L239,46 L234,46 Z M314,33 L319,33 L319,46 L314,46 Z M394,33 L399,33 L399,46 L394,46 Z M474,33 L479,33 L479,46 L474,46 Z M108,252 L120,252 A34,34 0 0 0 122.505,256 L108,256 Z M177.495,256 A34,34 0 0 1 180,252 L525,252 L530,252 A34,34 0 0 0 532.505,256 Z M250,256 L338,256 L338,258 L250,258 Z M590,252 A34,34 0 0 1 587.495,256 L628,256 L628,252 Z',
+		'M52,252 Q44,252 44,244 L44,156 Q44,138 52,126 Q60,114 78,108 Q94,102 120,98 L150,98 L146,64 Q146,46 160,46 L580,46 Q594,46 594,64 L590,98 L650,98 Q682,98 682,120 L682,244 Q682,252 674,252 Z M24,238 L44,238 L44,258 L24,258 Z M682,240 L700,240 L700,258 L682,258 Z M10,120 L30,120 L30,152 L10,152 Z M30,130 L46,130 L46,138 L30,138 Z M220,28 L520,28 L520,33 L220,33 Z M234,33 L239,33 L239,46 L234,46 Z M314,33 L319,33 L319,46 L314,46 Z M394,33 L399,33 L399,46 L394,46 Z M474,33 L479,33 L479,46 L474,46 Z M108,252 L120,252 A34,34 0 0 0 122.505,256 L108,256 Z M177.495,256 A34,34 0 0 1 180,252 L525,252 L530,252 A34,34 0 0 0 532.505,256 Z M250,256 L338,256 L338,258 L250,258 Z M590,252 A34,34 0 0 1 587.495,256 L628,256 L628,252 Z M62,124 L86,124 Q92,124 92,130 L92,172 Q92,178 86,178 L62,178 Q56,178 56,172 L56,130 Q56,124 62,124 Z M359,124 L465,124 Q470,124 470,129 L470,165 Q470,170 465,170 L359,170 Q354,170 354,165 L354,129 Q354,124 359,124 Z M248,176 L340,176 L340,252 L248,252 Z M300,104 L628,104 L628,120 L300,120 Z M220,28 L520,28 L520,46 L220,46 Z M44,204 L68,204 L68,228 L44,228 Z',
 		{ x: 10, y: 28, w: 690, h: 230 }
 	),
 	realCamperWindows: realPart(
@@ -1587,7 +1622,7 @@ export const PARTS: Record<PartId, PartShape> = {
 		'shell',
 		'body',
 		'delivery-van',
-		'M36,258 L36,196 Q36,186 46,182 L84,178 L140,98 Q144,88 156,88 L676,88 Q688,88 688,102 L688,244 Q688,258 672,258 Z M302,88 L306,74 Q308,72 312,72 L360,72 Q364,72 366,74 L370,88 Z M78,110 L100,110 L100,124 L119,128 L113.4,136 L100,132 L100,146 L78,146 Z M24,236 L36,236 L36,258 L24,258 Z M688,244 L700,244 L700,256 L688,256 Z M206,258 L514,258 L514,264 L206,264 Z',
+		'M36,258 L36,196 Q36,186 46,182 L84,178 L140,98 Q144,88 156,88 L676,88 Q688,88 688,102 L688,244 Q688,258 672,258 Z M302,88 L306,74 Q308,72 312,72 L360,72 Q364,72 366,74 L370,88 Z M78,110 L100,110 L100,124 L119,128 L113.4,136 L100,132 L100,146 L78,146 Z M24,236 L36,236 L36,258 L24,258 Z M688,244 L700,244 L700,256 L688,256 Z M206,258 L514,258 L514,264 L206,264 Z M94,171 L136.6,110 L151.3,120.2 L109,182 Z M232,106 L378,106 L378,234 L232,234 Z M606,102 L676,102 L676,228 L606,228 Z M416,140 A30,30 0 1 1 476,140 A30,30 0 1 1 416,140 Z M24,236 L36,236 L36,258 L24,258 Z M48,214 L72,214 L72,238 L48,238 Z',
 		{ x: 24, y: 72, w: 676, h: 192 }
 	),
 	realDeliveryVanWindows: realPart(
@@ -2179,7 +2214,7 @@ export const PARTS: Record<PartId, PartShape> = {
 		'shell',
 		'body',
 		'food-truck',
-		'M36,258 L36,198 Q36,186 48,182 L86,176 L142,104 Q146,94 158,94 L674,94 Q688,94 688,108 L688,244 Q688,258 672,258 Z M296,44 L420,44 Q428,44 428,52 L428,94 L288,94 L288,52 Q288,44 296,44 Z M22,236 L36,236 L36,258 L22,258 Z M688,246 L702,246 L702,260 L688,260 Z M206,258 L512,258 L512,264 L206,264 Z',
+		'M36,258 L36,198 Q36,186 48,182 L86,176 L142,104 Q146,94 158,94 L674,94 Q688,94 688,108 L688,244 Q688,258 672,258 Z M296,44 L420,44 Q428,44 428,52 L428,94 L288,94 L288,52 Q288,44 296,44 Z M22,236 L36,236 L36,258 L22,258 Z M688,246 L702,246 L702,260 L688,260 Z M206,258 L512,258 L512,264 L206,264 Z M96,168 L138,114 L154,124 L112,176 Z M232,112 L356,112 L356,234 L232,234 Z M366,196 L366,168 Q366,154 380,154 L506,154 Q520,154 520,168 L520,196 Z M596,112 L656,112 L656,176 L596,176 Z M22,236 L36,236 L36,258 L22,258 Z M42,222 L66,222 L66,248 L42,248 Z',
 		{ x: 22, y: 44, w: 680, h: 220 }
 	),
 	realFoodTruckWindows: realPart(
@@ -3622,6 +3657,286 @@ export const PARTS: Record<PartId, PartShape> = {
 		'M356,208 A34,34 0 1 1 424,208 A34,34 0 1 1 356,208 Z',
 		{ x: 356, y: 174, w: 68, h: 68 }
 	),
+	realCamperWindscreen: realPart(
+		'realCamperWindscreen',
+		'glass',
+		'face',
+		'camper',
+		'M62,124 L86,124 Q92,124 92,130 L92,172 Q92,178 86,178 L62,178 Q56,178 56,172 L56,130 Q56,124 62,124 Z',
+		{ x: 56, y: 124, w: 36, h: 54 }
+	),
+	realCamperSideWindow: realPart(
+		'realCamperSideWindow',
+		'glass',
+		'detail',
+		'camper',
+		'M359,124 L465,124 Q470,124 470,129 L470,165 Q470,170 465,170 L359,170 Q354,170 354,165 L354,129 Q354,124 359,124 Z',
+		{ x: 354, y: 124, w: 116, h: 46 }
+	),
+	realCamperAwning: realPart(
+		'realCamperAwning',
+		'trim',
+		'detail',
+		'camper',
+		'M300,104 L628,104 L628,120 L300,120 Z',
+		{ x: 300, y: 104, w: 328, h: 16 }
+	),
+	realCamperRoofRack: realPart(
+		'realCamperRoofRack',
+		'trim',
+		'detail',
+		'camper',
+		'M220,28 L520,28 L520,46 L220,46 Z',
+		{ x: 220, y: 28, w: 300, h: 18 }
+	),
+	realCamperFrontLights: realPart(
+		'realCamperFrontLights',
+		'lamp',
+		'detail',
+		'camper',
+		'M44,204 L68,204 L68,228 L44,228 Z',
+		{ x: 44, y: 204, w: 24, h: 24 }
+	),
+	realCamperWheelFront: realPart(
+		'realCamperWheelFront',
+		'rubber',
+		'locomotion',
+		'camper',
+		'M116,236 A34,34 0 1 1 184,236 A34,34 0 1 1 116,236 Z',
+		{ x: 116, y: 202, w: 68, h: 68 }
+	),
+	realCamperWheelRear: realPart(
+		'realCamperWheelRear',
+		'rubber',
+		'locomotion',
+		'camper',
+		'M526,236 A34,34 0 1 1 594,236 A34,34 0 1 1 526,236 Z',
+		{ x: 526, y: 202, w: 68, h: 68 }
+	),
+	realFoodTruckWindscreen: realPart(
+		'realFoodTruckWindscreen',
+		'glass',
+		'face',
+		'food-truck',
+		'M96,168 L138,114 L154,124 L112,176 Z',
+		{ x: 96, y: 114, w: 58, h: 62 }
+	),
+	realFoodTruckHatch: realPart(
+		'realFoodTruckHatch',
+		'trim',
+		'detail',
+		'food-truck',
+		'M366,196 L366,168 Q366,154 380,154 L506,154 Q520,154 520,168 L520,196 Z',
+		{ x: 366, y: 154, w: 154, h: 42 }
+	),
+	realFoodTruckMenu: realPart(
+		'realFoodTruckMenu',
+		'trim',
+		'detail',
+		'food-truck',
+		'M596,112 L656,112 L656,176 L596,176 Z',
+		{ x: 596, y: 112, w: 60, h: 64 }
+	),
+	realFoodTruckFrontBumper: realPart(
+		'realFoodTruckFrontBumper',
+		'trim',
+		'detail',
+		'food-truck',
+		'M22,236 L36,236 L36,258 L22,258 Z',
+		{ x: 22, y: 236, w: 14, h: 22 }
+	),
+	realFoodTruckFrontLights: realPart(
+		'realFoodTruckFrontLights',
+		'lamp',
+		'detail',
+		'food-truck',
+		'M42,222 L66,222 L66,248 L42,248 Z',
+		{ x: 42, y: 222, w: 24, h: 26 }
+	),
+	realFoodTruckWheelFront: realPart(
+		'realFoodTruckWheelFront',
+		'rubber',
+		'locomotion',
+		'food-truck',
+		'M116,236 A34,34 0 1 1 184,236 A34,34 0 1 1 116,236 Z',
+		{ x: 116, y: 202, w: 68, h: 68 }
+	),
+	realFoodTruckWheelRear: realPart(
+		'realFoodTruckWheelRear',
+		'rubber',
+		'locomotion',
+		'food-truck',
+		'M526,236 A34,34 0 1 1 594,236 A34,34 0 1 1 526,236 Z',
+		{ x: 526, y: 202, w: 68, h: 68 }
+	),
+	realIceCreamVanWindscreen: realPart(
+		'realIceCreamVanWindscreen',
+		'glass',
+		'face',
+		'ice-cream-van',
+		'M72,162 L90,124 Q92,120 98,120 L130,120 Q134,120 134,124 L118,162 Z',
+		{ x: 72, y: 120, w: 62, h: 42 }
+	),
+	realIceCreamVanHatch: realPart(
+		'realIceCreamVanHatch',
+		'trim',
+		'detail',
+		'ice-cream-van',
+		'M302,206 L302,164 Q302,150 316,150 L486,150 Q500,150 500,164 L500,206 Z',
+		{ x: 302, y: 150, w: 198, h: 56 }
+	),
+	realIceCreamVanCone: realPart(
+		'realIceCreamVanCone',
+		'trim',
+		'detail',
+		'ice-cream-van',
+		'M250,100 L230,72 Q218,68 228,58 Q218,50 230,42 Q228,30 242,30 Q250,19 258,30 Q272,30 270,42 Q282,50 272,58 Q282,68 270,72 Z M240,100 L260,100 L260,110 L240,110 Z',
+		{ x: 218, y: 19, w: 64, h: 91 }
+	),
+	realIceCreamVanMenu: realPart(
+		'realIceCreamVanMenu',
+		'trim',
+		'detail',
+		'ice-cream-van',
+		'M522,122 L588,122 L588,188 L522,188 Z',
+		{ x: 522, y: 122, w: 66, h: 66 }
+	),
+	realIceCreamVanFrontLights: realPart(
+		'realIceCreamVanFrontLights',
+		'lamp',
+		'detail',
+		'ice-cream-van',
+		'M30,228 L56,228 L56,254 L30,254 Z',
+		{ x: 30, y: 228, w: 26, h: 26 }
+	),
+	realIceCreamVanWheelFront: realPart(
+		'realIceCreamVanWheelFront',
+		'rubber',
+		'locomotion',
+		'ice-cream-van',
+		'M116,236 A34,34 0 1 1 184,236 A34,34 0 1 1 116,236 Z',
+		{ x: 116, y: 202, w: 68, h: 68 }
+	),
+	realIceCreamVanWheelRear: realPart(
+		'realIceCreamVanWheelRear',
+		'rubber',
+		'locomotion',
+		'ice-cream-van',
+		'M526,236 A34,34 0 1 1 594,236 A34,34 0 1 1 526,236 Z',
+		{ x: 526, y: 202, w: 68, h: 68 }
+	),
+	realMailVanWindscreen: realPart(
+		'realMailVanWindscreen',
+		'glass',
+		'face',
+		'mail-van',
+		'M112,164 L164,94 L190,102 L132,170 Z',
+		{ x: 112, y: 94, w: 78, h: 76 }
+	),
+	realMailVanMailSlot: realPart(
+		'realMailVanMailSlot',
+		'trim',
+		'detail',
+		'mail-van',
+		'M442,124 L498,124 L498,188 L442,188 Z',
+		{ x: 442, y: 124, w: 56, h: 64 }
+	),
+	realMailVanRearDoor: realPart(
+		'realMailVanRearDoor',
+		'trim',
+		'detail',
+		'mail-van',
+		'M606,100 L658,100 L658,220 L606,220 Z',
+		{ x: 606, y: 100, w: 52, h: 120 }
+	),
+	realMailVanSign: realPart(
+		'realMailVanSign',
+		'trim',
+		'detail',
+		'mail-van',
+		'M262,44 L384,44 L384,74 L262,74 Z',
+		{ x: 262, y: 44, w: 122, h: 30 }
+	),
+	realMailVanFrontLights: realPart(
+		'realMailVanFrontLights',
+		'lamp',
+		'detail',
+		'mail-van',
+		'M46,212 L68,212 L68,236 L46,236 Z',
+		{ x: 46, y: 212, w: 22, h: 24 }
+	),
+	realMailVanWheelFront: realPart(
+		'realMailVanWheelFront',
+		'rubber',
+		'locomotion',
+		'mail-van',
+		'M116,236 A34,34 0 1 1 184,236 A34,34 0 1 1 116,236 Z',
+		{ x: 116, y: 202, w: 68, h: 68 }
+	),
+	realMailVanWheelRear: realPart(
+		'realMailVanWheelRear',
+		'rubber',
+		'locomotion',
+		'mail-van',
+		'M526,236 A34,34 0 1 1 594,236 A34,34 0 1 1 526,236 Z',
+		{ x: 526, y: 202, w: 68, h: 68 }
+	),
+	realDeliveryVanWindscreen: realPart(
+		'realDeliveryVanWindscreen',
+		'glass',
+		'face',
+		'delivery-van',
+		'M94,171 L136.6,110 L151.3,120.2 L109,182 Z',
+		{ x: 94, y: 110, w: 58, h: 72 }
+	),
+	realDeliveryVanRearDoor: realPart(
+		'realDeliveryVanRearDoor',
+		'trim',
+		'detail',
+		'delivery-van',
+		'M606,102 L676,102 L676,228 L606,228 Z',
+		{ x: 606, y: 102, w: 70, h: 126 }
+	),
+	realDeliveryVanRoundel: realPart(
+		'realDeliveryVanRoundel',
+		'trim',
+		'detail',
+		'delivery-van',
+		'M416,140 A30,30 0 1 1 476,140 A30,30 0 1 1 416,140 Z',
+		{ x: 416, y: 110, w: 60, h: 60 }
+	),
+	realDeliveryVanFrontBumper: realPart(
+		'realDeliveryVanFrontBumper',
+		'trim',
+		'detail',
+		'delivery-van',
+		'M24,236 L36,236 L36,258 L24,258 Z',
+		{ x: 24, y: 236, w: 12, h: 22 }
+	),
+	realDeliveryVanFrontLights: realPart(
+		'realDeliveryVanFrontLights',
+		'lamp',
+		'detail',
+		'delivery-van',
+		'M48,214 L72,214 L72,238 L48,238 Z',
+		{ x: 48, y: 214, w: 24, h: 24 }
+	),
+	realDeliveryVanWheelFront: realPart(
+		'realDeliveryVanWheelFront',
+		'rubber',
+		'locomotion',
+		'delivery-van',
+		'M116,236 A34,34 0 1 1 184,236 A34,34 0 1 1 116,236 Z',
+		{ x: 116, y: 202, w: 68, h: 68 }
+	),
+	realDeliveryVanWheelRear: realPart(
+		'realDeliveryVanWheelRear',
+		'rubber',
+		'locomotion',
+		'delivery-van',
+		'M526,236 A34,34 0 1 1 594,236 A34,34 0 1 1 526,236 Z',
+		{ x: 526, y: 202, w: 68, h: 68 }
+	),
 
 };
 
@@ -3756,21 +4071,21 @@ export const PART_NAMES: Record<PartId, string> = {
 	realFuelTankerWindows: 'Windows',
 	realFuelTankerDoor: 'Door',
 	realFuelTankerWheel: 'Wheel',
-	realIceCreamVanBody: 'Ice-cream van',
+	realIceCreamVanBody: 'Ice-cream van body',
 	realIceCreamVanWindows: 'Windows',
 	realIceCreamVanDoor: 'Door',
 	realIceCreamVanWheel: 'Wheel',
-	realMailVanBody: 'Mail van',
+	realMailVanBody: 'Mail van body',
 	realMailVanWindows: 'Windows',
-	realMailVanDoor: 'Roll-up cargo door',
+	realMailVanDoor: 'Roll-up door',
 	realMailVanWheel: 'Wheel',
-	realCamperBody: 'Camper',
+	realCamperBody: 'Camper body',
 	realCamperWindows: 'Windows',
-	realCamperDoor: 'Side door',
+	realCamperDoor: 'Door',
 	realCamperWheel: 'Wheel',
-	realDeliveryVanBody: 'Delivery van',
+	realDeliveryVanBody: 'Delivery van body',
 	realDeliveryVanWindows: 'Windows',
-	realDeliveryVanDoor: 'Sliding side door',
+	realDeliveryVanDoor: 'Sliding door',
 	realDeliveryVanWheel: 'Wheel',
 	realArmouredVanBody: 'Armoured van',
 	realArmouredVanWindows: 'Windows',
@@ -3842,9 +4157,9 @@ export const PART_NAMES: Record<PartId, string> = {
 	realMonsterTruckWindows: 'Windows',
 	realMonsterTruckDoor: 'Door',
 	realMonsterTruckWheel: 'Wheel',
-	realFoodTruckBody: 'Food truck',
+	realFoodTruckBody: 'Food truck body',
 	realFoodTruckWindows: 'Windows',
-	realFoodTruckDoor: 'Side door',
+	realFoodTruckDoor: 'Door',
 	realFoodTruckWheel: 'Wheel',
 	realCombineHarvesterBody: 'Combine harvester',
 	realCombineHarvesterWindows: 'Windows',
@@ -4023,6 +4338,41 @@ export const PART_NAMES: Record<PartId, string> = {
 	realCarBackLights: 'Back lights',
 	realCarWheelFront: 'Front wheel',
 	realCarWheelRear: 'Rear wheel',
+	realCamperWindscreen: 'Windscreen',
+	realCamperSideWindow: 'Side window',
+	realCamperAwning: 'Awning',
+	realCamperRoofRack: 'Roof rack',
+	realCamperFrontLights: 'Front lights',
+	realCamperWheelFront: 'Front wheel',
+	realCamperWheelRear: 'Rear wheel',
+	realFoodTruckWindscreen: 'Windscreen',
+	realFoodTruckHatch: 'Serving hatch',
+	realFoodTruckMenu: 'Menu board',
+	realFoodTruckFrontBumper: 'Front bumper',
+	realFoodTruckFrontLights: 'Front lights',
+	realFoodTruckWheelFront: 'Front wheel',
+	realFoodTruckWheelRear: 'Rear wheel',
+	realIceCreamVanWindscreen: 'Windscreen',
+	realIceCreamVanHatch: 'Serving hatch',
+	realIceCreamVanCone: 'Ice-cream cone',
+	realIceCreamVanMenu: 'Menu board',
+	realIceCreamVanFrontLights: 'Front lights',
+	realIceCreamVanWheelFront: 'Front wheel',
+	realIceCreamVanWheelRear: 'Rear wheel',
+	realMailVanWindscreen: 'Windscreen',
+	realMailVanMailSlot: 'Mail slot',
+	realMailVanRearDoor: 'Rear door',
+	realMailVanSign: 'Envelope sign',
+	realMailVanFrontLights: 'Front lights',
+	realMailVanWheelFront: 'Front wheel',
+	realMailVanWheelRear: 'Rear wheel',
+	realDeliveryVanWindscreen: 'Windscreen',
+	realDeliveryVanRearDoor: 'Rear door',
+	realDeliveryVanRoundel: 'Parcel roundel',
+	realDeliveryVanFrontBumper: 'Front bumper',
+	realDeliveryVanFrontLights: 'Front lights',
+	realDeliveryVanWheelFront: 'Front wheel',
+	realDeliveryVanWheelRear: 'Rear wheel',
 
 };
 

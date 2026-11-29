@@ -248,6 +248,7 @@ const slots = spec.vehicle.slots
 		return `\t\t\t{ id: '${slot.id}', part: '${slot.part}', x: ${slot.x}, y: ${slot.y}, z: ${slot.z}${tail} }`;
 	})
 	.join(',\n');
+const chassisLine = spec.vehicle.chassis ? `\n\t\tchassisPath: ${chassis},` : '';
 const entry = `\t{
 \t\tid: '${spec.id}',
 \t\tname: '${spec.name}',
@@ -255,7 +256,7 @@ const entry = `\t{
 \t\theight: ${spec.vehicle.height},
 \t\tgroundY: ${spec.vehicle.groundY},
 \t\tpalette: ${paletteFn}('${c1}', '${c2}'),
-\t\tchassisPath: ${chassis},
+		${chassisLine}
 \t\trealistic: true,
 \t\tslots: [
 ${slots}
