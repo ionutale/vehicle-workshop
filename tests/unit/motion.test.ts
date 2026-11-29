@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { MOTION, driveDistance, motionAt, roadScroll, wheelSpin } from '#lib/render/motion';
+import { spinFor } from '#lib/render/vehicle';
+import { PARTS } from '#lib/game/parts';
 
 describe('motion', () => {
 	it('is deterministic for one timestamp', () => {
@@ -54,5 +56,13 @@ describe('motion', () => {
 		expect(roadScroll(480, true)).toBe(0);
 		expect(driveDistance(480, 0.5, false)).toBeCloseTo(960, 6);
 		expect(driveDistance(480, 0.5, true)).toBe(0);
+	});
+});
+
+describe('wheel spin on split parts', () => {
+	it('spins the front and rear wheel pieces of a split vehicle', () => {
+		expect(spinFor(PARTS.realVanWheelFront, 120)).not.toBe(0);
+		expect(spinFor(PARTS.realVanWheelRear, 120)).not.toBe(0);
+		expect(spinFor(PARTS.realVanBody, 120)).toBe(0);
 	});
 });

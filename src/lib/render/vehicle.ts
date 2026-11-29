@@ -218,7 +218,8 @@ export function drawVehicle(
 
 /** Wheel angle for a part; drums, tracks and bodies never spin. */
 export function spinFor(part: PartShape, distance: number, flip = false, elapsedMs?: number): number {
-	if (!part.id.endsWith('Wheel')) return 0;
+	// Split vehicles name their wheels WheelFront/WheelRear, so match anywhere in the id.
+	if (!/Wheel/.test(part.id)) return 0;
 	return wheelSpin(distance, (part.maskBounds?.w ?? 0) / 2, { flip, elapsedMs });
 }
 

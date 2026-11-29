@@ -56,21 +56,15 @@ describe('difficulty', () => {
 		}
 	});
 
-	it('keeps the part that names the vehicle at level 0', () => {
-		const signature = (id: string) =>
-			vehicleAtLevel(getVehicle(id), 0).slots.map((slot) => slot.part);
-		expect(signature('scissor-lift')).toContain('realScissorLiftScissor');
-		expect(signature('airport-fire-truck')).toContain('realAirportFireTruckMonitor');
-		expect(signature('fire-engine')).toContain('realFireLadder');
-		expect(signature('digger')).toContain('realDiggerBucket');
-		expect(signature('backhoe-loader')).toContain('realBackhoeLoaderBackhoe');
-		expect(signature('school-bus')).toContain('realSchoolBusWindows');
-		expect(signature('bendy-bus')).toContain('realBendyBusWindows');
-		expect(signature('coach-bus')).toContain('realCoachBusWindows');
-		expect(signature('airport-shuttle')).toContain('realAirportShuttleWindows');
-		expect(signature('mobile-library')).toContain('realMobileLibraryWindows');
-		expect(signature('mobile-clinic')).toContain('realMobileClinicWindows');
-		expect(signature('trolleybus')).toContain('realTrolleybusWindows');
+	it('keeps every vehicle’s cue at level 0', () => {
+		// The cue is whatever the vehicle entry flags, so this holds as vehicles are split
+		// and their naming part moves from the old windows part to the new special.
+		for (const vehicle of VEHICLES) {
+			const cue = vehicle.slots.find((slot) => slot.cue);
+			if (!cue) continue;
+			const parts = vehicleAtLevel(vehicle, 0).slots.map((slot) => slot.part);
+			expect(parts, vehicle.id).toContain(cue.part);
+		}
 	});
 
 	it('leaves the full vehicle untouched at level 3', () => {
