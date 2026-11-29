@@ -145,13 +145,15 @@ export function drawJob(
 	t: number,
 	reduced: boolean,
 	waiting = false,
-	pulse = 0
+	pulse = 0,
+	enter = 1
 ): void {
 	const progress = clamp01(t);
-	// The wait is fully lit: the prop and the ring are the invitation, so they cannot fade
-	// with the job's own progress (which is 0 until the tap).
+	// The wait is fully lit once it has entered: the prop and the ring are the invitation, so
+	// they cannot fade with the job's own progress (which is 0 until the tap). `enter` is the
+	// page's short fade-in from the phase start, so the cut off the road is softened.
 	const fade = waiting
-		? 1
+		? clamp01(enter)
 		: progress < 0.12
 			? progress / 0.12
 			: progress > 0.88
@@ -174,10 +176,10 @@ export function drawJob(
 	ctx.ellipse(centreX, ground, (vehicle.width * scale) / 2 + size, size * 0.3, 0, 0, Math.PI * 2);
 	ctx.fill();
 
-	if (waiting) inviteRing(ctx, propX, ground - size * 0.9, size, reduced ? 0.5 : pulse);
+	if (waiting) inviteRing(ctx, propX, ground - size * 0.9, size, reduced ? 0.5 : pulse, fade);
 
 	ctx.globalAlpha = fade;
-	drawProp(ctx, job, waiting ? 0.12 : progress, reduced, fade, {
+	drawProp(ctx, job, waiting ? 0 : progress, reduced, fade, {
 		vehicle,
 		propX,
 		ground,
@@ -204,9 +206,10 @@ function inviteRing(
 	x: number,
 	y: number,
 	size: number,
-	pulse: number
+	pulse: number,
+	enter: number
 ): void {
-	ctx.globalAlpha = 0.2 + 0.5 * pulse;
+	ctx.globalAlpha = (0.2 + 0.5 * pulse) * enter;
 	ctx.strokeStyle = '#FFD166';
 	ctx.lineWidth = Math.max(2, size * 0.12);
 	ctx.beginPath();
@@ -506,7 +509,8 @@ function drawProp(
 		case 'logs': {
 			for (let i = 0; i < 2; i++) {
 				const q = reduced ? 1 : ease(clamp01((progress - i * 0.12) / 0.6));
-				if (q <= 0) continue;
+				// q = 0 is the waiting pose: the logs already lie at the pick-up point.
+				if (q < 0) continue;
 				log(
 					ctx,
 					lerp(propX, right - size * 0.2, q),
@@ -521,10 +525,12 @@ function drawProp(
 		case 'cars': {
 			for (let i = 0; i < 2; i++) {
 				const q = reduced ? 1 : ease(clamp01((progress - i * 0.12) / 0.6));
-				if (q <= 0) continue;
+				// q = 0 is the waiting pose: the cars wait in a short queue at the foot of the
+				// transporter, offset so they do not stack into one shape.
+				if (q < 0) continue;
 				miniCar(
 					ctx,
-					lerp(propX, right - size * 0.1, q),
+					lerp(propX, right - size * 0.1, q) + i * size * 0.8 * (1 - q),
 					ground - size * (0.4 + i * 0.25),
 					size * 0.8,
 					i === 0 ? '#F4A261' : '#6FC3F7'

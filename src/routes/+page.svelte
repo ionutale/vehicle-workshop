@@ -506,7 +506,9 @@
 				const waiting = state.jobStartedAt === null;
 				const jobT = waiting ? 0 : clamp01((now - state.jobStartedAt!) / timings.workMs);
 				const pulse = (Math.sin(now / 140) + 1) / 2;
-				drawJob(ctx, vehicle, jobOf(vehicle), layout, jobT, reduced, waiting, pulse);
+				// A short fade stops the job scene snapping in after the vehicle drives off.
+				const enter = waiting && !reduced ? clamp01((now - state.phaseStartedAt) / 150) : 1;
+				drawJob(ctx, vehicle, jobOf(vehicle), layout, jobT, reduced, waiting, pulse, enter);
 			} else {
 				const arrivedT = clamp01((now - (state.arrivedAt ?? now)) / timings.arriveMs);
 				const offset = -(vehicle.width * layout.gameScale) * (1 - easeOutBack(arrivedT));

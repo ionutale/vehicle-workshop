@@ -72,4 +72,20 @@ describe('job cutscene', () => {
 			expect(calls.length).toBeGreaterThan(8);
 		}
 	});
+
+	it('draws every waiting pose before the tap', () => {
+		const car = getVehicle('car');
+		const layout = computeLayout(
+			{ width: 390, height: 844 },
+			car,
+			pieceBoxes(car),
+			{ top: 0, right: 0, bottom: 0, left: 0 },
+			34
+		);
+		for (const job of jobs) {
+			const { ctx, calls } = recorder();
+			drawJob(ctx, car, job, layout, 0, false, true, 0.5, 1);
+			expect(calls.length).toBeGreaterThan(8);
+		}
+	});
 });
