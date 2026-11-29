@@ -1,0 +1,139 @@
+# Nine-piece recipe — every vehicle
+
+Agreed rollout target: **every vehicle gets the same nine-piece kit**, with one
+vehicle-specific special. Uniform names matter more than per-vehicle cleverness — a child
+learns "front bumper" once and meets it on every vehicle.
+
+## The fixed kit
+
+| # | Piece | Kind | Lands at |
+|---|---|---|---|
+| 1 | Body | body | level 0 |
+| 2 | Front wheel | locomotion | level 0 |
+| 3 | Rear wheel | locomotion | level 0 |
+| 4 | **Special ★ (the cue)** | varies | level 0 |
+| 5 | Windscreen | face | level 1 |
+| 6 | Door | detail | level 1 |
+| 7 | Front bumper | detail | level 2 |
+| 8 | Rear bumper | detail | level 2 |
+| 9 | Front lights | detail | level 3 |
+
+The ramp is therefore always **4 → 6 → 8 → 9**.
+
+## Substitutions
+
+A kit piece is replaced, not skipped, when the vehicle has no such feature:
+
+- **Rear door** replaces *Front lights* where the vehicle has one (vans, buses, trucks).
+- **Grille / Engine / Chassis / Cabin** replace the weakest kit piece when the vehicle has
+  no bumper or no separate lights worth a piece.
+- **Back lights** replace *Front lights* on vehicles whose rear lamps are the bigger shape.
+- **No glass** (quad bike, milk float, hay baler, mini-dumper, road roller): *Cabin* and
+  *Footboards* replace *Windscreen* and *Door*.
+- **One track** (digger, bulldozer): the kit has one locomotion piece; level 0 takes a
+  fourth piece from the next layer.
+- **Three rolling parts** (steam roller): level 0 takes the two largest.
+- **Boxy thin features** (race-car splitter, diffuser) are widened into a body-height
+  slab so the piece stays draggable; a piece thinner than ~24 px is not allowed.
+
+## The special, per vehicle
+
+| Vehicle | Special ★ |
+|---|---|
+| Car | Grille |
+| Taxi | Roof sign |
+| Limousine | Middle windows |
+| Race car | Rear wing |
+| Milk float | Milk crates |
+| Quad bike | Cargo rack |
+| Van | Van plate |
+| Camper | Awning |
+| Food truck | Menu board |
+| Ice-cream van | Ice-cream cone |
+| Mail van | Envelope sign |
+| Delivery van | Parcel roundel |
+| Armoured van | Roof hatch |
+| Pickup | Pickup bed |
+| Milk tanker | Milk tank |
+| Fuel tanker | Fuel tank |
+| Tow truck | Boom |
+| Garbage truck | Hopper |
+| Flatbed lorry | Flatbed |
+| Log truck | Log stack |
+| Car transporter | Top deck |
+| Monster truck | Roll bar |
+| Refrigerated truck | Fridge unit |
+| Box truck | Box |
+| Curtain-side lorry | Curtain side |
+| Livestock truck | Roof vents |
+| Water tanker | Water tank |
+| Airport fuel bowser | Fuel tank |
+| Parcel lorry | Parcel stack |
+| Removals van | Sofa |
+| Recycling truck | Recycling bays |
+| Ice-cream truck | Ice-cream cone |
+| Bus | Destination board |
+| Mini bus | Destination board |
+| School bus | Stop sign |
+| Mobile library | Book shelves |
+| Mobile clinic | Roof cross |
+| Double-decker | Destination board |
+| Bendy bus | Bendy joint |
+| Coach | Destination board |
+| Airport shuttle | Shuttle sign |
+| Tram | Pantograph |
+| Trolleybus | Trolley poles |
+| Light-rail train | Bendy joint |
+| Metro train | Destination board |
+| Fire engine | Ladder |
+| Police car | Light bar |
+| Ambulance | Light bar |
+| Aerial ladder | Aerial ladder |
+| Airport fire truck | Water monitor |
+| Hazmat truck | Chemical tank |
+| Police van | Light bar |
+| Rescue truck | Light bar |
+| Tractor | Beacon |
+| Combine harvester | Header |
+| Crop sprayer | Spray boom |
+| Hay baler | Round bale |
+| Telehandler | Pallet forks |
+| Digger | Bucket |
+| Crane truck | Crane boom |
+| Cement mixer | Mixer drum |
+| Snow plough | Plough blade |
+| Street sweeper | Nozzle bar |
+| Road roller | Front drum |
+| Forklift | Lift mast |
+| Bulldozer | Blade |
+| Skid-steer | Bucket |
+| Backhoe loader | Backhoe arm |
+| Wheel loader | Bucket |
+| Motor grader | Grader blade |
+| Articulated hauler | Tipper body |
+| Dump truck | Dump bed |
+| Skip loader | Skip |
+| Hook-lift truck | Container |
+| Concrete pump | Folding boom |
+| Gritter truck | Grit hopper |
+| Snow blower | Chute |
+| Road planer | Cutting drum |
+| Asphalt paver | Screed |
+| Sewer cleaner | Hose reel |
+| Cherry picker | Basket |
+| Scissor lift | Scissor stack |
+| All-terrain crane | Crane boom |
+| Side-loader garbage | Wheelie bin |
+| Mini dumper | Skip |
+| Steam roller | Front drum |
+
+## Done so far
+
+- **Limousine** — nine pieces, fixed kit, cue on the middle windows.
+- Van and taxi still carry their pilot splits (richer than the kit); they are retrofitted
+  last, once the kit has proven itself across a batch.
+
+## Not yet done
+
+Everything else. Each vehicle needs four to five new masks authored against its art
+module, a spec entry, and a review-sheet pass at levels 0–3.

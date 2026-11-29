@@ -367,7 +367,15 @@ export type PartId =
 	| 'realTaxiBumpers'
 	| 'realTaxiRoofSign'
 	| 'realTaxiWheelFront'
-	| 'realTaxiWheelRear';
+	| 'realTaxiWheelRear'
+	| 'realLimousineWindscreen'
+	| 'realLimousineMiddleWindows'
+	| 'realLimousineRearDoor'
+	| 'realLimousineFrontBumper'
+	| 'realLimousineRearBumper'
+	| 'realLimousineFrontLights'
+	| 'realLimousineWheelFront'
+	| 'realLimousineWheelRear';
 
 export type Role = 'shell' | 'glass' | 'rubber' | 'trim' | 'lamp';
 
@@ -1810,7 +1818,7 @@ export const PARTS: Record<PartId, PartShape> = {
 		'shell',
 		'body',
 		'limousine',
-		'M46,250 L46,204 Q46,194 58,191 L204,177 Q214,174 219,169 L253,124 Q259,118 269,118 L666,118 Q676,118 681,126 L714,171 L790,171 Q798,171 798,179 L798,236 Q798,250 784,250 Z M32,222 L46,222 L46,248 L32,248 Z M798,234 L812,234 L812,254 L798,254 Z M712,250 L730,250 L730,256 L712,256 Z',
+		'M46,250 L46,204 Q46,194 58,191 L204,177 Q214,174 219,169 L253,124 Q259,118 269,118 L666,118 Q676,118 681,126 L714,171 L790,171 Q798,171 798,179 L798,236 Q798,250 784,250 Z M712,250 L730,250 L730,256 L712,256 Z M278,126 L348,126 Q352,126 352,130 L352,164 Q352,168 348,168 L246,168 Z M373,126 L483,126 Q488,126 488,131 L488,163 Q488,168 483,168 L373,168 Q368,168 368,163 L368,131 Q368,126 373,126 Z M504,176 L616,176 L616,248 L504,248 Z',
 		{ x: 32, y: 118, w: 780, h: 138 }
 	),
 	realLimousineWindows: realPart(
@@ -3325,6 +3333,70 @@ export const PARTS: Record<PartId, PartShape> = {
 		'M468,240 A32,32 0 1 1 532,240 A32,32 0 1 1 468,240 Z',
 		{ x: 468, y: 208, w: 64, h: 64 }
 	),
+	realLimousineWindscreen: realPart(
+		'realLimousineWindscreen',
+		'glass',
+		'face',
+		'limousine',
+		'M278,126 L348,126 Q352,126 352,130 L352,164 Q352,168 348,168 L246,168 Z',
+		{ x: 246, y: 126, w: 106, h: 42 }
+	),
+	realLimousineMiddleWindows: realPart(
+		'realLimousineMiddleWindows',
+		'glass',
+		'face',
+		'limousine',
+		'M373,126 L483,126 Q488,126 488,131 L488,163 Q488,168 483,168 L373,168 Q368,168 368,163 L368,131 Q368,126 373,126 Z',
+		{ x: 368, y: 126, w: 120, h: 42 }
+	),
+	realLimousineRearDoor: realPart(
+		'realLimousineRearDoor',
+		'trim',
+		'detail',
+		'limousine',
+		'M504,176 L616,176 L616,248 L504,248 Z',
+		{ x: 504, y: 176, w: 112, h: 72 }
+	),
+	realLimousineFrontBumper: realPart(
+		'realLimousineFrontBumper',
+		'trim',
+		'detail',
+		'limousine',
+		'M32,222 L46,222 L46,248 L32,248 Z',
+		{ x: 32, y: 222, w: 14, h: 26 }
+	),
+	realLimousineRearBumper: realPart(
+		'realLimousineRearBumper',
+		'trim',
+		'detail',
+		'limousine',
+		'M798,234 L812,234 L812,254 L798,254 Z',
+		{ x: 798, y: 234, w: 14, h: 20 }
+	),
+	realLimousineFrontLights: realPart(
+		'realLimousineFrontLights',
+		'lamp',
+		'detail',
+		'limousine',
+		'M46,196 L86,196 L86,222 L46,222 Z',
+		{ x: 46, y: 196, w: 40, h: 26 }
+	),
+	realLimousineWheelFront: realPart(
+		'realLimousineWheelFront',
+		'rubber',
+		'locomotion',
+		'limousine',
+		'M118,240 A32,32 0 1 1 182,240 A32,32 0 1 1 118,240 Z',
+		{ x: 118, y: 208, w: 64, h: 64 }
+	),
+	realLimousineWheelRear: realPart(
+		'realLimousineWheelRear',
+		'rubber',
+		'locomotion',
+		'limousine',
+		'M618,240 A32,32 0 1 1 682,240 A32,32 0 1 1 618,240 Z',
+		{ x: 618, y: 208, w: 64, h: 64 }
+	),
 
 };
 
@@ -3503,7 +3575,7 @@ export const PART_NAMES: Record<PartId, string> = {
 	realTaxiWindows: 'Windows',
 	realTaxiDoor: 'Front door',
 	realTaxiWheel: 'Wheel',
-	realLimousineBody: 'Limousine',
+	realLimousineBody: 'Limousine body',
 	realLimousineWindows: 'Windows',
 	realLimousineDoor: 'Rear passenger door',
 	realLimousineWheel: 'Wheel',
@@ -3693,6 +3765,14 @@ export const PART_NAMES: Record<PartId, string> = {
 	realTaxiRoofSign: 'Roof sign',
 	realTaxiWheelFront: 'Front wheel',
 	realTaxiWheelRear: 'Rear wheel',
+	realLimousineWindscreen: 'Windscreen',
+	realLimousineMiddleWindows: 'Middle windows',
+	realLimousineRearDoor: 'Rear door',
+	realLimousineFrontBumper: 'Front bumper',
+	realLimousineRearBumper: 'Rear bumper',
+	realLimousineFrontLights: 'Front lights',
+	realLimousineWheelFront: 'Front wheel',
+	realLimousineWheelRear: 'Rear wheel',
 
 };
 

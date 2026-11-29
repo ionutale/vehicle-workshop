@@ -212,10 +212,14 @@ VEHICLES.push(
 		realistic: true,
 		slots: [
 			{ id: 'body', part: 'realLimousineBody', x: 422, y: 187, z: 0 },
-			{ id: 'windows', part: 'realLimousineWindows', x: 433, y: 147, z: 1 },
-			{ id: 'door', part: 'realLimousineDoor', x: 560, y: 212, z: 2 },
-			{ id: 'wheel-l', part: 'realLimousineWheel', x: 150, y: 240, z: 4 },
-			{ id: 'wheel-r', part: 'realLimousineWheel', x: 650, y: 240, z: 4, flip: true }
+			{ id: 'windscreen', part: 'realLimousineWindscreen', x: 299, y: 147, z: 1 },
+			{ id: 'middle-windows', part: 'realLimousineMiddleWindows', x: 428, y: 147, z: 1, cue: true },
+			{ id: 'rear-door', part: 'realLimousineRearDoor', x: 560, y: 212, z: 2 },
+			{ id: 'front-bumper', part: 'realLimousineFrontBumper', x: 39, y: 235, z: 3 },
+			{ id: 'rear-bumper', part: 'realLimousineRearBumper', x: 805, y: 244, z: 3 },
+			{ id: 'front-lights', part: 'realLimousineFrontLights', x: 66, y: 209, z: 4 },
+			{ id: 'wheel-l', part: 'realLimousineWheelFront', x: 150, y: 240, z: 4 },
+			{ id: 'wheel-r', part: 'realLimousineWheelRear', x: 650, y: 240, z: 4 }
 		]
 	},
 	{
