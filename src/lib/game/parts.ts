@@ -612,7 +612,6 @@ export type PartId =
 	| 'realMonsterTruckWindscreen'
 	| 'realMonsterTruckFrontBumper'
 	| 'realMonsterTruckRearBumper'
-	| 'realMonsterTruckFrontLights'
 	| 'realMonsterTruckRollBar'
 	| 'realMonsterTruckWheelFront'
 	| 'realMonsterTruckWheelRear'
@@ -5678,14 +5677,6 @@ export const PARTS: Record<PartId, PartShape> = {
 		'M660,156 L690,156 L690,192 L660,192 Z',
 		{ x: 660, y: 156, w: 30, h: 36 }
 	),
-	realMonsterTruckFrontLights: realPart(
-		'realMonsterTruckFrontLights',
-		'lamp',
-		'detail',
-		'monster-truck',
-		'M58,140 L92,140 L92,190 L58,190 Z',
-		{ x: 58, y: 140, w: 34, h: 50 }
-	),
 	realMonsterTruckRollBar: realPart(
 		'realMonsterTruckRollBar',
 		'trim',
@@ -7546,7 +7537,6 @@ export const PART_NAMES: Record<PartId, string> = {
 	realMonsterTruckWindscreen: 'Windscreen',
 	realMonsterTruckFrontBumper: 'Front bumper',
 	realMonsterTruckRearBumper: 'Rear bumper',
-	realMonsterTruckFrontLights: 'Front lights',
 	realMonsterTruckRollBar: 'Roll bar',
 	realMonsterTruckWheelFront: 'Front wheel',
 	realMonsterTruckWheelRear: 'Rear wheel',
