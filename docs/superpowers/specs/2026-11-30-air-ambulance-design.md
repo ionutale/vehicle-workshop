@@ -80,6 +80,9 @@ The vehicle gains `flight?: boolean` (default false), written by the converter f
 `audio.rotor()` replaces `audio.engine()` when the vehicle flies: a low two-beat thrum instead
 of the engine ramp.
 
+Reduced motion removes the new movement, not the reward: the helicopter exits and arrives at
+ground level, the airlift hover is static (no sway), and the winch still plays.
+
 ## The airlift staging
 
 The other jobs are left/right vignettes: the vehicle at 27% of the world, the prop at 78%. A
