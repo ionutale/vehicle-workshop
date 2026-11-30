@@ -1,7 +1,8 @@
 /**
  * The garage viewer state machine. Pure: every event returns a new state, and the only clock is
- * the `now` each event carries. Returns the same state reference when nothing changes, so the
- * page can use an exact dirty check.
+ * the `now` each event carries. Returns the same state reference when nothing changes. The page
+ * cannot dirty-check by identity, though: `$state` wraps the value in a proxy, so the same
+ * underlying state can surface as a different reference. It compares `phase` instead.
  */
 
 export type ViewerPhase = 'arriving' | 'waiting' | 'acting';
@@ -50,7 +51,9 @@ export function stepViewer(
 		// A tap only counts while the vehicle waits for one; reduced motion never auto-fires,
 		// so the tap is the only way forward there. `phaseStartedAt` stays at the waiting
 		// phase's start, so `jobStartedAt - phaseStartedAt` is the time the vehicle waited:
-		// below `waitMs` for a person's tap, at or above it for the automatic fire.
+		// usually below `waitMs` for a person's tap, though a tap that lands after the wait but
+		// before the next tick can be at or above it; always at or above it for the automatic
+		// fire.
 		if (state.phase !== 'waiting') return state;
 		return {
 			...state,

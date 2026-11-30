@@ -46,9 +46,9 @@
   - `stepViewer(state: ViewerState, event: ViewerEvent, timeScale: number, reduced: boolean): ViewerState`
 
 **Transition rules** (the tests pin every one):
-- `tap` while `waiting` → `acting`, `phaseStartedAt = now`, `jobStartedAt = now`, `autoFired = true`. Any other phase → the same state reference.
+- `tap` while `waiting` → `acting`, `jobStartedAt = now`, `autoFired = true`, `phaseStartedAt` unchanged. Any other phase → the same state reference.
 - `tick` while `arriving` and `now - phaseStartedAt >= arriveMs` → `waiting`, `phaseStartedAt = now`.
-- `tick` while `waiting` and `!reduced && !autoFired && now - phaseStartedAt >= waitMs` → `acting`, `phaseStartedAt = now`, `jobStartedAt = now`, `autoFired = true`.
+- `tick` while `waiting` and `!reduced && !autoFired && now - phaseStartedAt >= waitMs` → `acting`, `jobStartedAt = now`, `autoFired = true`, `phaseStartedAt` unchanged.
 - `tick` while `acting` and `now - jobStartedAt >= (reduced ? workMs * 0.5 : workMs)` → `waiting`, `phaseStartedAt = now`, `jobStartedAt = null`.
 - Anything else returns the same state reference (so the page's dirty check is exact).
 

@@ -79,7 +79,7 @@ inside the viewer and puts the reward first.
 
 ## Test hooks and tests
 
-- `__vw.viewer()` returns `{ vehicleId, phase, jobStartedAt, autos }`.
+- `__vw.viewer()` returns `{ vehicleId, phase, phaseStartedAt, jobStartedAt, autoFired }`.
 - `__vw.garageOpen(id)` opens the viewer directly; `__vw.viewerTap()` fires the job.
 - Unit tests pin every transition, the single auto-fire, taps ignored while acting, and the
   reduced-motion path.

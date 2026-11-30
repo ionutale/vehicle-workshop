@@ -247,6 +247,9 @@
 		// The garage viewer runs its own clock; the assembly below stays exactly where it was
 		// until `exitViewer` hands the menu (and a later Resume) back to the game's vehicle.
 		openGarage = (id) => {
+			// This runs inside a real tap handler, which is the only place a cold-load
+			// AudioContext may be resumed: the garage is reachable before the first Play.
+			audio.unlock();
 			const viewed = getVehicle(id);
 			viewerState = createViewer(id, nowMs(), reduced);
 			screen = 'garage';
@@ -478,6 +481,9 @@
 		const fireViewer = (now: number) => {
 			// Compare the phase, never object identity: `viewerState` is a $state proxy.
 			if (!viewerState || viewerState.phase !== 'waiting') return;
+			// Safety net: a tap here is a gesture too, so the context is resumed before the job
+			// sound is scheduled into it.
+			audio.unlock();
 			viewerState = stepViewer(viewerState, { type: 'tap', now }, timeScale, reduced);
 			audio.job(jobOf(getVehicle(viewerState.vehicleId)));
 			needsPaint = true;

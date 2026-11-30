@@ -22,12 +22,20 @@ test('a finished vehicle parks on the menu and opens in the garage viewer', asyn
 	const opening = await page.evaluate(() => (window as any).__vw.viewer());
 	expect(['arriving', 'waiting']).toContain(opening.phase);
 
-	// The game must be frozen behind the viewer.
-	const before = await page.evaluate(() => (window as any).__vw.state());
+	// The game must be frozen behind the viewer while the viewer's own loop keeps painting:
+	// the frames count is what tells "frozen" apart from a dead loop.
+	const before = await page.evaluate(() => ({
+		state: (window as any).__vw.state(),
+		frames: (window as any).__vw.frames()
+	}));
 	await page.waitForTimeout(600);
-	const after = await page.evaluate(() => (window as any).__vw.state());
-	expect(after.phase).toBe(before.phase);
-	expect(after.placed).toEqual(before.placed);
+	const after = await page.evaluate(() => ({
+		state: (window as any).__vw.state(),
+		frames: (window as any).__vw.frames()
+	}));
+	expect(after.state.phase).toBe(before.state.phase);
+	expect(after.state.placed).toEqual(before.state.placed);
+	expect(after.frames).toBeGreaterThan(before.frames);
 
 	await page.getByTestId('viewer-back').click();
 	await expect(page.getByTestId('garage')).toBeVisible();
@@ -39,6 +47,43 @@ test('a finished vehicle parks on the menu and opens in the garage viewer', asyn
 	await page.reload();
 	await expect(page.getByTestId('garage').locator('button[data-vehicle="car"]')).toBeVisible();
 	expect(await page.evaluate(() => window.localStorage.getItem('vw:garage'))).toContain('car');
+});
+
+test('leaving the viewer restores the game vehicle and its layout', async ({ page }) => {
+	await page.setViewportSize({ width: 390, height: 844 });
+	await page.goto('/?test=1&vehicle=car');
+	await start(page);
+
+	// Seed the garage so the menu has a row to come back to, then reload so the game is a fresh,
+	// un-built assembly that cannot hand itself off to another vehicle mid-test.
+	await page.evaluate(() => (window as any).__vw.complete());
+	await page.reload();
+	await start(page);
+
+	// Snapshot the game's slot projections and open a *different* vehicle's viewer in the same
+	// page task: a leaked layout would move the slots, so equal slots prove the restore.
+	const before = await page.evaluate(() => {
+		const vw = (window as any).__vw;
+		const slots = vw.rects().slots;
+		const vehicle = vw.state().vehicleId;
+		vw.garageOpen('fire-engine');
+		return { slots, vehicle };
+	});
+	expect(before.vehicle).toBe('car');
+
+	await expect(page.getByTestId('viewer')).toBeVisible();
+	const viewed = await page.evaluate(() => (window as any).__vw.viewer());
+	expect(viewed.vehicleId).toBe('fire-engine');
+
+	await page.getByTestId('viewer-back').click();
+	await expect(page.getByTestId('garage')).toBeVisible();
+
+	const after = await page.evaluate(() => ({
+		slots: (window as any).__vw.rects().slots,
+		vehicle: (window as any).__vw.state().vehicleId
+	}));
+	expect(after.vehicle).toBe(before.vehicle);
+	expect(after.slots).toEqual(before.slots);
 });
 
 test('the viewer keeps its size when the window resizes', async ({ page }) => {
@@ -68,34 +113,41 @@ test('a tap in the viewer does not fire the game job behind it', async ({ page }
 	await page.goto('/?test=1&vehicle=car');
 	await start(page);
 
-	await page.evaluate(() => (window as any).__vw.complete());
-	await page.waitForFunction(
-		() => {
-			const state = (window as any).__vw.state();
-			return state.phase === 'working' && state.jobStartedAt === null;
-		},
-		null,
-		{ polling: 20 }
+	// Open the viewer in the same page task that spots the game's waiting job. Two menu clicks
+	// after the game enters its 520 ms wait let the game tick fire the job under load.
+	const behind = await page.evaluate(
+		() =>
+			new Promise<{ phase: string; jobStartedAt: number | null; jobs: number }>((resolve) => {
+				const vw = (window as any).__vw;
+				vw.complete();
+				const step = () => {
+					const state = vw.state();
+					if (state.phase !== 'working' || state.jobStartedAt !== null) {
+						requestAnimationFrame(step);
+						return;
+					}
+					const jobs = vw.jobs();
+					vw.garageOpen('car');
+					resolve({ phase: state.phase, jobStartedAt: state.jobStartedAt, jobs });
+				};
+				requestAnimationFrame(step);
+			})
 	);
-	const jobs = await page.evaluate(() => (window as any).__vw.jobs());
+	expect(behind.phase).toBe('working');
+	expect(behind.jobStartedAt).toBeNull();
 
-	await page.getByRole('button', { name: 'Menu' }).click();
-	await page.getByTestId('garage').locator('button[data-vehicle="car"]').click();
 	await expect(page.getByTestId('viewer')).toBeVisible();
-
-	// The hidden game must still be waiting on its own job.
-	const waiting = await page.evaluate(() => (window as any).__vw.state());
-	expect(waiting.phase).toBe('working');
-	expect(waiting.jobStartedAt).toBeNull();
 
 	const box = await page.getByTestId('stage').boundingBox();
 	await page.mouse.click(box!.x + box!.width / 2, box!.y + box!.height / 2);
 	await page.waitForTimeout(200);
 
-	const behind = await page.evaluate(() => {
-		const vw = (window as any).__vw;
-		return { jobStartedAt: vw.state().jobStartedAt, jobs: vw.jobs() };
+	// The hidden game must still be waiting on its own job.
+	const hidden = await page.evaluate(() => {
+		const state = (window as any).__vw.state();
+		return { phase: state.phase, jobStartedAt: state.jobStartedAt, jobs: (window as any).__vw.jobs() };
 	});
-	expect(behind.jobStartedAt).toBeNull();
-	expect(behind.jobs).toBe(jobs);
+	expect(hidden.phase).toBe('working');
+	expect(hidden.jobStartedAt).toBeNull();
+	expect(hidden.jobs).toBe(behind.jobs);
 });
