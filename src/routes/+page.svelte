@@ -48,7 +48,7 @@
 	import { driveDistance, motionAt, roadScroll, shouldPaint } from '#lib/render/motion';
 	import { createConfetti, createDust } from '#lib/render/particles';
 	import { drawFarLayer, drawRoad, sceneForBuild, type SceneId } from '#lib/render/scene';
-	import { townBlocks, townFlags } from '#lib/render/town';
+	import { TOWN_RISE_MS, isMilestone, townBlocks, townFlags, townLayout } from '#lib/render/town';
 	import { drawShelf, pieceBoxes, trayPieces, type TrayPiece } from '#lib/render/tray';
 	import {
 		drawChassisGhosts,
@@ -142,6 +142,13 @@
 		let stallNoted = false;
 		let jobs = 0;
 		let realigns = 0;
+		/** The newest building's rise: a milestone moment that outlives the drop. */
+		let townRise: { startedAt: number; index: number } | null = null;
+		/** The rise view for this instant, or undefined once it has finished. */
+		const townRiseNow = (now: number) =>
+			townRise && now - townRise.startedAt < TOWN_RISE_MS
+				? { index: townRise.index, progress: (now - townRise.startedAt) / TOWN_RISE_MS }
+				: undefined;
 
 		const dust = createDust();
 		const confetti = createConfetti();
@@ -462,6 +469,22 @@
 			completedVehicleId = baseVehicle.id;
 			prefs.builds += 1;
 			recordBuildCount(prefs.builds);
+			if (isMilestone(prefs.builds)) {
+				const blocks = townBlocks(prefs.builds);
+				const grew = blocks > townBlocks(prefs.builds - 1);
+				scene = 'town';
+				if (grew && !reduced) {
+					const newest = townLayout(blocks, layout.worldWidth, layout.roadY)[blocks - 1];
+					confetti.spawn(
+						newest.x + newest.w / 2,
+						layout.roadY - 18,
+						['#FFD166', '#FFFFFF', vehicle.palette.trim],
+						26
+					);
+					townRise = { startedAt: nowMs(), index: blocks - 1 };
+				}
+				audio.milestone();
+			}
 			audio.complete();
 			celebrate();
 			recordBuild(baseVehicle.id);
@@ -499,6 +522,7 @@
 			completedVehicleId = null;
 			stallNoted = false;
 			movingPart = null;
+			townRise = null;
 			scene = sceneForBuild(prefs.builds);
 			const next = nextVehicleId(baseVehicle.id, previousVehicleId);
 			previousVehicleId = baseVehicle.id;
@@ -530,6 +554,7 @@
 			const scroll = reduced ? 0 : driveOffset * 0.35;
 			const frozen = reduced || params.get('motion') === 'off';
 			const frame = frozen ? undefined : motionAt(now, layout.worldWidth, layout.roadY);
+			const rise = scene === 'town' ? townRiseNow(now) : undefined;
 			drawFarLayer(
 				ctx,
 				layout,
@@ -537,7 +562,7 @@
 				scene,
 				frame,
 				scene === 'town'
-					? { blocks: townBlocks(prefs.builds), flags: townFlags(prefs.builds) }
+					? { blocks: townBlocks(prefs.builds), flags: townFlags(prefs.builds), rise }
 					: undefined
 			);
 			drawRoad(ctx, layout, driving ? roadScroll(driveOffset, reduced) : 0);
@@ -995,6 +1020,13 @@
 				viewer: () => viewerState && { ...viewerState },
 				viewerTap: () => fireViewer(nowMs()),
 				builds: () => prefs.builds,
+				town: () => ({
+					builds: prefs.builds,
+					blocks: townBlocks(prefs.builds),
+					flags: townFlags(prefs.builds),
+					milestone: isMilestone(prefs.builds),
+					rising: townRiseNow(nowMs()) !== undefined
+				}),
 				jobs: () => jobs,
 				realigns: () => realigns,
 				scene: () => scene,

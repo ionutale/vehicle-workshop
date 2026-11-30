@@ -13,6 +13,10 @@ export const TONES = {
 	completeA: 523,
 	completeB: 659,
 	completeC: 784,
+	milestoneA: 523,
+	milestoneB: 659,
+	milestoneC: 784,
+	milestoneD: 1047,
 	engineFrom: 80,
 	engineTo: 140
 };
@@ -170,6 +174,7 @@ export interface AudioBus {
 	pick(): void;
 	snap(): void;
 	complete(): void;
+	milestone(): void;
 	engine(): void;
 	voice(family: VehicleFamily): void;
 	job(job: JobKind): void;
@@ -322,6 +327,17 @@ export function createAudioBus(context?: AudioContext): AudioBus {
 					const current = ready();
 					if (current) tone(current, frequency, 0.24, 'triangle');
 				}, index * 95);
+			});
+		},
+		milestone() {
+			const ctx = ready();
+			if (!ctx) return;
+			const notes = [TONES.milestoneA, TONES.milestoneB, TONES.milestoneC, TONES.milestoneD];
+			notes.forEach((frequency, index) => {
+				later(() => {
+					const current = ready();
+					if (current) tone(current, frequency, 0.3, 'triangle');
+				}, index * 90);
 			});
 		},
 		engine() {

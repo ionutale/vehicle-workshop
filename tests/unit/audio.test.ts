@@ -34,6 +34,15 @@ describe('audio', () => {
 		expect(TONES.completeB).toBeGreaterThan(TONES.completeA);
 	});
 
+	it('plays a rising fanfare for a milestone', () => {
+		expect(TONES.milestoneB).toBeGreaterThan(TONES.milestoneA);
+		expect(TONES.milestoneC).toBeGreaterThan(TONES.milestoneB);
+		expect(TONES.milestoneD).toBeGreaterThan(TONES.milestoneC);
+		const { ctx } = fakeContext();
+		const bus = createAudioBus(ctx);
+		expect(() => bus.milestone()).not.toThrow();
+	});
+
 	it('ramps the engine upward', () => {
 		expect(TONES.engineTo).toBeGreaterThan(TONES.engineFrom);
 	});
