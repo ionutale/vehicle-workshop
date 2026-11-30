@@ -1,7 +1,7 @@
 # Town Milestones — design
 
 **Date:** 2026-11-30
-**Status:** approved
+**Status:** done (2026-11-30)
 
 ## Intent
 
@@ -67,6 +67,29 @@ persists. At a milestone the town takes over the screen so the child sees the ne
   reports `{ builds: 5, blocks: 5, milestone: true }`, and the count survives a reload. A
   non-milestone build does not switch the scene. Reduced motion reaches the town without a rise.
 - Test hook: `__vw.town()` returns `{ builds, blocks, milestone, rising }`.
+
+## As built
+
+- `prefs.builds` is a JSON number in `vw:builds`, sanitised on read and write to a non-negative
+  integer. The scene rotation follows it at load and at every hand-off.
+- The town draws `4 + min(8, floor(builds / 5))` buildings from `townLayout`, deterministic and
+  shared by the page's confetti position and the renderer. At twelve buildings the skyline is full.
+- A milestone (`builds > 0 && builds % 5 === 0`) switches the scene to `town` at completion,
+  plays a four-note fanfare, spawns a second burst at the new building's base and starts a 700 ms
+  rise clipped to the part above the road. The town holds through the ready, drive and job phases
+  and the rotation returns at the next arrival.
+- Past the skyline's capacity the milestone keeps the fanfare and puts a pennant on a roof
+  instead: `townFlags = min(12, max(0, floor(builds / 5) - 8))`, so the first flag appears at the
+  45th build, where the milestone takeover makes the town visible even though the rotation would
+  show countryside.
+- Reduced motion still switches to the town and plays the fanfare, with the building at full
+  height and no second burst or rise.
+- The garage viewer draws the grown town with no rise.
+- The `rising` flag in `__vw.town()` reports "the rise is animating now", not "a rise started", so
+  it matches the drawn frame.
+
+Known edge, deferred: opening the garage during the milestone beat recomputes the scene from the
+rotation, so resuming does not hold the town for the rest of that beat.
 
 ## Left to the builder
 
