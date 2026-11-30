@@ -268,7 +268,8 @@
 			screen = 'garage';
 			measure(viewed);
 			audio.voice(familyOf(viewed));
-			audio.engine();
+			if (viewed.flight) audio.rotor();
+			else audio.engine();
 			lastInteraction = nowMs();
 			needsPaint = true;
 		};
