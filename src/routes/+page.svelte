@@ -263,6 +263,9 @@
 			screen = 'menu';
 			// Restore the game's own vehicle, so a later Resume is not sized for the viewed one.
 			measure(vehicle);
+			// A resize while the viewer was open could not re-anchor the frozen assembly; the game
+			// is in charge again, so put its parts back on the viewport it will actually be drawn on.
+			realign(null);
 			needsPaint = true;
 		};
 
@@ -851,6 +854,13 @@
 		document.addEventListener('visibilitychange', onVisibility);
 
 		const onResize = () => {
+			// The viewer is sized for the vehicle it shows, and the assembly behind it is frozen:
+			// re-measure the viewed vehicle and leave the game state alone.
+			if (screen === 'garage' && viewerState) {
+				measure(getVehicle(viewerState.vehicleId));
+				needsPaint = true;
+				return;
+			}
 			measure(vehicle);
 			realign(lastClient ? worldAt(lastClient, layout) : null);
 		};

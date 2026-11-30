@@ -40,3 +40,25 @@ test('a finished vehicle parks on the menu and opens in the garage viewer', asyn
 	await expect(page.getByTestId('garage').locator('button[data-vehicle="car"]')).toBeVisible();
 	expect(await page.evaluate(() => window.localStorage.getItem('vw:garage'))).toContain('car');
 });
+
+test('the viewer keeps its size when the window resizes', async ({ page }) => {
+	await page.setViewportSize({ width: 390, height: 844 });
+	await page.goto('/?test=1&vehicle=car');
+	await start(page);
+
+	await page.evaluate(() => (window as any).__vw.complete());
+	await expect(page.getByTestId('stage')).toHaveAttribute('data-phase', 'ready');
+	await page.getByRole('button', { name: 'Menu' }).click();
+	await page.getByTestId('garage').locator('button[data-vehicle="car"]').click();
+	await expect(page.getByTestId('viewer')).toBeVisible();
+
+	// A resize while the viewer is open must not realign (or otherwise touch) the frozen game.
+	const realigns = await page.evaluate(() => (window as any).__vw.realigns());
+	await page.setViewportSize({ width: 320, height: 700 });
+	await page.waitForTimeout(300);
+
+	expect(await page.evaluate(() => (window as any).__vw.realigns())).toBe(realigns);
+	await expect(page.getByTestId('viewer')).toBeVisible();
+	const viewed = await page.evaluate(() => (window as any).__vw.viewer());
+	expect(viewed.vehicleId).toBe('car');
+});
