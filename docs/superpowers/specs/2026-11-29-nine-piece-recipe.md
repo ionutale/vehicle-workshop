@@ -35,6 +35,9 @@ A kit piece is replaced, not skipped, when the vehicle has no such feature:
 - **Three rolling parts** (steam roller): level 0 takes the two largest.
 - **Boxy thin features** (race-car splitter, diffuser) are widened into a body-height
   slab so the piece stays draggable; a piece thinner than ~24 px is not allowed.
+- **Air ambulance** (the one flying vehicle): front and rear skids replace the wheels, the
+  main rotor is the special, the canopy replaces the windscreen, the belly winch replaces the
+  front bumper, the tail rotor the rear bumper, and the searchlight the front lights.
 
 ## The special, per vehicle
 
@@ -45,6 +48,7 @@ A kit piece is replaced, not skipped, when the vehicle has no such feature:
 | Limousine | Middle windows |
 | Race car | Rear wing |
 | Milk float | Milk crates |
+| Air ambulance | Main rotor (skids replace the wheels) |
 | Quad bike | Cargo rack |
 | Van | Van plate |
 | Camper | Awning |

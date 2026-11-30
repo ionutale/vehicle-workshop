@@ -8,6 +8,8 @@ The garage remembers the last nine builds. Tap a parked vehicle and it drives in
 
 The town remembers more: every fifth build raises a new building in the backdrop, and the total survives closing the tab.
 
+The fleet flies once: the air ambulance lifts off instead of driving away, and winches a stretcher up from the road.
+
 It opens on a menu with one big **Play** button and a **Settings** screen: four sliders for music, master, sound effects and voices, saved as you drag. A synthesised music loop plays under the game and stops when the tab is hidden. The gear in the bottom-left corner brings the menu back; the speaker in the shelf toggles mute.
 
 ## Run it

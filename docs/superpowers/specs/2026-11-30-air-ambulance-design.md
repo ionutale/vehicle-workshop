@@ -1,7 +1,7 @@
 # Air Ambulance — design
 
 **Date:** 2026-11-30
-**Status:** approved
+**Status:** done (2026-12-01)
 
 ## Intent
 
@@ -124,6 +124,22 @@ and a winch whine.
   next vehicle arrives.
 - Visual: the review sheet at levels 0–3 (the four-piece start must read as a helicopter), a
   drive-off screenshot mid-lift, and the airlift mid-winch in portrait and landscape.
+
+## As built
+
+- The vehicle is `air-ambulance`, 760×380 with the ground line at 330; the nine pieces are hull,
+  front skid, rear skid, main rotor (the cue, level 0), canopy, side door (red cross), rescue
+  winch, tail rotor and searchlight. The four-piece start is hull + both skids + the rotor.
+- `flight: true` is emitted by the converter from the spec; `liftFor` rises over the first 35% of
+  the drive and descends over the first 70% of the arrival, at `FLIGHT_HEIGHT = 90`.
+- The airlift is centred at half the world width; the stretcher and the waiting ring sit on the
+  pulley's x, the rope is vertical, and the rope and stretcher draw after the hull.
+- Under reduced motion the winch still plays (the renderer doubles progress to fit the half-length
+  beat) with no sway and no lean.
+- The garage preview plays the rotor and shows the airlift; its slide-in stays grounded.
+- Known, accepted: the drive-away contact shadow keeps its full size while the helicopter climbs,
+  and job sounds are scheduled in real milliseconds, so under the test clock a late note lands
+  after the shortened beat.
 
 ## Left to the builder
 
