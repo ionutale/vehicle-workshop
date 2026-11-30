@@ -1,0 +1,59 @@
+import { describe, expect, it } from 'vitest';
+import { createViewer, stepViewer, viewerTiming } from '#lib/game/viewer';
+
+const tick = (state: ReturnType<typeof createViewer>, now: number, scale = 1, reduced = false) =>
+	stepViewer(state, { type: 'tick', now }, scale, reduced);
+const tap = (state: ReturnType<typeof createViewer>, now: number, scale = 1, reduced = false) =>
+	stepViewer(state, { type: 'tap', now }, scale, reduced);
+
+describe('garage viewer', () => {
+	it('drives in before it parks', () => {
+		const view = createViewer('car', 0, false);
+		expect(view.phase).toBe('arriving');
+		expect(tick(view, 699)).toBe(view);
+		const parked = tick(view, 700);
+		expect(parked.phase).toBe('waiting');
+		expect(parked.phaseStartedAt).toBe(700);
+	});
+
+	it('fires its job by itself exactly once', () => {
+		const waiting = tick(createViewer('car', 0, false), 700);
+		expect(tick(waiting, 3299)).toBe(waiting);
+		const fired = tick(waiting, 3300);
+		expect(fired.phase).toBe('acting');
+		expect(fired.jobStartedAt).toBe(3300);
+		expect(fired.autoFired).toBe(true);
+
+		const rested = tick(fired, 6300);
+		expect(rested.phase).toBe('waiting');
+		expect(rested.jobStartedAt).toBeNull();
+		expect(tick(rested, 16_300)).toBe(rested);
+	});
+
+	it('fires on a tap and ignores taps in every other phase', () => {
+		const arriving = createViewer('car', 0, false);
+		expect(tap(arriving, 300)).toBe(arriving);
+
+		const waiting = tick(arriving, 700);
+		const fired = tap(waiting, 900);
+		expect(fired.phase).toBe('acting');
+		expect(fired.jobStartedAt).toBe(900);
+		expect(tap(fired, 1200)).toBe(fired);
+	});
+
+	it('waits for a tap under reduced motion', () => {
+		const view = createViewer('car', 0, true);
+		expect(view.phase).toBe('waiting');
+		expect(tick(view, 10_000, 1, true)).toBe(view);
+
+		const fired = tap(view, 100, 1, true);
+		expect(fired.phase).toBe('acting');
+		expect(tick(fired, 1599, 1, true).phase).toBe('acting');
+		expect(tick(fired, 1600, 1, true).phase).toBe('waiting');
+	});
+
+	it('scales with the test clock', () => {
+		expect(viewerTiming(1)).toEqual({ arriveMs: 700, waitMs: 2600, workMs: 3000 });
+		expect(viewerTiming(0.2)).toEqual({ arriveMs: 140, waitMs: 520, workMs: 600 });
+	});
+});
