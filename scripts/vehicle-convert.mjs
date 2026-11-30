@@ -127,12 +127,18 @@ if (!parts.includes(`| '${firstId}'`)) {
 if (upsert) {
 	const missing = spec.parts.filter((part) => !parts.includes(`\t${part.id}: realPart(`));
 	if (missing.length > 0) {
-		parts = replaceOnce(
-			parts,
-			/(\t\| '[^']+');\n\nexport type Role/,
-			(match, last) => `${last}\n${missing.map((part) => `\t| '${part.id}'`).join('\n')};\n\nexport type Role`,
-			'PartId union'
-		);
+		// `missing` is keyed on PARTS, so it still lists a piece whose id the pre-check above
+		// just added to the union. Only add union members that are genuinely absent, or a new
+		// vehicle's ids land in the union twice.
+		const missingIds = missing.filter((part) => !parts.includes(`\t| '${part.id}'`));
+		if (missingIds.length > 0) {
+			parts = replaceOnce(
+				parts,
+				/(\t\| '[^']+');\n\nexport type Role/,
+				(match, last) => `${last}\n${missingIds.map((part) => `\t| '${part.id}'`).join('\n')};\n\nexport type Role`,
+				'PartId union'
+			);
+		}
 		parts = insertObjectEntries(
 			parts,
 			'\n};\n\n/** Child-facing names',

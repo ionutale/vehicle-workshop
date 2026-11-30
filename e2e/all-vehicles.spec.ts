@@ -87,7 +87,8 @@ const IDS = [
 	'ice-cream-truck',
 	'milk-float',
 	'steam-roller',
-	'quad-bike'
+	'quad-bike',
+	'air-ambulance'
 ];
 
 test('every vehicle completes and hands off in portrait', async ({ page }) => {
