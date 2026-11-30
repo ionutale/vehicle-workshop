@@ -52,7 +52,7 @@ The uniform kit is preserved by substitution, recorded in the recipe doc:
 | 4 | **Special ★** | **Main rotor** | 0 |
 | 5 | Windscreen | Canopy | 1 |
 | 6 | Door | Side door (red cross) | 1 |
-| 7 | Front bumper | Rescue winch | 2 |
+| 7 | Front bumper | Rescue winch (belly-mounted) | 2 |
 | 8 | Rear bumper | Tail rotor | 2 |
 | 9 | Front lights | Searchlight | 3 |
 
@@ -80,20 +80,36 @@ The vehicle gains `flight?: boolean` (default false), written by the converter f
 `audio.rotor()` replaces `audio.engine()` when the vehicle flies: a low two-beat thrum instead
 of the engine ramp.
 
+## The airlift staging
+
+The other jobs are left/right vignettes: the vehicle at 27% of the world, the prop at 78%. A
+vertical winch has no horizontal span, so the airlift gets its own centred composition:
+
+- The helicopter hovers at the world's centre line, and the stretcher sits on the road directly
+  beneath the winch pulley, so the rope falls straight.
+- The winch is a belly arm: the `front bumper` kit slot is a selection role, not a position.
+- The rope and the stretcher draw **after** the vehicle, in front of the hull; otherwise the hull
+  covers the stretcher at the moment it reaches the belly.
+- The invite ring pulses around the stretcher, which is what the child is picking up.
+
+The shared job stage keeps its 27/78 geometry for every other kind; the airlift overrides the
+centre inside `drawJob` and gets its own bounds assertion, rather than changing `jobStage` for
+all callers.
+
 ## The airlift job
 
 `JobKind` gains `airlift`; `jobOf` maps `air-ambulance` to it; `JOB_SOUNDS` gains a rotor thrum
 and a winch whine.
 
-- **Waiting:** the helicopter hovers above the road at the job's centre; a stretcher rests on the
-  road directly beneath it; the invite ring pulses around the stretcher (the ring belongs on the
-  thing to be picked up, as with the fused props).
+- **Waiting:** the helicopter hovers above the road at the world's centre; a stretcher rests on
+  the road directly beneath it; the invite ring pulses around the stretcher.
 - **Acting:** the winch line lowers to the stretcher, hooks, and draws it up to the belly; the
   helicopter does not lean.
 - **The prop** is a rounded stretcher with two straps and a small red cross, drawn in the same
-  outline language as the other props.
-- **Bounds:** the helicopter and stretcher stay inside the portrait and landscape job stage; the
-  existing bounds test covers every kind.
+  outline language as the other props, and drawn after the helicopter.
+- **Bounds:** the helicopter and stretcher stay inside the portrait and landscape job stage. The
+  existing every-kind bounds test covers the shared stage; the airlift's 50% composition gets its
+  own assertion because it no longer uses the 27/78 geometry.
 
 ## Testing
 
