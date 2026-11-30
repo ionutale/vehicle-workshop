@@ -4,7 +4,7 @@ import { getVehicle, VEHICLES } from '#lib/game/vehicles';
 import { computeLayout } from '#lib/game/layout';
 import { pieceBoxes } from '#lib/render/tray';
 import { JOB_KINDS, type JobKind } from '#lib/game/jobs';
-import { drawJob, jobLean, jobStage } from '#lib/render/jobs';
+import { drawJob, jobFrame, jobLean, jobStage } from '#lib/render/jobs';
 import { recorder, stubPath } from './canvas-recorder';
 
 const jobs: JobKind[] = [...JOB_KINDS];
@@ -186,6 +186,21 @@ describe('job cutscene', () => {
 		expect(shadowAlpha(0.5)).toBeCloseTo(0.14, 6);
 		// Only the exit fade still runs.
 		expect(shadowAlpha(0.94)).toBeCloseTo(0.07, 6);
+	});
+
+	it('frames the vehicle fully built at the job position', () => {
+		const car = getVehicle('car');
+		const layout = computeLayout(
+			{ width: 390, height: 844 },
+			car,
+			pieceBoxes(car),
+			{ top: 0, right: 0, bottom: 0, left: 0 },
+			34
+		);
+		const frame = jobFrame(car, layout);
+		expect(frame.layout.gameScale).toBe(frame.stage.scale);
+		expect(frame.layout.vehicleAnchor.x).toBe(frame.stage.centreX);
+		expect(frame.state.placed).toEqual(car.slots.map((slot) => slot.id));
 	});
 
 	it('holds the vehicle still with reduced motion', () => {

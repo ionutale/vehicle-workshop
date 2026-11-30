@@ -1,4 +1,4 @@
-import { createAssembly } from '../game/assembly';
+import { createAssembly, type AssemblyState } from '../game/assembly';
 import type { JobKind } from '../game/jobs';
 import type { Layout } from '../game/layout';
 import type { Vehicle } from '../game/vehicles';
@@ -143,6 +143,28 @@ export function jobLean(progress: number): number {
  */
 const FUSED_TO_VEHICLE: ReadonlySet<JobKind> = new Set<JobKind>(['roll', 'beep']);
 
+/**
+ * Everything the job beat needs to draw its vehicle: the cutscene stage, the layout the
+ * vehicle is drawn in, and the assembly state with every part already placed.
+ */
+export function jobFrame(
+	vehicle: Vehicle,
+	layout: Layout
+): { stage: JobStage; layout: Layout; state: AssemblyState } {
+	const stage = jobStage(vehicle, layout);
+	const state = createAssembly(vehicle, stage.scale, 0, 0, 1, stage.origin);
+	return {
+		stage,
+		layout: {
+			...layout,
+			gameScale: stage.scale,
+			vehicleAnchor: { x: stage.centreX, y: layout.roadY },
+			outline: Math.max(1.6, layout.outline)
+		},
+		state: { ...state, placed: vehicle.slots.map((slot) => slot.id) }
+	};
+}
+
 export function drawJob(
 	ctx: CanvasRenderingContext2D,
 	vehicle: Vehicle,
@@ -165,16 +187,9 @@ export function drawJob(
 		: progress > 0.88
 			? (1 - progress) / 0.12
 			: 1;
-	const { scale, centreX, propX, size, ground, right, top, origin } = jobStage(vehicle, layout);
-	const state = createAssembly(vehicle, scale, 0, 0, 1, origin);
-	const placed = { ...state, placed: vehicle.slots.map((slot) => slot.id) };
+	const { stage, layout: jobLayout, state: placed } = jobFrame(vehicle, layout);
+	const { scale, centreX, propX, size, ground, right, top } = stage;
 	const fused = FUSED_TO_VEHICLE.has(job);
-	const jobLayout: Layout = {
-		...layout,
-		gameScale: scale,
-		vehicleAnchor: { x: centreX, y: layout.roadY },
-		outline: Math.max(1.6, layout.outline)
-	};
 
 	ctx.save();
 	ctx.globalAlpha = 0.14 * fade;
