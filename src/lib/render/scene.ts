@@ -160,28 +160,28 @@ function drawTown(
 		for (let i = 0; i < buildings.length; i++) {
 			const building = buildings[i];
 			const x = base + building.x;
-			const roofY = roadY - building.h;
 			// The newest building grows out of the road: the same drawing, clipped to the part
 			// that has risen, so the windows stay put and only the roofline moves.
 			const rise = view.rise?.index === i ? view.rise : undefined;
-			const top = rise ? roadY - riseHeight(building.h, rise.progress) : roofY;
+			const risen = rise ? riseHeight(building.h, rise.progress) : 0;
+			const top = rise ? roadY - risen : building.y;
 
 			if (rise) {
 				ctx.save();
 				ctx.beginPath();
-				ctx.rect(x, top, building.w, roofY - top);
+				ctx.rect(x, top, building.w, risen);
 				ctx.clip();
 			}
 
 			ctx.fillStyle = building.wall;
-			ctx.fillRect(x, roofY, building.w, building.h);
+			ctx.fillRect(x, building.y, building.w, building.h);
 			ctx.fillStyle = 'rgba(58, 39, 27, 0.18)';
-			ctx.fillRect(x, roofY, building.w, 7);
+			ctx.fillRect(x, building.y, building.w, 7);
 
 			ctx.fillStyle = '#FFF4D6';
 			for (let row = 0; row < 4; row++) {
 				for (let col = 0; col < 3; col++) {
-					const windowY = roofY + 18 + row * 22;
+					const windowY = building.y + 18 + row * 22;
 					if (windowY > roadY - 12) continue;
 					ctx.fillRect(x + building.w * (0.14 + col * 0.28), windowY, building.w * 0.16, 10);
 				}
