@@ -144,6 +144,8 @@
 		let realigns = 0;
 		/** The newest building's rise: a milestone moment that outlives the drop. */
 		let townRise: { startedAt: number; index: number } | null = null;
+		/** How many rises have started; monotonic, unlike the drawn `rising` flag. */
+		let townRises = 0;
 		/** The rise view for this instant, or undefined once it has finished. */
 		const townRiseNow = (now: number) =>
 			townRise && now - townRise.startedAt < TOWN_RISE_MS
@@ -264,7 +266,6 @@
 			viewerState = createViewer(id, nowMs(), reduced);
 			screen = 'garage';
 			measure(viewed);
-			scene = sceneForBuild(prefs.builds);
 			audio.voice(familyOf(viewed));
 			audio.engine();
 			lastInteraction = nowMs();
@@ -482,6 +483,7 @@
 						26
 					);
 					townRise = { startedAt: nowMs(), index: blocks - 1 };
+					townRises++;
 				}
 				audio.milestone();
 			}
@@ -1025,7 +1027,8 @@
 					blocks: townBlocks(prefs.builds),
 					flags: townFlags(prefs.builds),
 					milestone: isMilestone(prefs.builds),
-					rising: townRiseNow(nowMs()) !== undefined
+					rising: townRiseNow(nowMs()) !== undefined,
+					rises: townRises
 				}),
 				jobs: () => jobs,
 				realigns: () => realigns,

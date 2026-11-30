@@ -34,9 +34,10 @@ export function drawScene(
 	scrollX = 0,
 	roadScroll = 0,
 	scene: SceneId = 'countryside',
-	frame?: MotionFrame
+	frame?: MotionFrame,
+	town?: TownView
 ): void {
-	drawFarLayer(ctx, layout, scrollX, scene, frame);
+	drawFarLayer(ctx, layout, scrollX, scene, frame, town);
 	drawRoad(ctx, layout, roadScroll);
 }
 

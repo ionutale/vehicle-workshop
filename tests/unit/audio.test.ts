@@ -43,6 +43,19 @@ describe('audio', () => {
 		expect(() => bus.milestone()).not.toThrow();
 	});
 
+	it('keeps the fanfare clear of the completion chime', () => {
+		// completeBuild plays both in the same tick, so a repeated pitch would flam.
+		const fanfare = [
+			TONES.milestoneA,
+			TONES.milestoneB,
+			TONES.milestoneC,
+			TONES.milestoneD
+		];
+		const chime = [TONES.completeA, TONES.completeB, TONES.completeC];
+		expect(new Set(fanfare).size).toBe(fanfare.length);
+		expect(new Set([...fanfare, ...chime]).size).toBe(fanfare.length + chime.length);
+	});
+
 	it('ramps the engine upward', () => {
 		expect(TONES.engineTo).toBeGreaterThan(TONES.engineFrom);
 	});

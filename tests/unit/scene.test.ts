@@ -81,7 +81,9 @@ describe('scene rotation', () => {
 			expect(clip.y + clip.h).toBeCloseTo(layout.roadY);
 		}
 
-		for (const clip of draw(0)) expect(clip.h).toBe(0);
+		const zero = draw(0);
+		expect(zero).toHaveLength(3);
+		for (const clip of zero) expect(clip.h).toBe(0);
 
 		const full = draw(1);
 		expect(full).toHaveLength(3);

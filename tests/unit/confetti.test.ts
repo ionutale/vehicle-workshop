@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { createConfetti } from '#lib/render/particles';
+import { CONFETTI_CAP, createConfetti } from '#lib/render/particles';
 
 describe('confetti', () => {
 	it('spawns a burst and reports how many pieces are still flying', () => {
@@ -21,5 +21,16 @@ describe('confetti', () => {
 		field.spawn(0, 0, ['#FFFFFF'], 8);
 		field.step(5_000);
 		expect(field.live()).toBe(0);
+	});
+
+	it('holds a whole milestone celebration without recycling a live piece', () => {
+		// A milestone is the 44-piece cheer plus the 26-piece burst at the new building.
+		const milestoneSpawn = 44 + 26;
+		expect(CONFETTI_CAP).toBeGreaterThanOrEqual(milestoneSpawn);
+
+		const field = createConfetti();
+		field.spawn(100, 100, ['#FFD166'], 44);
+		field.spawn(200, 400, ['#FFFFFF'], 26);
+		expect(field.live()).toBe(milestoneSpawn);
 	});
 });

@@ -94,7 +94,8 @@ export interface ConfettiField {
 	live(): number;
 }
 
-const CONFETTI_CAP = 56;
+/** One milestone's two bursts (44 + 26) must fit at once, so nothing recycles a live piece. */
+export const CONFETTI_CAP = 80;
 
 export function createConfetti(): ConfettiField {
 	const pool: ConfettiPiece[] = [];

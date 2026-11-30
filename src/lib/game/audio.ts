@@ -13,10 +13,10 @@ export const TONES = {
 	completeA: 523,
 	completeB: 659,
 	completeC: 784,
-	milestoneA: 523,
-	milestoneB: 659,
-	milestoneC: 784,
-	milestoneD: 1047,
+	milestoneA: 587,
+	milestoneB: 740,
+	milestoneC: 880,
+	milestoneD: 1175,
 	engineFrom: 80,
 	engineTo: 140
 };
