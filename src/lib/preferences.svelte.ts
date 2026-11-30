@@ -25,7 +25,8 @@ const KEYS = {
 	sfx: 'vw:sfx',
 	voices: 'vw:voices',
 	garage: 'vw:garage',
-	difficulty: 'vw:difficulty'
+	difficulty: 'vw:difficulty',
+	builds: 'vw:builds'
 };
 
 export const GARAGE_LIMIT = 9;
@@ -70,6 +71,25 @@ function writeLevel(key: string, value: number): void {
 	}
 }
 
+/** A running total: whole, never negative. */
+function cleanCount(value: number): number {
+	return Number.isFinite(value) ? Math.max(0, Math.floor(value)) : 0;
+}
+
+function readCount(key: string, fallback: number): number {
+	return cleanCount(
+		readJson<number>(
+			key,
+			fallback,
+			(entry): entry is number => typeof entry === 'number' && Number.isFinite(entry)
+		)
+	);
+}
+
+function writeCount(key: string, value: number): void {
+	writeJson(key, cleanCount(value));
+}
+
 /** The entire persisted state of the game. */
 export const prefs = $state({
 	muted: false,
@@ -79,7 +99,8 @@ export const prefs = $state({
 	sfx: 1,
 	voices: 1,
 	garage: [] as string[],
-	difficulty: initialDifficulty()
+	difficulty: initialDifficulty(),
+	builds: 0
 });
 
 export function hydratePrefs(): void {
@@ -100,6 +121,13 @@ export function hydratePrefs(): void {
 	prefs.difficulty = cleanDifficulty(
 		readJson<DifficultyState>(KEYS.difficulty, initialDifficulty(), isDifficulty)
 	);
+	prefs.builds = readCount(KEYS.builds, 0);
+}
+
+/** Every finished build counts, including repeating the same vehicle. */
+export function recordBuildCount(count: number): void {
+	prefs.builds = cleanCount(count);
+	writeCount(KEYS.builds, prefs.builds);
 }
 
 /** Park a finished vehicle at the end of the shelf; replaying it moves it to the front. */

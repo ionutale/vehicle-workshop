@@ -40,6 +40,7 @@
 		noteBuildStall,
 		prefs,
 		recordBuild,
+		recordBuildCount,
 		setMuted
 	} from '#lib/preferences.svelte';
 	import { devicePixelRatioFor, prepareCanvas } from '#lib/render/draw';
@@ -132,13 +133,12 @@
 			typeof window.matchMedia === 'function' &&
 			window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-		let scene: SceneId = sceneForBuild(0);
+		let scene: SceneId = sceneForBuild(prefs.builds);
 		let needsPaint = true;
 		let frames = 0;
 		/** Guards the reward so a delayed frame cannot lose or repeat it. */
 		let completedVehicleId: string | null = null;
 		let stallNoted = false;
-		let builds = 0;
 		let jobs = 0;
 		let realigns = 0;
 
@@ -148,6 +148,8 @@
 		const music = createMusic(audio.context(), audio.musicInput() ?? undefined);
 		music.setVolume(1);
 		hydratePrefs();
+		// The backdrop follows the persisted total, so the rotation continues across sessions.
+		scene = sceneForBuild(prefs.builds);
 
 		const requestedLevel = params.get('level');
 		if (requestedLevel !== null) {
@@ -254,7 +256,7 @@
 			viewerState = createViewer(id, nowMs(), reduced);
 			screen = 'garage';
 			measure(viewed);
-			scene = sceneForBuild(builds);
+			scene = sceneForBuild(prefs.builds);
 			audio.voice(familyOf(viewed));
 			audio.engine();
 			lastInteraction = nowMs();
@@ -457,7 +459,8 @@
 		const completeBuild = () => {
 			if (completedVehicleId === baseVehicle.id) return;
 			completedVehicleId = baseVehicle.id;
-			builds++;
+			prefs.builds += 1;
+			recordBuildCount(prefs.builds);
 			audio.complete();
 			celebrate();
 			recordBuild(baseVehicle.id);
@@ -495,7 +498,7 @@
 			completedVehicleId = null;
 			stallNoted = false;
 			movingPart = null;
-			scene = sceneForBuild(builds);
+			scene = sceneForBuild(prefs.builds);
 			const next = nextVehicleId(baseVehicle.id, previousVehicleId);
 			previousVehicleId = baseVehicle.id;
 			baseVehicle = getVehicle(next);
@@ -963,7 +966,7 @@
 				garageOpen: (id: string) => openGarage?.(id),
 				viewer: () => viewerState && { ...viewerState },
 				viewerTap: () => fireViewer(nowMs()),
-				builds: () => builds,
+				builds: () => prefs.builds,
 				jobs: () => jobs,
 				realigns: () => realigns,
 				scene: () => scene,

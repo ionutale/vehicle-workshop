@@ -4,7 +4,8 @@ import {
 	noteBuildFinished,
 	noteBuildStall,
 	prefs,
-	recordBuild
+	recordBuild,
+	recordBuildCount
 } from '#lib/preferences.svelte';
 import { initialDifficulty } from '#lib/game/difficulty';
 
@@ -44,5 +45,20 @@ describe('progress persistence', () => {
 	it('records a stall for an unfinished menu visit', () => {
 		noteBuildStall();
 		expect(prefs.difficulty.stalls).toBe(1);
+	});
+
+	it('remembers the total build count and rejects nonsense', () => {
+		recordBuildCount(7);
+		expect(prefs.builds).toBe(7);
+		expect(JSON.parse(window.localStorage.getItem('vw:builds')!)).toBe(7);
+
+		recordBuildCount(-4);
+		expect(prefs.builds).toBe(0);
+		recordBuildCount(3.9);
+		expect(prefs.builds).toBe(3);
+
+		prefs.builds = 0;
+		hydratePrefs();
+		expect(prefs.builds).toBe(3);
 	});
 });
