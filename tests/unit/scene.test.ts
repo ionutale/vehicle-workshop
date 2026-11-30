@@ -43,4 +43,20 @@ describe('scene rotation', () => {
 		drawFarLayer(harbour.ctx, layout, 0, 'harbour');
 		expect(harbour.calls.filter((call) => call === 'arc').length).toBeGreaterThan(2);
 	});
+
+	it('draws one building per block and a half-height rise', () => {
+		const four = recorder();
+		drawFarLayer(four.ctx, layout, 0, 'town', undefined, { blocks: 4 });
+		const twelve = recorder();
+		drawFarLayer(twelve.ctx, layout, 0, 'town', undefined, { blocks: 12 });
+		const walls = (calls: string[]) => calls.filter((call) => call === 'fillRect').length;
+		expect(walls(twelve.calls)).toBeGreaterThan(walls(four.calls));
+
+		const rise = recorder();
+		drawFarLayer(rise.ctx, layout, 0, 'town', undefined, {
+			blocks: 5,
+			rise: { index: 4, progress: 0.5 }
+		});
+		expect(rise.calls.length).toBeGreaterThan(10);
+	});
 });

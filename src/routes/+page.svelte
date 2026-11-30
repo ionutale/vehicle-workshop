@@ -48,6 +48,7 @@
 	import { driveDistance, motionAt, roadScroll, shouldPaint } from '#lib/render/motion';
 	import { createConfetti, createDust } from '#lib/render/particles';
 	import { drawFarLayer, drawRoad, sceneForBuild, type SceneId } from '#lib/render/scene';
+	import { townBlocks, townFlags } from '#lib/render/town';
 	import { drawShelf, pieceBoxes, trayPieces, type TrayPiece } from '#lib/render/tray';
 	import {
 		drawChassisGhosts,
@@ -529,7 +530,16 @@
 			const scroll = reduced ? 0 : driveOffset * 0.35;
 			const frozen = reduced || params.get('motion') === 'off';
 			const frame = frozen ? undefined : motionAt(now, layout.worldWidth, layout.roadY);
-			drawFarLayer(ctx, layout, scroll, scene, frame);
+			drawFarLayer(
+				ctx,
+				layout,
+				scroll,
+				scene,
+				frame,
+				scene === 'town'
+					? { blocks: townBlocks(prefs.builds), flags: townFlags(prefs.builds) }
+					: undefined
+			);
 			drawRoad(ctx, layout, driving ? roadScroll(driveOffset, reduced) : 0);
 			// 0.6 Hz as specified; /265 ms is one radian at that period.
 			const breathe = reduced ? 0 : 0.5 * Math.sin(now / 265);
@@ -675,7 +685,16 @@
 				const from = -(job.stage.centreX + half);
 				const t = clamp01((now - viewerState.phaseStartedAt) / timings.arriveMs);
 				const offset = from * (1 - easeOutCubic(t));
-				drawFarLayer(ctx, layout, -offset * 0.35, scene, ambient);
+				drawFarLayer(
+					ctx,
+					layout,
+					-offset * 0.35,
+					scene,
+					ambient,
+					scene === 'town'
+						? { blocks: townBlocks(prefs.builds), flags: townFlags(prefs.builds) }
+						: undefined
+				);
 				drawRoad(ctx, layout, 0);
 				drawContactShadow(ctx, viewed, job.layout, offset);
 				drawVehicle(
@@ -693,7 +712,16 @@
 				return;
 			}
 
-			drawFarLayer(ctx, layout, 0, scene, ambient);
+			drawFarLayer(
+				ctx,
+				layout,
+				0,
+				scene,
+				ambient,
+				scene === 'town'
+					? { blocks: townBlocks(prefs.builds), flags: townFlags(prefs.builds) }
+					: undefined
+			);
 			drawRoad(ctx, layout, 0);
 
 			if (viewerState.phase === 'waiting') {

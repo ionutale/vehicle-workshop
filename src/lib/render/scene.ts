@@ -1,7 +1,7 @@
 import type { Layout } from '../game/layout';
 import type { MotionFrame } from './motion';
 import { roundedRect } from './draw';
-import { TOWN_WALLS } from './town';
+import { TOWN_BASE, riseHeight, townLayout, type TownView } from './town';
 
 /**
  * The backdrop: flat paper cut-out, repeating every world width so the drive-off can
@@ -46,7 +46,8 @@ export function drawFarLayer(
 	layout: Layout,
 	scrollX = 0,
 	scene: SceneId = 'countryside',
-	frame?: MotionFrame
+	frame?: MotionFrame,
+	town?: TownView
 ): void {
 	const { worldWidth: w, worldHeight: h, roadY } = layout;
 
@@ -107,7 +108,7 @@ export function drawFarLayer(
 	if (scene === 'countryside') {
 		drawHills(ctx, w, roadY, shift);
 	} else if (scene === 'town') {
-		drawTown(ctx, w, roadY, shift);
+		drawTown(ctx, w, roadY, shift, town ?? { blocks: TOWN_BASE });
 	} else {
 		drawHarbour(ctx, w, roadY, shift);
 	}
@@ -148,31 +149,63 @@ function drawTown(
 	ctx: CanvasRenderingContext2D,
 	w: number,
 	roadY: number,
-	shift: (distance: number) => number
+	shift: (distance: number) => number,
+	view: TownView
 ): void {
+	const buildings = townLayout(view.blocks, w, roadY);
+	const flags = Math.max(0, Math.floor(view.flags ?? 0));
+
 	for (let copy = -1; copy <= 1; copy++) {
 		const base = copy * w - shift(0.22);
-		for (let i = 0; i < 6; i++) {
-			const width = w * (0.075 + ((i * 7) % 4) * 0.008);
-			const height = 90 + ((i * 53) % 80);
-			const x = base + i * w * 0.17;
-			const y = roadY - height;
+		for (let i = 0; i < buildings.length; i++) {
+			const building = buildings[i];
+			const x = base + building.x;
+			const roofY = roadY - building.h;
+			// The newest building grows out of the road: the same drawing, clipped to the part
+			// that has risen, so the windows stay put and only the roofline moves.
+			const rise = view.rise?.index === i ? view.rise : undefined;
+			const top = rise ? roadY - riseHeight(building.h, rise.progress) : roofY;
 
-			ctx.fillStyle = TOWN_WALLS[i % TOWN_WALLS.length];
-			ctx.fillRect(x, y, width, height);
+			if (rise) {
+				ctx.save();
+				ctx.beginPath();
+				ctx.rect(x, top, building.w, roofY - top);
+				ctx.clip();
+			}
+
+			ctx.fillStyle = building.wall;
+			ctx.fillRect(x, roofY, building.w, building.h);
 			ctx.fillStyle = 'rgba(58, 39, 27, 0.18)';
-			ctx.fillRect(x, y, width, 7);
+			ctx.fillRect(x, roofY, building.w, 7);
 
 			ctx.fillStyle = '#FFF4D6';
 			for (let row = 0; row < 4; row++) {
 				for (let col = 0; col < 3; col++) {
-					const windowY = y + 18 + row * 22;
+					const windowY = roofY + 18 + row * 22;
 					if (windowY > roadY - 12) continue;
-					ctx.fillRect(x + width * (0.14 + col * 0.28), windowY, width * 0.16, 10);
+					ctx.fillRect(x + building.w * (0.14 + col * 0.28), windowY, building.w * 0.16, 10);
 				}
 			}
+
+			if (rise) ctx.restore();
+
+			if (i < flags && top < roadY) drawFlag(ctx, x + building.w / 2, top);
 		}
 	}
+}
+
+/** A pennant on a roof, drawn in the same paper cut-out language as the town. */
+function drawFlag(ctx: CanvasRenderingContext2D, x: number, roofY: number): void {
+	const pole = 18;
+	ctx.fillStyle = OUTLINE;
+	ctx.fillRect(x - 1.5, roofY - pole, 3, pole);
+	ctx.fillStyle = '#FFD166';
+	ctx.beginPath();
+	ctx.moveTo(x + 1.5, roofY - pole + 1);
+	ctx.lineTo(x + 17, roofY - pole + 7);
+	ctx.lineTo(x + 1.5, roofY - pole + 13);
+	ctx.closePath();
+	ctx.fill();
 }
 
 function drawHarbour(
