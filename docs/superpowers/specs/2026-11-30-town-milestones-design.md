@@ -66,7 +66,7 @@ persists. At a milestone the town takes over the screen so the child sees the ne
 - e2e: seed `vw:builds = 4`, complete one build, assert `data-scene === 'town'`, the town hook
   reports `{ builds: 5, blocks: 5, milestone: true }`, and the count survives a reload. A
   non-milestone build does not switch the scene. Reduced motion reaches the town without a rise.
-- Test hook: `__vw.town()` returns `{ builds, blocks, milestone, rising }`.
+- Test hook: `__vw.town()` returns `{ builds, blocks, flags, milestone, rising, rises }`.
 
 ## As built
 
