@@ -80,6 +80,7 @@ import { drawRealSideLoaderGarbage } from './realSideLoaderGarbage';
 import { drawRealRecyclingTruck } from './realRecyclingTruck';
 import { drawRealIceCreamTruck } from './realIceCreamTruck';
 import { drawRealMilkFloat } from './realMilkFloat';
+import { drawRealAirAmbulance } from './realAirAmbulance';
 
 /**
  * THROWAWAY PROTOTYPE ART. Hand-authored side profiles for the fire engine and digger,
@@ -901,7 +902,8 @@ export const REAL_ART: Record<string, RealArtSpec> = {
 	'side-loader-garbage': { draw: drawRealSideLoaderGarbage, width: 720, height: 340 },
 	'recycling-truck': { draw: drawRealRecyclingTruck, width: 700, height: 330 },
 	'ice-cream-truck': { draw: drawRealIceCreamTruck, width: 620, height: 330 },
-	'milk-float': { draw: drawRealMilkFloat, width: 560, height: 300 }
+	'milk-float': { draw: drawRealMilkFloat, width: 560, height: 300 },
+	'air-ambulance': { draw: drawRealAirAmbulance, width: 760, height: 380 }
 };
 
 const fullCache = new Map<string, HTMLCanvasElement>();

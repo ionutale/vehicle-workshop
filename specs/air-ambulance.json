@@ -1,0 +1,203 @@
+{
+	"id": "air-ambulance",
+	"name": "Air ambulance",
+	"module": "realAirAmbulance",
+	"artWidth": 760,
+	"artHeight": 380,
+	"parts": [
+		{
+			"id": "realAirAmbulanceHull",
+			"role": "shell",
+			"kind": "body",
+			"mask": "M76,256 Q78,230 96,214 Q116,202 140,200 L294,198 L294,176 L336,176 L336,198 L436,198 Q454,198 466,206 L650,216 Q662,217 670,212 L686,166 Q690,156 698,158 L712,164 Q720,168 720,178 L720,246 Q720,254 712,254 L650,254 Q620,254 596,262 L520,286 Q490,293 470,294 L430,296 L392,296 L390,306 Q389,312 382,312 L336,312 Q329,312 328,306 L326,296 L250,296 Q180,296 150,292 Q116,288 96,278 Q78,270 76,256 Z M101,252 Q97,240 106,226 L122,208 Q126,203 134,203 L183,203 Q190,203 190,210 L190,247 Q190,254 182,254 L112,254 Q104,254 101,252 Z M254,208 Q254,204 259,204 L321,204 Q328,204 328,211 L328,282 Q328,288 321,288 L261,288 Q254,288 254,281 Z M336,292 L380,292 Q384,292 384,296 L384,300 L366,300 L366,304 Q366,309 358,309 Q350,309 350,304 L350,300 L332,300 L332,296 Q332,292 336,292 Z M79,254 A9,9 0 1 1 97,254 A9,9 0 1 1 79,254 Z M720,174 A30,30 0 0 0 720,234 Z",
+			"bounds": {
+				"x": 74,
+				"y": 154,
+				"w": 648,
+				"h": 160
+			},
+			"name": "Air ambulance hull"
+		},
+		{
+			"id": "realAirAmbulanceSkidFront",
+			"role": "rubber",
+			"kind": "locomotion",
+			"mask": "M124,317 L276,317 Q284,317 284,324 Q284,330 276,330 L124,330 Q116,330 116,324 Q116,317 124,317 Z M176,292 L186,292 L172,317 L163,317 Z",
+			"bounds": {
+				"x": 114,
+				"y": 290,
+				"w": 172,
+				"h": 42
+			},
+			"name": "Front skid"
+		},
+		{
+			"id": "realAirAmbulanceSkidRear",
+			"role": "rubber",
+			"kind": "locomotion",
+			"mask": "M296,317 L420,317 Q428,317 428,324 Q428,330 420,330 L296,330 Q288,330 288,324 Q288,317 296,317 Z M390,292 L400,292 L414,317 L405,317 Z",
+			"bounds": {
+				"x": 286,
+				"y": 290,
+				"w": 148,
+				"h": 42
+			},
+			"name": "Rear skid"
+		},
+		{
+			"id": "realAirAmbulanceRotor",
+			"role": "trim",
+			"kind": "detail",
+			"mask": "M30,150 A285,26 0 1 1 600,150 A285,26 0 1 1 30,150 Z",
+			"bounds": {
+				"x": 28,
+				"y": 122,
+				"w": 574,
+				"h": 56
+			},
+			"name": "Main rotor"
+		},
+		{
+			"id": "realAirAmbulanceCanopy",
+			"role": "glass",
+			"kind": "face",
+			"mask": "M101,252 Q97,240 106,226 L122,208 Q126,203 134,203 L183,203 Q190,203 190,210 L190,247 Q190,254 182,254 L112,254 Q104,254 101,252 Z",
+			"bounds": {
+				"x": 94,
+				"y": 201,
+				"w": 98,
+				"h": 55
+			},
+			"name": "Canopy"
+		},
+		{
+			"id": "realAirAmbulanceDoor",
+			"role": "trim",
+			"kind": "detail",
+			"mask": "M254,208 Q254,204 259,204 L321,204 Q328,204 328,211 L328,282 Q328,288 321,288 L261,288 Q254,288 254,281 Z",
+			"bounds": {
+				"x": 252,
+				"y": 202,
+				"w": 78,
+				"h": 88
+			},
+			"name": "Side door"
+		},
+		{
+			"id": "realAirAmbulanceWinch",
+			"role": "trim",
+			"kind": "detail",
+			"mask": "M336,292 L380,292 Q384,292 384,296 L384,300 L366,300 L366,304 Q366,309 358,309 Q350,309 350,304 L350,300 L332,300 L332,296 Q332,292 336,292 Z",
+			"bounds": {
+				"x": 330,
+				"y": 290,
+				"w": 56,
+				"h": 22
+			},
+			"name": "Rescue winch"
+		},
+		{
+			"id": "realAirAmbulanceTailRotor",
+			"role": "trim",
+			"kind": "detail",
+			"mask": "M690,204 A30,30 0 1 1 750,204 A30,30 0 1 1 690,204 Z",
+			"bounds": {
+				"x": 688,
+				"y": 172,
+				"w": 64,
+				"h": 64
+			},
+			"name": "Tail rotor"
+		},
+		{
+			"id": "realAirAmbulanceSearchlight",
+			"role": "lamp",
+			"kind": "detail",
+			"mask": "M79,254 A9,9 0 1 1 97,254 A9,9 0 1 1 79,254 Z",
+			"bounds": {
+				"x": 77,
+				"y": 243,
+				"w": 22,
+				"h": 22
+			},
+			"name": "Searchlight"
+		}
+	],
+	"vehicle": {
+		"width": 760,
+		"height": 380,
+		"groundY": 330,
+		"colors": [
+			"#F7F9FC",
+			"#E63946"
+		],
+		"chassis": "M76,256 Q78,230 96,214 Q116,202 140,200 L294,198 L294,176 L336,176 L336,198 L436,198 Q454,198 466,206 L650,216 Q662,217 670,212 L686,166 Q690,156 698,158 L712,164 Q720,168 720,178 L720,246 Q720,254 712,254 L650,254 Q620,254 596,262 L520,286 Q490,293 470,294 L430,296 L392,296 L390,306 Q389,312 382,312 L336,312 Q329,312 328,306 L326,296 L250,296 Q180,296 150,292 Q116,288 96,278 Q78,270 76,256 Z",
+		"flight": true,
+		"slots": [
+			{
+				"id": "body",
+				"part": "realAirAmbulanceHull",
+				"x": 398,
+				"y": 234,
+				"z": 0
+			},
+			{
+				"id": "skid-front",
+				"part": "realAirAmbulanceSkidFront",
+				"x": 200,
+				"y": 311,
+				"z": 4
+			},
+			{
+				"id": "skid-rear",
+				"part": "realAirAmbulanceSkidRear",
+				"x": 360,
+				"y": 311,
+				"z": 4
+			},
+			{
+				"id": "rotor",
+				"part": "realAirAmbulanceRotor",
+				"x": 315,
+				"y": 150,
+				"z": 2,
+				"cue": true
+			},
+			{
+				"id": "canopy",
+				"part": "realAirAmbulanceCanopy",
+				"x": 143,
+				"y": 228.5,
+				"z": 1
+			},
+			{
+				"id": "door",
+				"part": "realAirAmbulanceDoor",
+				"x": 291,
+				"y": 246,
+				"z": 1
+			},
+			{
+				"id": "winch",
+				"part": "realAirAmbulanceWinch",
+				"x": 358,
+				"y": 301,
+				"z": 3
+			},
+			{
+				"id": "tail-rotor",
+				"part": "realAirAmbulanceTailRotor",
+				"x": 720,
+				"y": 204,
+				"z": 2
+			},
+			{
+				"id": "searchlight",
+				"part": "realAirAmbulanceSearchlight",
+				"x": 88,
+				"y": 254,
+				"z": 3
+			}
+		]
+	}
+}

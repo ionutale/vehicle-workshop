@@ -1128,4 +1128,26 @@ export const FLEET: Vehicle[] = [
 			{ id: 'wheel-l', part: 'realQuadBikeWheelFront', x: 130, y: 236, z: 4 },
 			{ id: 'wheel-r', part: 'realQuadBikeWheelRear', x: 400, y: 236, z: 4 }
 		]
+	},
+	{
+		id: 'air-ambulance',
+		name: 'Air ambulance',
+		width: 760,
+		height: 380,
+		groundY: 330,
+		palette: pal('#F7F9FC', '#E63946'),
+		
+		chassisPath: 'M76,256 Q78,230 96,214 Q116,202 140,200 L294,198 L294,176 L336,176 L336,198 L436,198 Q454,198 466,206 L650,216 Q662,217 670,212 L686,166 Q690,156 698,158 L712,164 Q720,168 720,178 L720,246 Q720,254 712,254 L650,254 Q620,254 596,262 L520,286 Q490,293 470,294 L430,296 L392,296 L390,306 Q389,312 382,312 L336,312 Q329,312 328,306 L326,296 L250,296 Q180,296 150,292 Q116,288 96,278 Q78,270 76,256 Z',
+		realistic: true,
+		slots: [
+			{ id: 'body', part: 'realAirAmbulanceHull', x: 398, y: 234, z: 0 },
+			{ id: 'skid-front', part: 'realAirAmbulanceSkidFront', x: 200, y: 311, z: 4 },
+			{ id: 'skid-rear', part: 'realAirAmbulanceSkidRear', x: 360, y: 311, z: 4 },
+			{ id: 'rotor', part: 'realAirAmbulanceRotor', x: 315, y: 150, z: 2, cue: true },
+			{ id: 'canopy', part: 'realAirAmbulanceCanopy', x: 143, y: 228.5, z: 1 },
+			{ id: 'door', part: 'realAirAmbulanceDoor', x: 291, y: 246, z: 1 },
+			{ id: 'winch', part: 'realAirAmbulanceWinch', x: 358, y: 301, z: 3 },
+			{ id: 'tail-rotor', part: 'realAirAmbulanceTailRotor', x: 720, y: 204, z: 2 },
+			{ id: 'searchlight', part: 'realAirAmbulanceSearchlight', x: 88, y: 254, z: 3 }
+		]
 	}];

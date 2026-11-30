@@ -767,7 +767,16 @@ export type PartId =
 	| 'realWheelLoaderRearBumper'
 	| 'realWheelLoaderFrontLights'
 	| 'realWheelLoaderWheelRear'
-	| 'realMonsterTruckFarWheels';
+	| 'realMonsterTruckFarWheels'
+	| 'realAirAmbulanceHull'
+	| 'realAirAmbulanceSkidFront'
+	| 'realAirAmbulanceSkidRear'
+	| 'realAirAmbulanceRotor'
+	| 'realAirAmbulanceCanopy'
+	| 'realAirAmbulanceDoor'
+	| 'realAirAmbulanceWinch'
+	| 'realAirAmbulanceTailRotor'
+	| 'realAirAmbulanceSearchlight';
 
 export type Role = 'shell' | 'glass' | 'rubber' | 'trim' | 'lamp';
 
@@ -6925,6 +6934,78 @@ export const PARTS: Record<PartId, PartShape> = {
 		'M154,236 A44,44 0 1 1 242,236 A44,44 0 1 1 154,236 Z M562,236 A44,44 0 1 1 650,236 A44,44 0 1 1 562,236 Z',
 		{ x: 154, y: 192, w: 496, h: 88 }
 	),
+	realAirAmbulanceHull: realPart(
+		'realAirAmbulanceHull',
+		'shell',
+		'body',
+		'air-ambulance',
+		'M76,256 Q78,230 96,214 Q116,202 140,200 L294,198 L294,176 L336,176 L336,198 L436,198 Q454,198 466,206 L650,216 Q662,217 670,212 L686,166 Q690,156 698,158 L712,164 Q720,168 720,178 L720,246 Q720,254 712,254 L650,254 Q620,254 596,262 L520,286 Q490,293 470,294 L430,296 L392,296 L390,306 Q389,312 382,312 L336,312 Q329,312 328,306 L326,296 L250,296 Q180,296 150,292 Q116,288 96,278 Q78,270 76,256 Z M101,252 Q97,240 106,226 L122,208 Q126,203 134,203 L183,203 Q190,203 190,210 L190,247 Q190,254 182,254 L112,254 Q104,254 101,252 Z M254,208 Q254,204 259,204 L321,204 Q328,204 328,211 L328,282 Q328,288 321,288 L261,288 Q254,288 254,281 Z M336,292 L380,292 Q384,292 384,296 L384,300 L366,300 L366,304 Q366,309 358,309 Q350,309 350,304 L350,300 L332,300 L332,296 Q332,292 336,292 Z M79,254 A9,9 0 1 1 97,254 A9,9 0 1 1 79,254 Z M720,174 A30,30 0 0 0 720,234 Z',
+		{ x: 74, y: 154, w: 648, h: 160 }
+	),
+	realAirAmbulanceSkidFront: realPart(
+		'realAirAmbulanceSkidFront',
+		'rubber',
+		'locomotion',
+		'air-ambulance',
+		'M124,317 L276,317 Q284,317 284,324 Q284,330 276,330 L124,330 Q116,330 116,324 Q116,317 124,317 Z M176,292 L186,292 L172,317 L163,317 Z',
+		{ x: 114, y: 290, w: 172, h: 42 }
+	),
+	realAirAmbulanceSkidRear: realPart(
+		'realAirAmbulanceSkidRear',
+		'rubber',
+		'locomotion',
+		'air-ambulance',
+		'M296,317 L420,317 Q428,317 428,324 Q428,330 420,330 L296,330 Q288,330 288,324 Q288,317 296,317 Z M390,292 L400,292 L414,317 L405,317 Z',
+		{ x: 286, y: 290, w: 148, h: 42 }
+	),
+	realAirAmbulanceRotor: realPart(
+		'realAirAmbulanceRotor',
+		'trim',
+		'detail',
+		'air-ambulance',
+		'M30,150 A285,26 0 1 1 600,150 A285,26 0 1 1 30,150 Z',
+		{ x: 28, y: 122, w: 574, h: 56 }
+	),
+	realAirAmbulanceCanopy: realPart(
+		'realAirAmbulanceCanopy',
+		'glass',
+		'face',
+		'air-ambulance',
+		'M101,252 Q97,240 106,226 L122,208 Q126,203 134,203 L183,203 Q190,203 190,210 L190,247 Q190,254 182,254 L112,254 Q104,254 101,252 Z',
+		{ x: 94, y: 201, w: 98, h: 55 }
+	),
+	realAirAmbulanceDoor: realPart(
+		'realAirAmbulanceDoor',
+		'trim',
+		'detail',
+		'air-ambulance',
+		'M254,208 Q254,204 259,204 L321,204 Q328,204 328,211 L328,282 Q328,288 321,288 L261,288 Q254,288 254,281 Z',
+		{ x: 252, y: 202, w: 78, h: 88 }
+	),
+	realAirAmbulanceWinch: realPart(
+		'realAirAmbulanceWinch',
+		'trim',
+		'detail',
+		'air-ambulance',
+		'M336,292 L380,292 Q384,292 384,296 L384,300 L366,300 L366,304 Q366,309 358,309 Q350,309 350,304 L350,300 L332,300 L332,296 Q332,292 336,292 Z',
+		{ x: 330, y: 290, w: 56, h: 22 }
+	),
+	realAirAmbulanceTailRotor: realPart(
+		'realAirAmbulanceTailRotor',
+		'trim',
+		'detail',
+		'air-ambulance',
+		'M690,204 A30,30 0 1 1 750,204 A30,30 0 1 1 690,204 Z',
+		{ x: 688, y: 172, w: 64, h: 64 }
+	),
+	realAirAmbulanceSearchlight: realPart(
+		'realAirAmbulanceSearchlight',
+		'lamp',
+		'detail',
+		'air-ambulance',
+		'M79,254 A9,9 0 1 1 97,254 A9,9 0 1 1 79,254 Z',
+		{ x: 77, y: 243, w: 22, h: 22 }
+	),
 
 };
 
@@ -7693,6 +7774,15 @@ export const PART_NAMES: Record<PartId, string> = {
 	realWheelLoaderFrontLights: 'Front lights',
 	realWheelLoaderWheelRear: 'Rear wheel',
 	realMonsterTruckFarWheels: 'Far wheels',
+	realAirAmbulanceHull: 'Air ambulance hull',
+	realAirAmbulanceSkidFront: 'Front skid',
+	realAirAmbulanceSkidRear: 'Rear skid',
+	realAirAmbulanceRotor: 'Main rotor',
+	realAirAmbulanceCanopy: 'Canopy',
+	realAirAmbulanceDoor: 'Side door',
+	realAirAmbulanceWinch: 'Rescue winch',
+	realAirAmbulanceTailRotor: 'Tail rotor',
+	realAirAmbulanceSearchlight: 'Searchlight',
 
 };
 

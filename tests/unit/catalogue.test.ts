@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { vehicleAtLevel } from '#lib/game/difficulty';
 import { PARTS } from '#lib/game/parts';
 import { FIRST_VEHICLE_ID, VEHICLES, getVehicle, nextVehicleId } from '#lib/game/vehicles';
 
@@ -47,9 +48,9 @@ describe('catalogue', () => {
 		expect(getVehicle('car').name).toBe('Car');
 	});
 
-	it('ships 86 distinct vehicles spanning every part shape', () => {
-		expect(VEHICLES).toHaveLength(86);
-		expect(new Set(VEHICLES.map((v) => v.id)).size).toBe(86);
+	it('ships 87 distinct vehicles spanning every part shape', () => {
+		expect(VEHICLES).toHaveLength(87);
+		expect(new Set(VEHICLES.map((v) => v.id)).size).toBe(87);
 		expect(VEHICLES.slice(0, 6).map((v) => v.id)).toEqual([
 			'car',
 			'fire-engine',
@@ -68,5 +69,12 @@ describe('catalogue', () => {
 		const wheels = tractor.slots.filter((s) => s.part.endsWith('Wheel'));
 		expect(wheels).toHaveLength(2);
 		expect(new Set(wheels.map((s) => s.part)).size).toBe(1);
+	});
+
+	it('starts the air ambulance on a rotor and two skids', () => {
+		const air = getVehicle('air-ambulance');
+		expect(air.slots).toHaveLength(9);
+		expect(vehicleAtLevel(air, 0).slots.some((slot) => slot.cue)).toBe(true);
+		expect(air.slots.find((slot) => slot.cue)?.part).toBe('realAirAmbulanceRotor');
 	});
 });

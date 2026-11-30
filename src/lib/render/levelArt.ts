@@ -79,6 +79,8 @@ import { drawRealTowTruckLevel } from './realTowTruck';
 import { drawRealWaterTankerLevel } from './realWaterTanker';
 import { drawRealTramLevel } from './realTram';
 
+import { drawRealAirAmbulanceLevel } from './realAirAmbulance';
+
 export type LevelDraw = (
 	ctx: CanvasRenderingContext2D,
 	x: number,
@@ -94,6 +96,7 @@ export interface LevelArtSpec {
 }
 
 export const LEVEL_ART: Record<string, LevelArtSpec> = {
+	'air-ambulance': { draw: drawRealAirAmbulanceLevel, width: 760, height: 380 },
 	'tram': { draw: drawRealTramLevel, width: 820, height: 380 },
 	'metro-train': { draw: drawRealMetroTrainLevel, width: 900, height: 380 },
 	'light-rail-train': { draw: drawRealLightRailTrainLevel, width: 900, height: 380 },
