@@ -38,6 +38,8 @@ describe('garage viewer', () => {
 		const fired = tap(waiting, 900);
 		expect(fired.phase).toBe('acting');
 		expect(fired.jobStartedAt).toBe(900);
+		// A tap leaves the visit's one automatic invitation unspent.
+		expect(fired.autoFired).toBe(false);
 		expect(tap(fired, 1200)).toBe(fired);
 	});
 
@@ -48,6 +50,8 @@ describe('garage viewer', () => {
 
 		const fired = tap(view, 100, 1, true);
 		expect(fired.phase).toBe('acting');
+		// Reduced motion has no automatic fire, so the tap is the visit's only one.
+		expect(fired.autoFired).toBe(true);
 		expect(tick(fired, 1599, 1, true).phase).toBe('acting');
 		expect(tick(fired, 1600, 1, true).phase).toBe('waiting');
 	});

@@ -376,6 +376,15 @@
 		};
 		element.addEventListener('pointerdown', onJobTap);
 
+		// The viewer's stage is its own button: a tap replays the watched job. The game's job
+		// listener above is gated on `screen === 'game'`, so the two can never cross.
+		const onViewerTap = (event: PointerEvent) => {
+			if (screen !== 'garage' || !viewerState) return;
+			if (!event.isPrimary || event.button !== 0) return;
+			fireViewer(nowMs());
+		};
+		element.addEventListener('pointerdown', onViewerTap);
+
 		const detachPointer = attachPointerHandlers(element, {
 			isActive: () => screen === 'game' && state.phase === 'assembling' && state.drag === null,
 			hit: (world) =>
@@ -460,6 +469,17 @@
 			state = reduce(state, { type: 'job', now });
 			jobs++;
 			audio.job(jobOf(vehicle));
+			needsPaint = true;
+		};
+
+		// The viewer's job is the same payoff as the game's: a tap starts it, and the viewer's
+		// tick starts it for the child if they do not. The state machine ignores a tap outside
+		// the wait, so the phase guard here only keeps a stale call from firing twice.
+		const fireViewer = (now: number) => {
+			// Compare the phase, never object identity: `viewerState` is a $state proxy.
+			if (!viewerState || viewerState.phase !== 'waiting') return;
+			viewerState = stepViewer(viewerState, { type: 'tap', now }, timeScale, reduced);
+			audio.job(jobOf(getVehicle(viewerState.vehicleId)));
 			needsPaint = true;
 		};
 
@@ -936,6 +956,7 @@
 				garage: () => [...prefs.garage],
 				garageOpen: (id: string) => openGarage?.(id),
 				viewer: () => viewerState && { ...viewerState },
+				viewerTap: () => fireViewer(nowMs()),
 				builds: () => builds,
 				jobs: () => jobs,
 				realigns: () => realigns,
@@ -1003,6 +1024,7 @@
 			element.removeEventListener('pointermove', trackClient);
 			element.removeEventListener('pointerdown', trackClient);
 			element.removeEventListener('pointerdown', onJobTap);
+			element.removeEventListener('pointerdown', onViewerTap);
 			element.removeEventListener('pointerleave', clearClient);
 			document.removeEventListener('visibilitychange', onVisibility);
 			window.removeEventListener('resize', onResize);
@@ -1057,6 +1079,22 @@
 					stroke-width="2.4"
 					stroke-linecap="round"
 				/>
+			</svg>
+		</button>
+		<button
+			class="play"
+			type="button"
+			data-testid="viewer-play"
+			aria-label="Build it again"
+			onclick={() => {
+				const id = viewerState?.vehicleId;
+				if (!id) return;
+				viewerState = null;
+				play(id);
+			}}
+		>
+			<svg viewBox="0 0 24 24" width="34" height="34" aria-hidden="true">
+				<path d="M8 5.5v13l11-6.5z" fill="currentColor" />
 			</svg>
 		</button>
 	</div>
@@ -1147,5 +1185,25 @@
 
 	.viewer .gear {
 		pointer-events: auto;
+	}
+
+	/* The viewer's one invitation: build this vehicle again. Sized for a toddler's aim. */
+	.viewer .play {
+		position: fixed;
+		right: max(18px, env(safe-area-inset-right));
+		bottom: max(18px, env(safe-area-inset-bottom));
+		width: 76px;
+		height: 76px;
+		display: grid;
+		place-items: center;
+		border-radius: 50%;
+		border: 3px solid #3a271b;
+		background: #ffd166;
+		color: #3a271b;
+		padding: 0 0 0 6px;
+		z-index: 10;
+		pointer-events: auto;
+		touch-action: manipulation;
+		box-shadow: 0 5px 0 rgb(58 39 27 / 0.35);
 	}
 </style>

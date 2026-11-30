@@ -55,7 +55,10 @@ export function stepViewer(
 			phase: 'acting',
 			phaseStartedAt: event.now,
 			jobStartedAt: event.now,
-			autoFired: true
+			// A person's tap does not spend the visit's one automatic invitation, so the viewer
+			// can still fire itself once later. Under reduced motion there is no automatic fire
+			// at all, so the tap is the only fire the visit will ever have and it marks the visit.
+			autoFired: reduced || state.autoFired
 		};
 	}
 
