@@ -366,6 +366,12 @@ test('the fifth build brings a new building and the town stays for the beat', as
 
 	await page.waitForTimeout(900);
 	expect(await page.evaluate(() => (window as any).__vw.town().rising)).toBe(false);
+	// The town holds through the milestone vehicle's job, then the rotation returns.
+	await expect(stage).toHaveAttribute('data-scene', 'town');
+	await page.waitForFunction(() => (window as any).__vw.state().phase === 'assembling', null, {
+		timeout: 15_000
+	});
+	await expect(stage).toHaveAttribute('data-scene', 'harbour');
 });
 
 test('opening on a milestone count does not replay the celebration', async ({ page }) => {
