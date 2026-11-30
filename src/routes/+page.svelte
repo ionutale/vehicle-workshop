@@ -32,6 +32,7 @@
 	import { attachPointerHandlers, hitPiece } from '#lib/game/pointer';
 	import { speakPart } from '#lib/game/speech';
 	import { FIRST_VEHICLE_ID, getVehicle, nextVehicleId, type Vehicle } from '#lib/game/vehicles';
+	import { createViewer, stepViewer, viewerTiming, type ViewerState } from '#lib/game/viewer';
 	import {
 		hydratePrefs,
 		markHintSeen,
@@ -42,7 +43,7 @@
 		setMuted
 	} from '#lib/preferences.svelte';
 	import { devicePixelRatioFor, prepareCanvas } from '#lib/render/draw';
-	import { drawJob } from '#lib/render/jobs';
+	import { drawJob, jobFrame } from '#lib/render/jobs';
 	import { driveDistance, motionAt, roadScroll, shouldPaint } from '#lib/render/motion';
 	import { createConfetti, createDust } from '#lib/render/particles';
 	import { drawFarLayer, drawRoad, sceneForBuild, type SceneId } from '#lib/render/scene';
@@ -56,13 +57,16 @@
 	} from '#lib/render/vehicle';
 
 	let canvas: HTMLCanvasElement | undefined = $state();
-	let screen: 'menu' | 'game' | 'settings' = $state('menu');
+	let screen: 'menu' | 'game' | 'settings' | 'garage' = $state('menu');
 	let started = $state(false);
 	let audioRef: AudioBus | null = null;
 	let musicRef: MusicBus | null = null;
 	let requestVehicle: ((id: string) => void) | null = null;
 	let startVoice: (() => void) | null = null;
 	let pauseForMenu: (() => void) | null = null;
+	let openGarage: ((id: string) => void) | null = null;
+	let exitViewer: (() => void) | null = null;
+	let viewerState: ViewerState | null = $state(null);
 	let movingPart: string | null = $state(null);
 
 	const play = (vehicleId?: string) => {
@@ -238,6 +242,28 @@
 				timeScale,
 				originFor(layout, vehicle)
 			);
+		};
+
+		// The garage viewer runs its own clock; the assembly below stays exactly where it was
+		// until `exitViewer` hands the menu (and a later Resume) back to the game's vehicle.
+		openGarage = (id) => {
+			const viewed = getVehicle(id);
+			viewerState = createViewer(id, nowMs(), reduced);
+			screen = 'garage';
+			measure(viewed);
+			scene = sceneForBuild(builds);
+			audio.voice(familyOf(viewed));
+			audio.engine();
+			lastInteraction = nowMs();
+			needsPaint = true;
+		};
+
+		exitViewer = () => {
+			viewerState = null;
+			screen = 'menu';
+			// Restore the game's own vehicle, so a later Resume is not sized for the viewed one.
+			measure(vehicle);
+			needsPaint = true;
 		};
 
 		const shelfCenters = () => {
@@ -604,6 +630,58 @@
 			element.dataset.scene = scene;
 		};
 
+		const paintViewer = (now: number, timings: ReturnType<typeof viewerTiming>) => {
+			if (!viewerState) return;
+			const viewed = getVehicle(viewerState.vehicleId);
+			const ctx = prepareCanvas(element, viewport(), devicePixelRatioFor(window), layout).ctx;
+			const ambient = reduced ? undefined : motionAt(now, layout.worldWidth, layout.roadY);
+
+			if (viewerState.phase === 'arriving') {
+				const job = jobFrame(viewed, layout);
+				const half = (viewed.width * job.stage.scale) / 2;
+				const from = -(job.stage.centreX + half);
+				const t = clamp01((now - viewerState.phaseStartedAt) / timings.arriveMs);
+				const offset = from * (1 - easeOutCubic(t));
+				drawFarLayer(ctx, layout, -offset * 0.35, scene, ambient);
+				drawRoad(ctx, layout, 0);
+				drawContactShadow(ctx, viewed, job.layout, offset);
+				drawVehicle(
+					ctx,
+					viewed,
+					job.state,
+					job.layout,
+					offset,
+					1,
+					0,
+					1,
+					driveDistance(offset - from, job.stage.scale, reduced),
+					now - viewerState.phaseStartedAt
+				);
+				return;
+			}
+
+			drawFarLayer(ctx, layout, 0, scene, ambient);
+			drawRoad(ctx, layout, 0);
+
+			if (viewerState.phase === 'waiting') {
+				drawJob(
+					ctx,
+					viewed,
+					jobOf(viewed),
+					layout,
+					0,
+					reduced,
+					true,
+					(Math.sin(now / 140) + 1) / 2,
+					reduced ? 1 : clamp01((now - viewerState.phaseStartedAt) / 150)
+				);
+				return;
+			}
+
+			const started = viewerState.jobStartedAt ?? now;
+			drawJob(ctx, viewed, jobOf(viewed), layout, clamp01((now - started) / timings.workMs), reduced);
+		};
+
 		const updateHint = (now: number) => {
 			const idleFor = now - lastInteraction;
 			const delay = prefs.seenHint ? 12_000 : 2_000;
@@ -643,6 +721,35 @@
 			const now = nowMs();
 			const dt = Math.min(32, now - last);
 			last = now;
+
+			// The viewer owns the clock while it is open: the assembly reducer must not tick, so
+			// the build behind it stays exactly where the child left it.
+			if (screen === 'garage' && viewerState) {
+				// Compare phases, not object identity: `viewerState` is a $state proxy, so assigning
+				// the same underlying state can still yield a different reference.
+				const phase = viewerState.phase;
+				viewerState = stepViewer(viewerState, { type: 'tick', now }, timeScale, reduced);
+				if (viewerState.phase !== phase) {
+					needsPaint = true;
+					if (viewerState.phase === 'acting') audio.job(jobOf(getVehicle(viewerState.vehicleId)));
+				}
+				const timings = viewerTiming(timeScale);
+				if (
+					shouldPaint({
+						reduced,
+						hidden: document.hidden,
+						dirty: needsPaint,
+						animating: viewerState.phase !== 'waiting',
+						active: true
+					})
+				) {
+					paintViewer(now, timings);
+					needsPaint = false;
+					frames++;
+				}
+				raf = requestAnimationFrame(frame);
+				return;
+			}
 
 			const previousPhase = lastPhase;
 			const previous = state;
@@ -816,6 +923,8 @@
 				family: () => familyOf(vehicle),
 				job: () => fireJob(nowMs()),
 				garage: () => [...prefs.garage],
+				garageOpen: (id: string) => openGarage?.(id),
+				viewer: () => viewerState && { ...viewerState },
 				builds: () => builds,
 				jobs: () => jobs,
 				realigns: () => realigns,
@@ -876,6 +985,8 @@
 			requestVehicle = null;
 			startVoice = null;
 			pauseForMenu = null;
+			openGarage = null;
+			exitViewer = null;
 			detachPointer();
 			element.removeEventListener('pointerdown', onMutePointer);
 			element.removeEventListener('pointermove', trackClient);
@@ -919,13 +1030,34 @@
 	{/if}
 {/if}
 
+{#if screen === 'garage' && viewerState}
+	<div class="viewer" data-testid="viewer">
+		<button
+			class="gear"
+			type="button"
+			aria-label="Menu"
+			data-testid="viewer-back"
+			onclick={() => exitViewer?.()}
+		>
+			<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true">
+				<path
+					d="M4 6h16M4 12h16M4 18h16"
+					stroke="currentColor"
+					stroke-width="2.4"
+					stroke-linecap="round"
+				/>
+			</svg>
+		</button>
+	</div>
+{/if}
+
 {#if screen === 'menu'}
 	<Menu
 		{started}
 		{installHint}
 		garage={prefs.garage}
 		onplay={() => play()}
-		onpick={(id) => play(id)}
+		onpick={(id) => openGarage?.(id)}
 		oninstall={() => void promptInstall()}
 		ondismissinstall={dismissInstall}
 		onsettings={() => (screen = 'settings')}
@@ -993,5 +1125,16 @@
 		padding: 0;
 		z-index: 10;
 		touch-action: manipulation;
+	}
+
+	/* The viewer is a transparent overlay: taps on the stage still belong to the canvas. */
+	.viewer {
+		position: fixed;
+		inset: 0;
+		pointer-events: none;
+	}
+
+	.viewer .gear {
+		pointer-events: auto;
 	}
 </style>
