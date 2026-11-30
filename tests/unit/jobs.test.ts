@@ -3,7 +3,7 @@ import { PARTS } from '#lib/game/parts';
 import { getVehicle, VEHICLES } from '#lib/game/vehicles';
 import { computeLayout } from '#lib/game/layout';
 import { pieceBoxes } from '#lib/render/tray';
-import { JOB_KINDS, type JobKind } from '#lib/game/jobs';
+import { JOB_KINDS, jobOf, type JobKind } from '#lib/game/jobs';
 import { drawJob, jobFrame, jobLean, jobStage } from '#lib/render/jobs';
 import { recorder, stubPath } from './canvas-recorder';
 
@@ -57,6 +57,30 @@ describe('job cutscene', () => {
 		}
 	});
 
+	it('gives the air ambulance its own centred airlift', () => {
+		expect(jobOf(getVehicle('air-ambulance'))).toBe('airlift');
+
+		for (const viewport of [
+			{ width: 320, height: 568 },
+			{ width: 844, height: 390 }
+		]) {
+			const air = getVehicle('air-ambulance');
+			const layout = computeLayout(
+				viewport,
+				air,
+				pieceBoxes(air),
+				{ top: 0, right: 0, bottom: 0, left: 0 },
+				Math.max(...air.slots.map((slot) => PARTS[slot.part].radius))
+			);
+			const centreX = layout.worldWidth * 0.5;
+			const stage = jobStage(air, layout, centreX);
+			const half = (air.width * stage.scale) / 2;
+			expect(stage.centreX).toBe(centreX);
+			expect(centreX - half).toBeGreaterThanOrEqual(0);
+			expect(centreX + half).toBeLessThanOrEqual(layout.worldWidth);
+		}
+	});
+
 	it('still draws a static beat with reduced motion', () => {
 		const car = getVehicle('car');
 		const layout = computeLayout(
@@ -101,8 +125,9 @@ describe('job cutscene', () => {
 		const stage = jobStage(car, layout);
 		// `dig` draws nothing at progress 0 by design: its ring marks bare ground. The fused
 		// `roll` and `beep` props rest against the vehicle itself, where their marks cannot be
-		// told apart from the vehicle's own artwork.
-		const noSeparateProp = new Set<JobKind>(['dig', 'roll', 'beep']);
+		// told apart from the vehicle's own artwork. The airlift centres its vehicle and its
+		// stretcher on the world's midline, so its prop is not near `propX` either.
+		const noSeparateProp = new Set<JobKind>(['dig', 'roll', 'beep', 'airlift']);
 
 		for (const job of jobs) {
 			if (noSeparateProp.has(job)) continue;
@@ -126,6 +151,38 @@ describe('job cutscene', () => {
 			const nearProp = xs.filter((x) => Math.abs(x - stage.propX) <= stage.size * 2.6);
 			expect(nearProp.length, `no prop at rest for ${job}`).toBeGreaterThan(1);
 		}
+	});
+
+	it('rests the airlift stretcher at the world centre before the tap', () => {
+		const air = getVehicle('air-ambulance');
+		const layout = computeLayout(
+			{ width: 390, height: 844 },
+			air,
+			pieceBoxes(air),
+			{ top: 0, right: 0, bottom: 0, left: 0 },
+			Math.max(...air.slots.map((slot) => PARTS[slot.part].radius))
+		);
+		const centreX = layout.worldWidth * 0.5;
+		const stage = jobStage(air, layout, centreX);
+		const { ctx } = recorder();
+		const xs: number[] = [];
+		const at = (x: number) => xs.push(x);
+		ctx.moveTo = ((x: number) => at(x)) as CanvasRenderingContext2D['moveTo'];
+		ctx.lineTo = ((x: number) => at(x)) as CanvasRenderingContext2D['lineTo'];
+		ctx.quadraticCurveTo = ((_cx: number, _cy: number, x: number) =>
+			at(x)) as CanvasRenderingContext2D['quadraticCurveTo'];
+		ctx.arc = ((x: number) => at(x)) as CanvasRenderingContext2D['arc'];
+		ctx.ellipse = ((x: number) => at(x)) as CanvasRenderingContext2D['ellipse'];
+		ctx.rect = ((x: number) => at(x)) as CanvasRenderingContext2D['rect'];
+		ctx.fillRect = ((x: number) => at(x)) as CanvasRenderingContext2D['fillRect'];
+		ctx.strokeRect = ((x: number) => at(x)) as CanvasRenderingContext2D['strokeRect'];
+
+		drawJob(ctx, air, 'airlift', layout, 0, false, true, 0.5, 1);
+
+		const nearCentre = xs.filter((x) => Math.abs(x - centreX) <= stage.size * 2.6);
+		expect(nearCentre.length, 'no stretcher at the world centre').toBeGreaterThan(1);
+		// A stretcher is a long bar, not a single mark: its body must span a prop's width.
+		expect(Math.max(...nearCentre) - Math.min(...nearCentre)).toBeGreaterThan(stage.size * 1.5);
 	});
 
 	it('puts the invite ring on the prop, or on the vehicle when the prop is fused to it', () => {

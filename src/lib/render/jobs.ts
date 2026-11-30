@@ -1,7 +1,7 @@
 import { createAssembly, type AssemblyState } from '../game/assembly';
 import type { JobKind } from '../game/jobs';
 import type { Layout } from '../game/layout';
-import type { Vehicle } from '../game/vehicles';
+import { getVehicle, type Vehicle } from '../game/vehicles';
 import { roundedRect } from './draw';
 import { OUTLINE } from './scene';
 import { drawVehicle } from './vehicle';
@@ -110,13 +110,16 @@ export interface JobStage {
 }
 
 /** The cutscene geometry, shared by the renderer and its bounds test. */
-export function jobStage(vehicle: Vehicle, layout: Layout): JobStage {
+export function jobStage(
+	vehicle: Vehicle,
+	layout: Layout,
+	centreX = layout.worldWidth * 0.27
+): JobStage {
 	const scale = Math.min(
 		layout.gameScale,
 		(layout.worldWidth * 0.46) / Math.max(vehicle.width, 1),
 		(layout.roadY - 120) / Math.max(vehicle.height, 1)
 	);
-	const centreX = layout.worldWidth * 0.27;
 	return {
 		scale,
 		centreX,
@@ -143,15 +146,23 @@ export function jobLean(progress: number): number {
  */
 const FUSED_TO_VEHICLE: ReadonlySet<JobKind> = new Set<JobKind>(['roll', 'beep']);
 
+/** The airlift hover, as a multiple of the prop size: high enough to see the winch fall. */
+const HOVER_LIFT = 2.2;
+
+/** The stretcher's proportions, in prop sizes. It is a long bar, so it reads as a cot. */
+const STRETCHER_LENGTH = 2.4;
+const STRETCHER_HEIGHT = 0.7;
+
 /**
  * Everything the job beat needs to draw its vehicle: the cutscene stage, the layout the
  * vehicle is drawn in, and the assembly state with every part already placed.
  */
 export function jobFrame(
 	vehicle: Vehicle,
-	layout: Layout
+	layout: Layout,
+	centreX?: number
 ): { stage: JobStage; layout: Layout; state: AssemblyState } {
-	const stage = jobStage(vehicle, layout);
+	const stage = jobStage(vehicle, layout, centreX);
 	const state = createAssembly(vehicle, stage.scale, 0, 0, 1, stage.origin);
 	return {
 		stage,
@@ -187,9 +198,19 @@ export function drawJob(
 		: progress > 0.88
 			? (1 - progress) / 0.12
 			: 1;
-	const { stage, layout: jobLayout, state: placed } = jobFrame(vehicle, layout);
+	const airlift = job === 'airlift';
+	// The airlift is the one vertical beat: its own centred composition instead of the shared
+	// 27/78 vignette. Every other job keeps the default centre.
+	const centre = airlift ? layout.worldWidth * 0.5 : layout.worldWidth * 0.27;
+	const { stage, layout: jobLayout, state: placed } = jobFrame(vehicle, layout, centre);
 	const { scale, centreX, propX, size, ground, right, top } = stage;
 	const fused = FUSED_TO_VEHICLE.has(job);
+
+	// The helicopter hovers clear of the road and bobs with its rotor; reduced motion keeps
+	// the static hover and drops the bob.
+	const hover = airlift
+		? size * HOVER_LIFT + (reduced ? 0 : Math.sin(progress * Math.PI * 2) * size * 0.15)
+		: 0;
 
 	ctx.save();
 	ctx.globalAlpha = 0.14 * fade;
@@ -198,7 +219,17 @@ export function drawJob(
 	ctx.ellipse(centreX, ground, (vehicle.width * scale) / 2 + size, size * 0.3, 0, 0, Math.PI * 2);
 	ctx.fill();
 
-	if (waiting && !fused) inviteRing(ctx, propX, ground - size * 0.9, size, reduced ? 0.5 : pulse, fade);
+	if (waiting && !fused) {
+		// The airlift's prop is the centred stretcher, so the ring marks it there, not at propX.
+		inviteRing(
+			ctx,
+			airlift ? centreX : propX,
+			airlift ? ground - size : ground - size * 0.9,
+			size,
+			reduced ? 0.5 : pulse,
+			fade
+		);
+	}
 
 	ctx.globalAlpha = fade;
 	drawProp(ctx, job, waiting ? 0 : progress, reduced, fade, {
@@ -212,17 +243,108 @@ export function drawJob(
 
 	ctx.globalAlpha = 1;
 	ctx.save();
-	if (!waiting) {
+	if (!waiting && !airlift) {
 		ctx.translate(centreX, ground);
 		// Reduced motion gets the static pose: the job must not add a pitch of its own.
 		ctx.rotate(reduced ? 0 : jobLean(progress));
 		ctx.translate(-centreX, -ground);
 	}
-	drawVehicle(ctx, vehicle, placed, jobLayout, 0, 1, 0, fade);
+	drawVehicle(ctx, vehicle, placed, jobLayout, 0, 1, hover, fade);
 	ctx.restore();
+
+	if (airlift) {
+		ctx.globalAlpha = fade;
+		drawAirlift(ctx, vehicle, {
+			stage,
+			hover,
+			progress: waiting ? 0 : progress,
+			/* The reduced-motion pose is the lift's end frame: the winch has done its work. */
+			reduced,
+			waiting
+		});
+		ctx.globalAlpha = 1;
+	}
+
 	// A fused prop would be hidden under its own vehicle, so the ring goes on top of it.
 	if (waiting && fused) inviteRing(ctx, centreX, ground - size * 0.35, size, reduced ? 0.5 : pulse, fade);
 	ctx.restore();
+}
+
+/**
+ * The airlift's rope and stretcher, drawn after the hull so they stay in front of it. The
+ * winch line falls from the belly pulley, hooks the stretcher on the road, and reels it up
+ * to the pulley. Reduced motion shows the end frame; the wait keeps the resting pose.
+ */
+function drawAirlift(
+	ctx: CanvasRenderingContext2D,
+	vehicle: Vehicle,
+	pose: {
+		stage: JobStage;
+		hover: number;
+		progress: number;
+		reduced: boolean;
+		waiting: boolean;
+	}
+): void {
+	const { stage, hover, progress, reduced, waiting } = pose;
+	const { origin, scale, centreX, size, ground } = stage;
+	const height = size * STRETCHER_HEIGHT;
+	// The level vehicle may not carry the winch piece yet, but the pulley is catalogue geometry,
+	// so read it from the whole vehicle. Without one, hang the line from the midline.
+	const winch = getVehicle(vehicle.id).slots.find((slot) => /winch/i.test(slot.part));
+	const pulleyX = winch ? origin.x + winch.x * scale : centreX;
+	const pulleyY = winch ? origin.y + winch.y * scale - hover : ground - size;
+
+	const out = reduced ? (waiting ? 0 : 1) : ease(clamp01(progress / 0.25));
+	const rise = reduced ? (waiting ? 0 : 1) : ease(clamp01((progress - 0.3) / 0.62));
+	const restTop = ground - height;
+	const hookedTop = pulleyY + size * 0.25;
+	const top = lerp(restTop, hookedTop, rise);
+	const ropeY = lerp(pulleyY, top, out);
+	const ropeX = lerp(pulleyX, centreX, out);
+
+	if (ropeY > pulleyY + 1) {
+		ctx.strokeStyle = '#6B6B6B';
+		ctx.lineWidth = Math.max(1.5, size * 0.1);
+		ctx.beginPath();
+		ctx.moveTo(pulleyX, pulleyY);
+		ctx.lineTo(ropeX, ropeY);
+		ctx.stroke();
+	}
+
+	stretcher(ctx, centreX, top + height / 2, size);
+}
+
+/** A rounded rescue stretcher: a pale sheet, two dark straps and a red cross. */
+function stretcher(
+	ctx: CanvasRenderingContext2D,
+	x: number,
+	y: number,
+	size: number
+): void {
+	const w = size * STRETCHER_LENGTH;
+	const h = size * STRETCHER_HEIGHT;
+	roundedRect(ctx, x - w / 2, y - h / 2, w, h, h / 2);
+	ctx.fillStyle = '#DCE4EE';
+	ctx.fill();
+	ctx.strokeStyle = OUTLINE;
+	ctx.lineWidth = 2;
+	ctx.stroke();
+
+	ctx.strokeStyle = '#39566F';
+	ctx.lineWidth = Math.max(1.5, size * 0.12);
+	for (const side of [-1, 1]) {
+		ctx.beginPath();
+		ctx.moveTo(x + side * w * 0.22, y - h / 2);
+		ctx.lineTo(x + side * w * 0.22, y + h / 2);
+		ctx.stroke();
+	}
+
+	const arm = size * 0.26;
+	const thick = size * 0.14;
+	ctx.fillStyle = '#E63946';
+	ctx.fillRect(x - thick / 2, y - arm, thick, arm * 2);
+	ctx.fillRect(x - arm, y - thick / 2, arm * 2, thick);
 }
 
 /** The breathing ring around the waiting prop: the toddler's "tap me" cue. */
@@ -585,6 +707,11 @@ function drawProp(
 			ctx.fillRect(cx - size * 0.5, cy - size * 0.13, size, size * 0.26);
 			ctx.strokeRect(cx - size * 0.5, cy - size * 0.13, size, size * 0.26);
 			break;
+		}
+
+		case 'airlift': {
+			// The stretcher hangs in front of the hull, so it is drawn after the vehicle.
+			return;
 		}
 
 		case 'beep':

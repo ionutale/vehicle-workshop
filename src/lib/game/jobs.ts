@@ -19,7 +19,8 @@ export type JobKind =
 	| 'logs'
 	| 'cars'
 	| 'lift'
-	| 'rescue';
+	| 'rescue'
+	| 'airlift';
 
 export const JOB_KINDS: JobKind[] = [
 	'beep',
@@ -39,7 +40,8 @@ export const JOB_KINDS: JobKind[] = [
 	'logs',
 	'cars',
 	'lift',
-	'rescue'
+	'rescue',
+	'airlift'
 ];
 
 /** A handful where the name alone would land on a generic family beat. */
@@ -49,6 +51,7 @@ export const JOB_OVERRIDES: Record<string, JobKind> = {
 	'hazmat-truck': 'spray',
 	'aerial-ladder': 'spray',
 	ambulance: 'rescue',
+	'air-ambulance': 'airlift',
 	'rescue-truck': 'rescue',
 	'police-car': 'siren',
 	'police-van': 'siren',
