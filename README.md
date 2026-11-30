@@ -4,6 +4,8 @@
 
 A touch game for ages 2–4. Parts sit on a shelf across the top; a child drags each one onto the empty chassis at the bottom. When the last piece lands, the vehicle drives off and the next one rolls in. Eighty-six vehicles, no text, no score, no losing.
 
+The garage remembers the last nine builds. Tap a parked vehicle and it drives in and does its job on a full screen of its own; a big Play button builds it again.
+
 It opens on a menu with one big **Play** button and a **Settings** screen: four sliders for music, master, sound effects and voices, saved as you drag. A synthesised music loop plays under the game and stops when the tab is hidden. The gear in the bottom-left corner brings the menu back; the speaker in the shelf toggles mute.
 
 ## Run it

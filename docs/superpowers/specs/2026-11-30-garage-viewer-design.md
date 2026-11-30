@@ -1,7 +1,7 @@
 # Garage Viewer — design
 
 **Date:** 2026-11-30
-**Status:** approved
+**Status:** done (2026-11-30)
 
 ## Intent
 
@@ -85,6 +85,28 @@ inside the viewer and puts the reward first.
   reduced-motion path.
 - e2e: a built vehicle opens from the menu's garage, the game state does not advance behind the
   viewer, a tap fires the job, and Play enters the game with that vehicle.
+
+## As built
+
+- `screen` gained `'garage'`; the viewer is a full-screen scene with a gear (menu) and a Play
+  button, and the wrapper is pointer-transparent so a stage tap reaches the canvas.
+- `src/lib/game/viewer.ts` is the pure clock: `arriving` (700 ms scaled) → `waiting` →
+  `acting` (3000 ms scaled, half under reduced motion) → `waiting`. Firing never rewrites
+  `phaseStartedAt`, so `jobStartedAt - phaseStartedAt` proves whether a tap or the timer fired.
+- Any fire — tap or automatic — spends the visit's one automatic invitation (`autoFired`), so
+  the ring waits for a tap afterwards and never becomes a screensaver.
+- The assembly reducer is genuinely frozen: the frame loop returns to the viewer before the
+  game tick, and the game's own job tap is gated on `screen === 'game'`, so a viewer tap cannot
+  fire a hidden job.
+- Resizing while the viewer is open re-measures the viewed vehicle and skips `realign`;
+  leaving the viewer restores the game vehicle and re-anchors the frozen assembly without
+  losing a partial build.
+- Reduced motion: no drive-in, no automatic fire; the ring is drawn static rather than pulsing.
+  This refines the "no ring" line above — hiding it entirely would leave the viewer with no
+  invitation at all.
+- Rebuilding from the viewer calls the existing `play(id)` path, so the cap, ordering and the
+  garage's "newest last" behaviour are unchanged.
+- `dig` still has no prop at rest, so its ring marks the empty spot the hole will grow from.
 
 ## Left to the builder
 
