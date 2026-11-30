@@ -25,12 +25,16 @@ describe('garage viewer', () => {
 		expect(fired.autoFired).toBe(true);
 		// The automatic fire keeps the waiting start, so the wait time is 2600 ms.
 		expect(fired.phaseStartedAt).toBe(waiting.phaseStartedAt);
-		expect((fired.jobStartedAt ?? Number.NaN) - fired.phaseStartedAt).toBe(2600);
+		expect(fired.jobStartedAt).not.toBeNull();
+		expect(fired.jobStartedAt! - fired.phaseStartedAt).toBe(2600);
 
 		const rested = tick(fired, 6300);
 		expect(rested.phase).toBe('waiting');
 		expect(rested.jobStartedAt).toBeNull();
+		// The visit's one automatic fire is spent, so the ring never fires itself again;
+		// a tap, however, still replays the job.
 		expect(tick(rested, 16_300)).toBe(rested);
+		expect(tap(rested, 16_300).phase).toBe('acting');
 	});
 
 	it('fires on a tap and ignores taps in every other phase', () => {
@@ -41,9 +45,12 @@ describe('garage viewer', () => {
 		const fired = tap(waiting, 900);
 		expect(fired.phase).toBe('acting');
 		expect(fired.jobStartedAt).toBe(900);
+		// A manual tap spends the visit's one automatic fire, exactly like the timer.
+		expect(fired.autoFired).toBe(true);
 		// The wait time proves the tap fired it: only 200 ms in, well below the 2600 ms timer.
 		expect(fired.phaseStartedAt).toBe(700);
-		expect((fired.jobStartedAt ?? Number.NaN) - fired.phaseStartedAt).toBe(200);
+		expect(fired.jobStartedAt).not.toBeNull();
+		expect(fired.jobStartedAt! - fired.phaseStartedAt).toBe(200);
 		expect(tap(fired, 1200)).toBe(fired);
 	});
 

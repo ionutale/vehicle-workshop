@@ -21,6 +21,8 @@ test('a tap fires the job before it can fire itself', async ({ page }) => {
 	const fired = await page.evaluate(() => (window as any).__vw.viewer());
 	expect(fired.phase).toBe('acting');
 	expect(fired.jobStartedAt).not.toBeNull();
+	// A manual tap spends the visit's one automatic fire, exactly like the timer.
+	expect(fired.autoFired).toBe(true);
 	expect(fired.jobStartedAt - fired.phaseStartedAt).toBeLessThan(520);
 
 	// The ring comes back, and a second tap replays the job.
