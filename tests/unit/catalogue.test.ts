@@ -76,5 +76,13 @@ describe('catalogue', () => {
 		expect(air.slots).toHaveLength(9);
 		expect(vehicleAtLevel(air, 0).slots.some((slot) => slot.cue)).toBe(true);
 		expect(air.slots.find((slot) => slot.cue)?.part).toBe('realAirAmbulanceRotor');
+		expect(
+			vehicleAtLevel(air, 0)
+				.slots.map((slot) => slot.id)
+				.sort()
+		).toEqual(['body', 'rotor', 'skid-front', 'skid-rear']);
+		expect([0, 1, 2, 3].map((level) => vehicleAtLevel(air, level).slots.length)).toEqual([
+			4, 6, 8, 9
+		]);
 	});
 });

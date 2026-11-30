@@ -42,17 +42,19 @@ const TAIL_ROTOR = circleMask(720, 204, 30);
 /** Nose searchlight. */
 const SEARCHLIGHT = circleMask(88, 254, 9);
 
-/** Front skid: the forward half of the tube plus its strut, split at x 284. */
-const SKID_FRONT_TUBE =
-	'M124,317 L276,317 Q284,317 284,324 Q284,330 276,330 L124,330 Q116,330 116,324 Q116,317 124,317 Z';
-const SKID_FRONT_STRUT = 'M176,292 L186,292 L172,317 L163,317 Z';
-const SKID_FRONT = `${SKID_FRONT_TUBE} ${SKID_FRONT_STRUT}`;
+/** One continuous skid tube; the two part masks cut it front and rear. */
+const SKID_TUBE =
+	'M124,317 L420,317 Q428,317 428,324 Q428,330 420,330 L124,330 Q116,330 116,324 Q116,317 124,317 Z';
 
-/** Rear skid: the aft half of the tube plus its strut, split at x 288. */
-const SKID_REAR_TUBE =
-	'M296,317 L420,317 Q428,317 428,324 Q428,330 420,330 L296,330 Q288,330 288,324 Q288,317 296,317 Z';
+/** Front mask: the tube forward of the seam, with a straight cut at x 286. */
+const SKID_FRONT_SEGMENT =
+	'M124,317 L286,317 L286,330 L124,330 Q116,330 116,324 Q116,317 124,317 Z';
+const SKID_FRONT_STRUT = 'M176,292 L186,292 L172,317 L163,317 Z';
+
+/** Rear mask: the tube aft of the seam, with a straight cut at x 284 (2px overlap). */
+const SKID_REAR_SEGMENT =
+	'M284,317 L420,317 Q428,317 428,324 Q428,330 420,330 L284,330 Z';
 const SKID_REAR_STRUT = 'M390,292 L400,292 L414,317 L405,317 Z';
-const SKID_REAR = `${SKID_REAR_TUBE} ${SKID_REAR_STRUT}`;
 
 /** Shared hull geometry that the level-5 detailing keeps returning to. */
 const HUB = { x: 315, y: 150, r: 22 };
@@ -453,21 +455,20 @@ function searchlight(
 }
 
 /** A skid half: near-black tube and strut with a lit crown and a chrome joint. */
-function skid(
-	ctx: CanvasRenderingContext2D,
-	path: string,
-	left: number,
-	right: number,
-	finish: boolean
-): void {
-	shape(ctx, path, SKID, 2.6);
+function skid(ctx: CanvasRenderingContext2D, finish: boolean): void {
+	// The tube is drawn once and both halves sample it, so the finished skid is continuous.
+	shape(ctx, SKID_TUBE, SKID, 2.6);
+	shape(ctx, SKID_FRONT_STRUT, SKID, 2.6);
+	shape(ctx, SKID_REAR_STRUT, SKID, 2.6);
 
-	line(ctx, left + 6, 318.4, right - 6, 318.4, 'rgba(255,255,255,0.34)', 1.6);
-	line(ctx, left + 6, 328.8, right - 6, 328.8, 'rgba(0,0,0,0.24)', 1.2);
+	// Opaque skid trim: the two tiles sample the same tube and overlap at the seam, so a
+	// translucent line would be laid down twice and show as a 2px bright band there.
+	line(ctx, 122, 318.4, 422, 318.4, '#6D6E77', 1.6);
+	line(ctx, 124, 328.8, 420, 328.8, '#181A24', 1.2);
 
 	if (finish) {
-		line(ctx, left + 10, 320.4, right - 12, 320.4, 'rgba(255,255,255,0.16)', 1.2);
-		glint(ctx, left + 4.4, 322, 1.5);
+		line(ctx, 126, 320.4, 416, 320.4, '#444550', 1.2);
+		glint(ctx, 124.4, 322, 1.5);
 	}
 }
 
@@ -780,8 +781,7 @@ export function drawRealAirAmbulanceLevel(
 	ctx.stroke(new Path2D(HULL));
 
 	// Flight surfaces and fittings, each already sized to its own mask.
-	skid(ctx, SKID_FRONT, 116, 284, finish);
-	skid(ctx, SKID_REAR, 288, 428, finish);
+	skid(ctx, finish);
 
 	canopy(ctx, shaded, fitted, finish);
 	patientDoor(ctx, shaded, fitted, finish);

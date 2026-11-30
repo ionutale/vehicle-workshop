@@ -6947,16 +6947,16 @@ export const PARTS: Record<PartId, PartShape> = {
 		'rubber',
 		'locomotion',
 		'air-ambulance',
-		'M124,317 L276,317 Q284,317 284,324 Q284,330 276,330 L124,330 Q116,330 116,324 Q116,317 124,317 Z M176,292 L186,292 L172,317 L163,317 Z',
-		{ x: 114, y: 290, w: 172, h: 42 }
+		'M124,317 L286,317 L286,330 L124,330 Q116,330 116,324 Q116,317 124,317 Z M176,292 L186,292 L172,317 L163,317 Z',
+		{ x: 114, y: 290, w: 174, h: 42 }
 	),
 	realAirAmbulanceSkidRear: realPart(
 		'realAirAmbulanceSkidRear',
 		'rubber',
 		'locomotion',
 		'air-ambulance',
-		'M296,317 L420,317 Q428,317 428,324 Q428,330 420,330 L296,330 Q288,330 288,324 Q288,317 296,317 Z M390,292 L400,292 L414,317 L405,317 Z',
-		{ x: 286, y: 290, w: 148, h: 42 }
+		'M284,317 L420,317 Q428,317 428,324 Q428,330 420,330 L284,330 Z M390,292 L400,292 L414,317 L405,317 Z',
+		{ x: 282, y: 290, w: 152, h: 42 }
 	),
 	realAirAmbulanceRotor: realPart(
 		'realAirAmbulanceRotor',

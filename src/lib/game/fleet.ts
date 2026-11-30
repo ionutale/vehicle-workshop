@@ -1141,8 +1141,8 @@ export const FLEET: Vehicle[] = [
 		realistic: true,
 		slots: [
 			{ id: 'body', part: 'realAirAmbulanceHull', x: 398, y: 234, z: 0 },
-			{ id: 'skid-front', part: 'realAirAmbulanceSkidFront', x: 200, y: 311, z: 4 },
-			{ id: 'skid-rear', part: 'realAirAmbulanceSkidRear', x: 360, y: 311, z: 4 },
+			{ id: 'skid-front', part: 'realAirAmbulanceSkidFront', x: 201, y: 311, z: 4 },
+			{ id: 'skid-rear', part: 'realAirAmbulanceSkidRear', x: 358, y: 311, z: 4 },
 			{ id: 'rotor', part: 'realAirAmbulanceRotor', x: 315, y: 150, z: 2, cue: true },
 			{ id: 'canopy', part: 'realAirAmbulanceCanopy', x: 143, y: 228.5, z: 1 },
 			{ id: 'door', part: 'realAirAmbulanceDoor', x: 291, y: 246, z: 1 },

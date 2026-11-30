@@ -114,6 +114,26 @@ test('the next vehicle is never the one just built', async ({ page }) => {
 	await expect(stage).not.toHaveAttribute('data-vehicle', 'car', { timeout: 4_000 });
 });
 
+test('the air ambulance shelves and drags its rotor on a phone', async ({ page }) => {
+	await page.setViewportSize({ width: 390, height: 844 });
+	await page.goto('/?test=1&vehicle=air-ambulance');
+	await start(page);
+	const stage = page.getByTestId('stage');
+	await expect(stage).toHaveAttribute('data-vehicle', 'air-ambulance');
+
+	const shelf = await page.evaluate(() => (window as any).__vw.rects().shelf);
+	expect(shelf).toHaveLength(4);
+	for (const piece of shelf) {
+		expect(piece.x, piece.part).toBeGreaterThanOrEqual(0);
+		expect(piece.y, piece.part).toBeGreaterThanOrEqual(0);
+		expect(piece.x + piece.w, piece.part).toBeLessThanOrEqual(390);
+		expect(piece.y + piece.h, piece.part).toBeLessThanOrEqual(844);
+	}
+
+	await dragEverything(page);
+	const placed = await page.evaluate(() => (window as any).__vw.state().placed.length);
+	expect(placed).toBe(4);
+});
 
 for (const viewport of [
 	{ width: 390, height: 844 },
