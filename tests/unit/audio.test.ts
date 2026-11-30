@@ -60,6 +60,13 @@ describe('audio', () => {
 		expect(TONES.engineTo).toBeGreaterThan(TONES.engineFrom);
 	});
 
+	it('thumps two low, distinct rotor pulses', () => {
+		expect(TONES.rotorA).toBeLessThan(200);
+		expect(TONES.rotorB).toBeLessThan(200);
+		expect(TONES.rotorA).not.toBe(TONES.rotorB);
+		expect(() => createAudioBus(undefined).rotor()).not.toThrow();
+	});
+
 	it('does nothing without an AudioContext', () => {
 		const bus = createAudioBus(undefined);
 		expect(() => {

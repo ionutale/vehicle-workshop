@@ -46,6 +46,7 @@
 	import { devicePixelRatioFor, prepareCanvas } from '#lib/render/draw';
 	import { drawJob, jobFrame } from '#lib/render/jobs';
 	import { driveDistance, motionAt, roadScroll, shouldPaint } from '#lib/render/motion';
+	import { liftFor } from '#lib/render/flight';
 	import { createConfetti, createDust } from '#lib/render/particles';
 	import { drawFarLayer, drawRoad, sceneForBuild, type SceneId } from '#lib/render/scene';
 	import { TOWN_RISE_MS, isMilestone, townBlocks, townFlags, townLayout } from '#lib/render/town';
@@ -593,6 +594,7 @@
 				drawPlacedParts(ctx, vehicle, state, layout, lampAlpha, hop + breathe);
 			} else if (state.phase === 'driving') {
 				drawContactShadow(ctx, vehicle, layout, driveOffset);
+				const lift = vehicle.flight && !reduced ? liftFor('driving', drivingT) : 0;
 				drawVehicle(
 					ctx,
 					vehicle,
@@ -600,7 +602,7 @@
 					layout,
 					driveOffset,
 					1,
-					0,
+					lift,
 					1,
 					driveDistance(driveOffset, layout.gameScale, reduced),
 					now - state.phaseStartedAt
@@ -615,9 +617,10 @@
 			} else {
 				const arrivedT = clamp01((now - (state.arrivedAt ?? now)) / timings.arriveMs);
 				const offset = -(vehicle.width * layout.gameScale) * (1 - easeOutBack(arrivedT));
+				const liftIn = vehicle.flight && !reduced ? liftFor('arriving', arrivedT) : 0;
 				drawContactShadow(ctx, vehicle, layout, offset);
 				ctx.save();
-				ctx.translate(offset, 0);
+				ctx.translate(offset, -liftIn);
 				drawChassisGhosts(ctx, vehicle, state, layout, now);
 				ctx.restore();
 			}
@@ -860,7 +863,8 @@
 			if (previousPhase !== state.phase) {
 				if (state.phase === 'driving') {
 					beginDrive();
-					audio.engine();
+					if (vehicle.flight) audio.rotor();
+					else audio.engine();
 				}
 				if (state.phase === 'working') {
 					// The job is its own vignette; leftover paper from the cheer would clutter it.

@@ -29,6 +29,8 @@ export interface Vehicle {
 	slots: Slot[];
 	/** Cut-out realistic art; the full illustration supplies each part tile. */
 	realistic?: boolean;
+	/** Leaves the road on the drive and settles back for the arrival. */
+	flight?: boolean;
 }
 
 const palette = (

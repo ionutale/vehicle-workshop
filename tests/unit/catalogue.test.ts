@@ -74,6 +74,8 @@ describe('catalogue', () => {
 	it('starts the air ambulance on a rotor and two skids', () => {
 		const air = getVehicle('air-ambulance');
 		expect(air.slots).toHaveLength(9);
+		expect(air.flight).toBe(true);
+		expect(getVehicle('car').flight).toBeUndefined();
 		expect(vehicleAtLevel(air, 0).slots.some((slot) => slot.cue)).toBe(true);
 		expect(air.slots.find((slot) => slot.cue)?.part).toBe('realAirAmbulanceRotor');
 		expect(

@@ -255,12 +255,13 @@ const slots = spec.vehicle.slots
 	})
 	.join(',\n');
 const chassisLine = spec.vehicle.chassis ? `\n\t\tchassisPath: ${chassis},` : '';
+const flightLine = spec.vehicle.flight === true ? `\n\t\tflight: true,` : '';
 const entry = `\t{
 \t\tid: '${spec.id}',
 \t\tname: '${spec.name}',
 \t\twidth: ${spec.vehicle.width},
 \t\theight: ${spec.vehicle.height},
-\t\tgroundY: ${spec.vehicle.groundY},
+\t\tgroundY: ${spec.vehicle.groundY},${flightLine}
 \t\tpalette: ${paletteFn}('${c1}', '${c2}'),
 		${chassisLine}
 \t\trealistic: true,

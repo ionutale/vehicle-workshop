@@ -18,7 +18,9 @@ export const TONES = {
 	milestoneC: 880,
 	milestoneD: 1175,
 	engineFrom: 80,
-	engineTo: 140
+	engineTo: 140,
+	rotorA: 96,
+	rotorB: 132
 };
 
 export const MASTER_GAIN = 0.28;
@@ -176,6 +178,8 @@ export interface AudioBus {
 	complete(): void;
 	milestone(): void;
 	engine(): void;
+	/** The air ambulance's rotor: two low thumps and a whiff of air instead of an engine. */
+	rotor(): void;
 	voice(family: VehicleFamily): void;
 	job(job: JobKind): void;
 	setMuted(muted: boolean): void;
@@ -344,6 +348,17 @@ export function createAudioBus(context?: AudioContext): AudioBus {
 			const ctx = ready();
 			if (!ctx) return;
 			tone(ctx, TONES.engineFrom, 0.7, 'sawtooth', TONES.engineTo);
+		},
+		rotor() {
+			const ctx = ready();
+			if (!ctx) return;
+			// Two blade thumps a beat apart, under a short low-passed air whiff.
+			tone(ctx, TONES.rotorA, 0.18, 'sawtooth');
+			later(() => {
+				const current = ready();
+				if (current) tone(current, TONES.rotorB, 0.16, 'sawtooth');
+			}, 110);
+			noise(ctx, 0.14, 320, 0.16, 'lowpass');
 		},
 		voice(family) {
 			clearTimers();
