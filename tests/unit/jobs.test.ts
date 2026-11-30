@@ -153,7 +153,7 @@ describe('job cutscene', () => {
 		}
 	});
 
-	it('rests the airlift stretcher at the world centre before the tap', () => {
+	it('rests the stretcher under the winch line before the tap', () => {
 		const air = getVehicle('air-ambulance');
 		const layout = computeLayout(
 			{ width: 390, height: 844 },
@@ -164,6 +164,8 @@ describe('job cutscene', () => {
 		);
 		const centreX = layout.worldWidth * 0.5;
 		const stage = jobStage(air, layout, centreX);
+		const winch = air.slots.find((slot) => /winch/i.test(slot.part))!;
+		const cotX = stage.origin.x + winch.x * stage.scale;
 		const { ctx } = recorder();
 		const xs: number[] = [];
 		const at = (x: number) => xs.push(x);
@@ -179,10 +181,15 @@ describe('job cutscene', () => {
 
 		drawJob(ctx, air, 'airlift', layout, 0, false, true, 0.5, 1);
 
-		const nearCentre = xs.filter((x) => Math.abs(x - centreX) <= stage.size * 2.6);
-		expect(nearCentre.length, 'no stretcher at the world centre').toBeGreaterThan(1);
-		// A stretcher is a long bar, not a single mark: its body must span a prop's width.
-		expect(Math.max(...nearCentre) - Math.min(...nearCentre)).toBeGreaterThan(stage.size * 1.5);
+		const markAt = (x: number) => xs.some((mark) => Math.abs(mark - x) <= stage.size * 0.05);
+		// The cot is a 2.4 × 0.7 bar with two straps, centred on the winch line rather than on
+		// the stage's bbox. Its ends and its straps are marks the vehicle never draws.
+		expect(markAt(cotX - stage.size * 1.2), 'no left end of the stretcher').toBe(true);
+		expect(markAt(cotX + stage.size * 1.2), 'no right end of the stretcher').toBe(true);
+		expect(markAt(cotX - stage.size * 0.528), 'no left strap').toBe(true);
+		expect(markAt(cotX + stage.size * 0.528), 'no right strap').toBe(true);
+		// The stretcher is the centred composition, not the usual 78 % prop site.
+		expect(Math.abs(cotX - centreX)).toBeLessThanOrEqual(stage.size);
 	});
 
 	it('puts the invite ring on the prop, or on the vehicle when the prop is fused to it', () => {
@@ -278,5 +285,56 @@ describe('job cutscene', () => {
 
 		expect(rotations.length).toBeGreaterThan(0);
 		expect(rotations.filter((angle) => Math.abs(angle) > 1e-9)).toEqual([]);
+	});
+
+	it('plays the winch during a still reduced-motion hover', () => {
+		const air = getVehicle('air-ambulance');
+		const layout = computeLayout(
+			{ width: 390, height: 844 },
+			air,
+			pieceBoxes(air),
+			{ top: 0, right: 0, bottom: 0, left: 0 },
+			Math.max(...air.slots.map((slot) => PARTS[slot.part].radius))
+		);
+		const stage = jobStage(air, layout, layout.worldWidth * 0.5);
+		const winch = air.slots.find((slot) => /winch/i.test(slot.part))!;
+		// Reduced motion drops the bob, so the pulley sits at the static hover height.
+		const pulleyY = stage.origin.y + winch.y * stage.scale - stage.size * 2.2;
+		const rotations: number[] = [];
+		const translations: { x: number; y: number }[] = [];
+
+		const draw = (t: number) => {
+			const { ctx } = recorder();
+			const ys: number[] = [];
+			ctx.rotate = ((angle: number) => {
+				rotations.push(angle);
+			}) as CanvasRenderingContext2D['rotate'];
+			ctx.translate = ((x: number, y: number) => {
+				translations.push({ x, y });
+			}) as CanvasRenderingContext2D['translate'];
+			ctx.moveTo = ((_x: number, y: number) => ys.push(y)) as CanvasRenderingContext2D['moveTo'];
+			ctx.lineTo = ((_x: number, y: number) => ys.push(y)) as CanvasRenderingContext2D['lineTo'];
+			drawJob(ctx, air, 'airlift', layout, t, true);
+			return Math.max(...ys);
+		};
+
+		const rest = draw(0);
+		const mid = draw(0.25); // half of the reduced beat: the winch curve is halfway
+		const end = draw(0.5); // the reduced beat hands off here: the cot reaches the pulley
+
+		// The hover is still: the airlift never adds its own rotation, and jsdom draws no part
+		// spins, so a lean or sway would show up as a rotate call here.
+		expect(rotations).toEqual([]);
+		// The vehicle is drawn at the hover height, clear of the road.
+		const lifted = translations.some(
+			(move) =>
+				Math.abs(move.x) < 1e-9 &&
+				Math.abs(move.y - (layout.roadY - stage.size * 2.2)) < 1e-6
+		);
+		expect(lifted, 'the vehicle was not hovering').toBe(true);
+		// The winch moves with the beat: no forcing to the end frame at progress 0.
+		expect(mid).toBeLessThan(rest);
+		expect(end).toBeLessThan(mid);
+		expect(end).toBeCloseTo(pulleyY + stage.size * 0.95, 6);
 	});
 });

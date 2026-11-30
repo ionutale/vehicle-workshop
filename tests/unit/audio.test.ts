@@ -102,6 +102,15 @@ describe('audio', () => {
 		}
 	});
 
+	it('winds the airlift whine inside the reduced beat', () => {
+		const winch = JOB_SOUNDS.airlift.notes.find(
+			(note) => note.endFrequency !== undefined && note.endFrequency > note.frequency
+		);
+		expect(winch, 'no rising winch tone').toBeDefined();
+		// Reduced motion hands off at half of the 3 s work beat, so the whine starts before 1.2 s.
+		expect(winch!.at).toBeLessThan(1200);
+	});
+
 	it('gives every family a distinct voice and mutes it with the rest', () => {
 		const families = ['car', 'truck', 'bus', 'farm', 'works', 'emergency', 'rail'] as const;
 		for (const family of families) expect(VOICES[family].length).toBeGreaterThan(0);

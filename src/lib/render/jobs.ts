@@ -1,7 +1,7 @@
 import { createAssembly, type AssemblyState } from '../game/assembly';
 import type { JobKind } from '../game/jobs';
 import type { Layout } from '../game/layout';
-import { getVehicle, type Vehicle } from '../game/vehicles';
+import type { Vehicle } from '../game/vehicles';
 import { roundedRect } from './draw';
 import { OUTLINE } from './scene';
 import { drawVehicle } from './vehicle';
@@ -211,6 +211,9 @@ export function drawJob(
 	const hover = airlift
 		? size * HOVER_LIFT + (reduced ? 0 : Math.sin(progress * Math.PI * 2) * size * 0.15)
 		: 0;
+	// The line hangs from the winch pulley, so the stretcher and its ring mark that x — not the
+	// stage's bbox centre, which is 22 art units to the right of the pulley.
+	const pulley = airlift ? winchPulley(vehicle, stage, hover) : null;
 
 	ctx.save();
 	ctx.globalAlpha = 0.14 * fade;
@@ -223,7 +226,7 @@ export function drawJob(
 		// The airlift's prop is the centred stretcher, so the ring marks it there, not at propX.
 		inviteRing(
 			ctx,
-			airlift ? centreX : propX,
+			airlift && pulley ? pulley.x : propX,
 			airlift ? ground - size : ground - size * 0.9,
 			size,
 			reduced ? 0.5 : pulse,
@@ -252,15 +255,13 @@ export function drawJob(
 	drawVehicle(ctx, vehicle, placed, jobLayout, 0, 1, hover, fade);
 	ctx.restore();
 
-	if (airlift) {
+	if (airlift && pulley) {
 		ctx.globalAlpha = fade;
-		drawAirlift(ctx, vehicle, {
+		drawAirlift(ctx, {
 			stage,
-			hover,
+			pulley,
 			progress: waiting ? 0 : progress,
-			/* The reduced-motion pose is the lift's end frame: the winch has done its work. */
-			reduced,
-			waiting
+			reduced
 		});
 		ctx.globalAlpha = 1;
 	}
@@ -271,48 +272,60 @@ export function drawJob(
 }
 
 /**
+ * The belly winch pulley in world units. The job draws the level vehicle, whose slot list can
+ * still be missing the winch piece, so fall back to the hull's belly just above the lifted skid
+ * line. The line always hangs from this x, so the rope falls straight.
+ */
+function winchPulley(vehicle: Vehicle, stage: JobStage, hover: number): { x: number; y: number } {
+	const winch = vehicle.slots.find((slot) => /winch/i.test(slot.part));
+	if (winch) {
+		return {
+			x: stage.origin.x + winch.x * stage.scale,
+			y: stage.origin.y + winch.y * stage.scale - hover
+		};
+	}
+	return {
+		x: stage.centreX,
+		y: stage.origin.y + vehicle.groundY * stage.scale - hover - stage.size * 0.4
+	};
+}
+
+/**
  * The airlift's rope and stretcher, drawn after the hull so they stay in front of it. The
- * winch line falls from the belly pulley, hooks the stretcher on the road, and reels it up
- * to the pulley. Reduced motion shows the end frame; the wait keeps the resting pose.
+ * winch line falls vertically from the pulley, hooks the stretcher on the road, and reels it up
+ * under the pulley. The winch runs with the beat's progress — including under reduced motion,
+ * where the beat is half the clock, so the same curve plays against that shorter beat.
  */
 function drawAirlift(
 	ctx: CanvasRenderingContext2D,
-	vehicle: Vehicle,
 	pose: {
 		stage: JobStage;
-		hover: number;
+		pulley: { x: number; y: number };
 		progress: number;
 		reduced: boolean;
-		waiting: boolean;
 	}
 ): void {
-	const { stage, hover, progress, reduced, waiting } = pose;
-	const { origin, scale, centreX, size, ground } = stage;
+	const { stage, pulley, progress, reduced } = pose;
+	const { size, ground } = stage;
 	const height = size * STRETCHER_HEIGHT;
-	// The level vehicle may not carry the winch piece yet, but the pulley is catalogue geometry,
-	// so read it from the whole vehicle. Without one, hang the line from the midline.
-	const winch = getVehicle(vehicle.id).slots.find((slot) => /winch/i.test(slot.part));
-	const pulleyX = winch ? origin.x + winch.x * scale : centreX;
-	const pulleyY = winch ? origin.y + winch.y * scale - hover : ground - size;
-
-	const out = reduced ? (waiting ? 0 : 1) : ease(clamp01(progress / 0.25));
-	const rise = reduced ? (waiting ? 0 : 1) : ease(clamp01((progress - 0.3) / 0.62));
+	const act = reduced ? progress * 2 : progress;
+	const out = ease(clamp01(act / 0.25));
+	const rise = ease(clamp01((act - 0.3) / 0.62));
 	const restTop = ground - height;
-	const hookedTop = pulleyY + size * 0.25;
+	const hookedTop = pulley.y + size * 0.25;
 	const top = lerp(restTop, hookedTop, rise);
-	const ropeY = lerp(pulleyY, top, out);
-	const ropeX = lerp(pulleyX, centreX, out);
+	const ropeY = lerp(pulley.y, top, out);
 
-	if (ropeY > pulleyY + 1) {
+	if (ropeY > pulley.y + 1) {
 		ctx.strokeStyle = '#6B6B6B';
 		ctx.lineWidth = Math.max(1.5, size * 0.1);
 		ctx.beginPath();
-		ctx.moveTo(pulleyX, pulleyY);
-		ctx.lineTo(ropeX, ropeY);
+		ctx.moveTo(pulley.x, pulley.y);
+		ctx.lineTo(pulley.x, ropeY);
 		ctx.stroke();
 	}
 
-	stretcher(ctx, centreX, top + height / 2, size);
+	stretcher(ctx, pulley.x, top + height / 2, size);
 }
 
 /** A rounded rescue stretcher: a pale sheet, two dark straps and a red cross. */

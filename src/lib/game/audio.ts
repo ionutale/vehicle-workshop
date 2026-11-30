@@ -171,9 +171,10 @@ export const JOB_SOUNDS: Record<JobKind, JobSound> = {
 	},
 	airlift: {
 		notes: [
-			// The rotor thrum carries the whole beat, then the winch winds in late.
+			// The rotor thrum carries the whole beat, then the winch winds in while the stretcher
+			// rises. It starts inside the first 1.2 s so the reduced beat (half the clock) hears it.
 			{ at: 0, frequency: 70, duration: 0.5, type: 'sawtooth' },
-			{ at: 1700, frequency: 300, duration: 0.55, type: 'sine', endFrequency: 620 }
+			{ at: 850, frequency: 300, duration: 0.5, type: 'sine', endFrequency: 620 }
 		],
 		noise: { at: 90, duration: 0.16, frequency: 1800, level: 0.12, type: 'highpass' }
 	}
