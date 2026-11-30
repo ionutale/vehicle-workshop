@@ -1,6 +1,7 @@
 import type { Layout } from '../game/layout';
 import type { MotionFrame } from './motion';
 import { roundedRect } from './draw';
+import { TOWN_WALLS } from './town';
 
 /**
  * The backdrop: flat paper cut-out, repeating every world width so the drive-off can
@@ -142,8 +143,6 @@ function drawHills(
 		ctx.fill();
 	}
 }
-
-const TOWN_WALLS = ['#E8C7A8', '#D9A07A', '#C98B7A', '#B7C9D6'];
 
 function drawTown(
 	ctx: CanvasRenderingContext2D,
