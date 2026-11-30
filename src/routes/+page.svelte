@@ -44,7 +44,7 @@
 		setMuted
 	} from '#lib/preferences.svelte';
 	import { devicePixelRatioFor, prepareCanvas } from '#lib/render/draw';
-	import { drawJob, jobFrame } from '#lib/render/jobs';
+	import { drawJob, arrivalFrame } from '#lib/render/jobs';
 	import { driveDistance, motionAt, roadScroll, shouldPaint } from '#lib/render/motion';
 	import { liftFor } from '#lib/render/flight';
 	import { createConfetti, createDust } from '#lib/render/particles';
@@ -711,7 +711,9 @@
 			const ambient = reduced ? undefined : motionAt(now, layout.worldWidth, layout.roadY);
 
 			if (viewerState.phase === 'arriving') {
-				const job = jobFrame(viewed, layout);
+				// The job's own stage, so the vehicle lands where the wait will paint it: the
+				// airlift slides in on the midline instead of jumping there at the handover.
+				const job = arrivalFrame(viewed, layout);
 				const half = (viewed.width * job.stage.scale) / 2;
 				const from = -(job.stage.centreX + half);
 				const t = clamp01((now - viewerState.phaseStartedAt) / timings.arriveMs);

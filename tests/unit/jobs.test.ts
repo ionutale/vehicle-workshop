@@ -4,7 +4,16 @@ import { getVehicle, VEHICLES } from '#lib/game/vehicles';
 import { computeLayout } from '#lib/game/layout';
 import { pieceBoxes } from '#lib/render/tray';
 import { JOB_KINDS, jobOf, type JobKind } from '#lib/game/jobs';
-import { drawJob, jobFrame, jobLean, jobStage } from '#lib/render/jobs';
+import {
+	drawJob,
+	arrivalFrame,
+	jobCentre,
+	jobFrame,
+	jobLean,
+	jobStage,
+	STRETCHER_HEIGHT,
+	STRETCHER_LENGTH
+} from '#lib/render/jobs';
 import { recorder, stubPath } from './canvas-recorder';
 
 const jobs: JobKind[] = [...JOB_KINDS];
@@ -221,6 +230,57 @@ describe('job cutscene', () => {
 			expect(ring, `no invite ring for ${job}`).toBeTruthy();
 			expect(ring!.x).toBeCloseTo(fused ? stage.centreX : stage.propX, 6);
 		}
+
+		// The airlift's prop is the centred stretcher, so its ring marks the pulley's x and sits
+		// on the cot — wide enough to breathe around the stretcher instead of through it.
+		const air = getVehicle('air-ambulance');
+		const airLayout = computeLayout(
+			{ width: 390, height: 844 },
+			air,
+			pieceBoxes(air),
+			{ top: 0, right: 0, bottom: 0, left: 0 },
+			Math.max(...air.slots.map((slot) => PARTS[slot.part].radius))
+		);
+		const airStage = jobStage(air, airLayout, airLayout.worldWidth * 0.5);
+		const winch = air.slots.find((slot) => /winch/i.test(slot.part))!;
+		const cotX = airStage.origin.x + winch.x * airStage.scale;
+		const cotY = airStage.ground - (airStage.size * STRETCHER_HEIGHT) / 2;
+		const { ctx: airCtx } = recorder();
+		const airArcs: { x: number; y: number; r: number; color: string }[] = [];
+		airCtx.arc = ((x: number, y: number, r: number) => {
+			airArcs.push({ x, y, r, color: String(airCtx.strokeStyle) });
+		}) as CanvasRenderingContext2D['arc'];
+		drawJob(airCtx, air, 'airlift', airLayout, 0, false, true, 0.5, 1);
+
+		const airRing = airArcs.find((arc) => arc.color === '#FFD166');
+		expect(airRing, 'no invite ring for the airlift').toBeTruthy();
+		expect(airRing!.x).toBeCloseTo(cotX, 6);
+		expect(airRing!.y).toBeCloseTo(cotY, 6);
+		// A ring that only reaches the cot's half-length would cut through its ends.
+		expect(airRing!.r).toBeGreaterThan(airStage.size * (STRETCHER_LENGTH / 2));
+	});
+
+	it('frames the garage viewer on the centre the job waits at', () => {
+		const air = getVehicle('air-ambulance');
+		const layout = computeLayout(
+			{ width: 390, height: 844 },
+			air,
+			pieceBoxes(air),
+			{ top: 0, right: 0, bottom: 0, left: 0 },
+			Math.max(...air.slots.map((slot) => PARTS[slot.part].radius))
+		);
+
+		// The airlift is the only job that leaves the shared 27 % vignette.
+		expect(jobCentre('airlift', layout)).toBe(layout.worldWidth * 0.5);
+		for (const job of jobs) {
+			if (job === 'airlift') continue;
+			expect(jobCentre(job, layout)).toBe(layout.worldWidth * 0.27);
+		}
+
+		// The viewer slides the vehicle in on this same frame, so it lands where the wait paints
+		// it: the airlift must not jump sideways from the vignette centre to the midline.
+		expect(arrivalFrame(air, layout).stage.centreX).toBe(layout.worldWidth * 0.5);
+		expect(arrivalFrame(getVehicle('car'), layout).stage.centreX).toBe(layout.worldWidth * 0.27);
 	});
 
 	it('stays lit when the tap starts the job', () => {

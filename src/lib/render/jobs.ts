@@ -1,5 +1,5 @@
 import { createAssembly, type AssemblyState } from '../game/assembly';
-import type { JobKind } from '../game/jobs';
+import { jobOf, type JobKind } from '../game/jobs';
 import type { Layout } from '../game/layout';
 import type { Vehicle } from '../game/vehicles';
 import { roundedRect } from './draw';
@@ -150,8 +150,23 @@ const FUSED_TO_VEHICLE: ReadonlySet<JobKind> = new Set<JobKind>(['roll', 'beep']
 const HOVER_LIFT = 2.2;
 
 /** The stretcher's proportions, in prop sizes. It is a long bar, so it reads as a cot. */
-const STRETCHER_LENGTH = 2.4;
-const STRETCHER_HEIGHT = 0.7;
+export const STRETCHER_LENGTH = 2.4;
+export const STRETCHER_HEIGHT = 0.7;
+
+/**
+ * The airlift ring's base size, in prop sizes: the cot's half-length plus a margin, so the
+ * pulse clears both ends of the stretcher instead of cutting through it.
+ */
+const COT_RING_SIZE = STRETCHER_LENGTH / 2 + 0.2;
+
+/**
+ * The centre of a job's vignette. Every job keeps the shared 27 % stage; the airlift is a
+ * vertical beat and gets the world's midline. The renderer and the garage viewer's slide-in
+ * both ask here, so a vehicle can never land at one centre and wait at another.
+ */
+export function jobCentre(job: JobKind, layout: Layout): number {
+	return job === 'airlift' ? layout.worldWidth * 0.5 : layout.worldWidth * 0.27;
+}
 
 /**
  * Everything the job beat needs to draw its vehicle: the cutscene stage, the layout the
@@ -174,6 +189,18 @@ export function jobFrame(
 		},
 		state: { ...state, placed: vehicle.slots.map((slot) => slot.id) }
 	};
+}
+
+/**
+ * The frame the garage viewer slides a vehicle in on: the job's own stage, so the vehicle
+ * lands exactly where the waiting job paints it — the airlift's midline, the shared 27 %
+ * vignette for every other job — rather than jumping sideways when the job takes over.
+ */
+export function arrivalFrame(
+	vehicle: Vehicle,
+	layout: Layout
+): { stage: JobStage; layout: Layout; state: AssemblyState } {
+	return jobFrame(vehicle, layout, jobCentre(jobOf(vehicle), layout));
 }
 
 export function drawJob(
@@ -201,7 +228,7 @@ export function drawJob(
 	const airlift = job === 'airlift';
 	// The airlift is the one vertical beat: its own centred composition instead of the shared
 	// 27/78 vignette. Every other job keeps the default centre.
-	const centre = airlift ? layout.worldWidth * 0.5 : layout.worldWidth * 0.27;
+	const centre = jobCentre(job, layout);
 	const { stage, layout: jobLayout, state: placed } = jobFrame(vehicle, layout, centre);
 	const { scale, centreX, propX, size, ground, right, top } = stage;
 	const fused = FUSED_TO_VEHICLE.has(job);
@@ -223,15 +250,22 @@ export function drawJob(
 	ctx.fill();
 
 	if (waiting && !fused) {
-		// The airlift's prop is the centred stretcher, so the ring marks it there, not at propX.
-		inviteRing(
-			ctx,
-			airlift && pulley ? pulley.x : propX,
-			airlift ? ground - size : ground - size * 0.9,
-			size,
-			reduced ? 0.5 : pulse,
-			fade
-		);
+		const ringPulse = reduced ? 0.5 : pulse;
+		if (airlift && pulley) {
+			// The airlift's prop is the centred stretcher, so the ring marks it there, not at
+			// propX. It is centred on the cot and sized from its half-length: the ring must
+			// breathe around the stretcher, not through it.
+			inviteRing(
+				ctx,
+				pulley.x,
+				ground - (size * STRETCHER_HEIGHT) / 2,
+				size * COT_RING_SIZE,
+				ringPulse,
+				fade
+			);
+		} else {
+			inviteRing(ctx, propX, ground - size * 0.9, size, ringPulse, fade);
+		}
 	}
 
 	ctx.globalAlpha = fade;

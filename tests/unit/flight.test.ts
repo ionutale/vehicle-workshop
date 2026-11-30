@@ -10,4 +10,16 @@ describe('flight', () => {
 		expect(liftFor('arriving', 0.7)).toBe(0);
 		expect(liftFor('arriving', 1)).toBe(0);
 	});
+
+	it('climbs monotonically through the drive', () => {
+		// Halfway through the climb the helicopter is off the ground, but not yet at altitude.
+		const mid = liftFor('driving', 0.175);
+		expect(mid).toBeGreaterThan(0);
+		expect(mid).toBeLessThan(FLIGHT_HEIGHT);
+
+		const climb = [0, 0.1, 0.35, 0.6, 1].map((t) => liftFor('driving', t));
+		for (let i = 1; i < climb.length; i++) {
+			expect(climb[i], `lift fell between ${i - 1} and ${i}`).toBeGreaterThanOrEqual(climb[i - 1]);
+		}
+	});
 });

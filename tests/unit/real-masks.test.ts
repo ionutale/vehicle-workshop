@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { computeLayout } from '#lib/game/layout';
-import { PARTS, partName } from '#lib/game/parts';
+import { PARTS, partName, type PartId } from '#lib/game/parts';
 import { VEHICLES, getVehicle } from '#lib/game/vehicles';
 import { REAL_ART } from '#lib/render/realVehicles';
 
@@ -18,6 +18,25 @@ describe('real masks', () => {
 				expect(b.x + b.w, part.id).toBeLessThanOrEqual(spec.width + 1);
 				expect(b.y + b.h, part.id).toBeLessThanOrEqual(spec.height + 1);
 			}
+		}
+	});
+
+	it('keeps the air ambulance rotor and skids substantial', () => {
+		// The rotor is the naming cue and the skids are the locomotion pieces: a mask that
+		// collapses to a sliver would still fit the art box but would not read as the piece.
+		const air = getVehicle('air-ambulance');
+		const substantial: PartId[] = [
+			'realAirAmbulanceRotor',
+			'realAirAmbulanceSkidFront',
+			'realAirAmbulanceSkidRear'
+		];
+		expect(air.slots.some((slot) => slot.part === 'realAirAmbulanceRotor')).toBe(true);
+
+		for (const id of substantial) {
+			const bounds = PARTS[id].maskBounds;
+			expect(bounds, id).toBeTruthy();
+			expect(bounds!.w, `${id} is too narrow`).toBeGreaterThan(24);
+			expect(bounds!.h, `${id} is too thin`).toBeGreaterThan(24);
 		}
 	});
 

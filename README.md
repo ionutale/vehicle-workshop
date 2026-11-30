@@ -2,7 +2,7 @@
 
 **Live:** https://vehicle-workshop-ruddy.vercel.app
 
-A touch game for ages 2–4. Parts sit on a shelf across the top; a child drags each one onto the empty chassis at the bottom. When the last piece lands, the vehicle drives off and the next one rolls in. Eighty-six vehicles, no text, no score, no losing.
+A touch game for ages 2–4. Parts sit on a shelf across the top; a child drags each one onto the empty chassis at the bottom. When the last piece lands, the vehicle drives off and the next one rolls in. Eighty-seven vehicles, no text, no score, no losing.
 
 The garage remembers the last nine builds. Tap a parked vehicle and it drives in and does its job on a full screen of its own; a big Play button builds it again.
 
@@ -37,7 +37,7 @@ pnpm icons          # regenerate static/icons from tools/icon.html
 Query flags useful in development and tests:
 
 - `?test=1` — compresses the drive-off timeline and exposes `window.__vw` (`rects()`, `state()`, `complete()`, `drag()`, `pickOne()`). The menu still shows; tap **Play**.
-- `?vehicle=<id>` — force any of the 86 vehicles; the full id list is `VEHICLES` in `src/lib/game/vehicles.ts` plus `FLEET` in `src/lib/game/fleet.ts`.
+- `?vehicle=<id>` — force any of the 87 vehicles; the full id list is `VEHICLES` in `src/lib/game/vehicles.ts` plus `FLEET` in `src/lib/game/fleet.ts`.
 - `?order=fixed` — accepted for deterministic runs; shelf order is already size-sorted, so it currently changes nothing.
 
 ## How it is built

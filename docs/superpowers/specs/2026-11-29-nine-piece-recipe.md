@@ -133,7 +133,7 @@ A kit piece is replaced, not skipped, when the vehicle has no such feature:
 
 ## Done
 
-All 86 vehicles are split. Every catalogue entry has exactly nine slots, a cue in the
+All 87 vehicles are split. Every catalogue entry has exactly nine slots, a cue in the
 level-0 start, and a review sheet at 4 / 6 / 8 / 9. The catalogue test now asserts
 `slots.length === 9`; the 121 parts left unreferenced by the split are deleted.
 

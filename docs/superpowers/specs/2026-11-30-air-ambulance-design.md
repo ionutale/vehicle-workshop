@@ -134,6 +134,8 @@ and a winch whine.
   the drive and descends over the first 70% of the arrival, at `FLIGHT_HEIGHT = 90`.
 - The airlift is centred at half the world width; the stretcher and the waiting ring sit on the
   pulley's x, the rope is vertical, and the rope and stretcher draw after the hull.
+- The winch cable is drawn in front of the near rear skid by design: the rope hangs in front of
+  the helicopter, so it crosses the skid rather than disappearing behind it.
 - Under reduced motion the winch still plays (the renderer doubles progress to fit the half-length
   beat) with no sway and no lean.
 - The garage preview plays the rotor and shows the airlift; its slide-in stays grounded.
