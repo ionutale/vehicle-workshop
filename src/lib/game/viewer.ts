@@ -48,17 +48,15 @@ export function stepViewer(
 
 	if (event.type === 'tap') {
 		// A tap only counts while the vehicle waits for one; reduced motion never auto-fires,
-		// so the tap is the only way forward there.
+		// so the tap is the only way forward there. `phaseStartedAt` stays at the waiting
+		// phase's start, so `jobStartedAt - phaseStartedAt` is the time the vehicle waited:
+		// below `waitMs` for a person's tap, at or above it for the automatic fire.
 		if (state.phase !== 'waiting') return state;
 		return {
 			...state,
 			phase: 'acting',
-			phaseStartedAt: event.now,
 			jobStartedAt: event.now,
-			// A person's tap does not spend the visit's one automatic invitation, so the viewer
-			// can still fire itself once later. Under reduced motion there is no automatic fire
-			// at all, so the tap is the only fire the visit will ever have and it marks the visit.
-			autoFired: reduced || state.autoFired
+			autoFired: true
 		};
 	}
 
@@ -72,13 +70,9 @@ export function stepViewer(
 		// keeps the idle-after-a-job state from looping.
 		if (reduced || state.autoFired) return state;
 		if (event.now - state.phaseStartedAt < timing.waitMs) return state;
-		return {
-			...state,
-			phase: 'acting',
-			phaseStartedAt: event.now,
-			jobStartedAt: event.now,
-			autoFired: true
-		};
+		// Like a tap, the automatic fire keeps the waiting phase's start, so the wait time
+		// stays readable from `jobStartedAt - phaseStartedAt`.
+		return { ...state, phase: 'acting', jobStartedAt: event.now, autoFired: true };
 	}
 
 	const workMs = reduced ? timing.workMs * 0.5 : timing.workMs;

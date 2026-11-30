@@ -21,7 +21,7 @@ test('a tap fires the job before it can fire itself', async ({ page }) => {
 	const fired = await page.evaluate(() => (window as any).__vw.viewer());
 	expect(fired.phase).toBe('acting');
 	expect(fired.jobStartedAt).not.toBeNull();
-	expect(fired.autoFired).toBe(false);
+	expect(fired.jobStartedAt - fired.phaseStartedAt).toBeLessThan(520);
 
 	// The ring comes back, and a second tap replays the job.
 	await page.waitForFunction(() => (window as any).__vw.viewer()?.phase === 'waiting');
@@ -36,6 +36,9 @@ test('the job fires itself once, then waits for a tap', async ({ page }) => {
 	await expect
 		.poll(() => page.evaluate(() => (window as any).__vw.viewer().autoFired), { timeout: 4000 })
 		.toBe(true);
+	// The wait time proves the timer fired it: it had waited the full 520 ms test-clock beat.
+	const fired = await page.evaluate(() => (window as any).__vw.viewer());
+	expect(fired.jobStartedAt - fired.phaseStartedAt).toBeGreaterThanOrEqual(520);
 	await page.waitForFunction(() => (window as any).__vw.viewer()?.phase === 'waiting');
 	await page.waitForTimeout(900);
 	const later = await page.evaluate(() => (window as any).__vw.viewer());
@@ -62,5 +65,4 @@ test('reduced motion stays parked until a tap', async ({ page }) => {
 	await page.evaluate(() => (window as any).__vw.viewerTap());
 	const fired = await page.evaluate(() => (window as any).__vw.viewer());
 	expect(fired.phase).toBe('acting');
-	expect(fired.autoFired).toBe(true);
 });

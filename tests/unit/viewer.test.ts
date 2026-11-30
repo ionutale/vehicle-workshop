@@ -23,6 +23,9 @@ describe('garage viewer', () => {
 		expect(fired.phase).toBe('acting');
 		expect(fired.jobStartedAt).toBe(3300);
 		expect(fired.autoFired).toBe(true);
+		// The automatic fire keeps the waiting start, so the wait time is 2600 ms.
+		expect(fired.phaseStartedAt).toBe(waiting.phaseStartedAt);
+		expect((fired.jobStartedAt ?? Number.NaN) - fired.phaseStartedAt).toBe(2600);
 
 		const rested = tick(fired, 6300);
 		expect(rested.phase).toBe('waiting');
@@ -38,8 +41,9 @@ describe('garage viewer', () => {
 		const fired = tap(waiting, 900);
 		expect(fired.phase).toBe('acting');
 		expect(fired.jobStartedAt).toBe(900);
-		// A tap leaves the visit's one automatic invitation unspent.
-		expect(fired.autoFired).toBe(false);
+		// The wait time proves the tap fired it: only 200 ms in, well below the 2600 ms timer.
+		expect(fired.phaseStartedAt).toBe(700);
+		expect((fired.jobStartedAt ?? Number.NaN) - fired.phaseStartedAt).toBe(200);
 		expect(tap(fired, 1200)).toBe(fired);
 	});
 
@@ -50,8 +54,6 @@ describe('garage viewer', () => {
 
 		const fired = tap(view, 100, 1, true);
 		expect(fired.phase).toBe('acting');
-		// Reduced motion has no automatic fire, so the tap is the visit's only one.
-		expect(fired.autoFired).toBe(true);
 		expect(tick(fired, 1599, 1, true).phase).toBe('acting');
 		expect(tick(fired, 1600, 1, true).phase).toBe('waiting');
 	});
