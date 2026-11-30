@@ -368,9 +368,10 @@
 
 		// While the vehicle waits at the work site the whole scene is the button; a toddler aims
 		// at the picture, not at the prop. fireJob ignores the tap outside that wait. Only the
-		// primary left-button contact counts: a second finger or a right-click is not a tap.
+		// primary left-button contact counts: a second finger or a right-click is not a tap. A
+		// tap on the viewer's stage is not the game's: the build behind it must stay frozen.
 		const onJobTap = (event: PointerEvent) => {
-			if (!event.isPrimary || event.button !== 0) return;
+			if (screen !== 'game' || !event.isPrimary || event.button !== 0) return;
 			fireJob(nowMs());
 		};
 		element.addEventListener('pointerdown', onJobTap);

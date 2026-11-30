@@ -62,3 +62,40 @@ test('the viewer keeps its size when the window resizes', async ({ page }) => {
 	const viewed = await page.evaluate(() => (window as any).__vw.viewer());
 	expect(viewed.vehicleId).toBe('car');
 });
+
+test('a tap in the viewer does not fire the game job behind it', async ({ page }) => {
+	await page.setViewportSize({ width: 390, height: 844 });
+	await page.goto('/?test=1&vehicle=car');
+	await start(page);
+
+	await page.evaluate(() => (window as any).__vw.complete());
+	await page.waitForFunction(
+		() => {
+			const state = (window as any).__vw.state();
+			return state.phase === 'working' && state.jobStartedAt === null;
+		},
+		null,
+		{ polling: 20 }
+	);
+	const jobs = await page.evaluate(() => (window as any).__vw.jobs());
+
+	await page.getByRole('button', { name: 'Menu' }).click();
+	await page.getByTestId('garage').locator('button[data-vehicle="car"]').click();
+	await expect(page.getByTestId('viewer')).toBeVisible();
+
+	// The hidden game must still be waiting on its own job.
+	const waiting = await page.evaluate(() => (window as any).__vw.state());
+	expect(waiting.phase).toBe('working');
+	expect(waiting.jobStartedAt).toBeNull();
+
+	const box = await page.getByTestId('stage').boundingBox();
+	await page.mouse.click(box!.x + box!.width / 2, box!.y + box!.height / 2);
+	await page.waitForTimeout(200);
+
+	const behind = await page.evaluate(() => {
+		const vw = (window as any).__vw;
+		return { jobStartedAt: vw.state().jobStartedAt, jobs: vw.jobs() };
+	});
+	expect(behind.jobStartedAt).toBeNull();
+	expect(behind.jobs).toBe(jobs);
+});
