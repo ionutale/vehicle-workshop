@@ -144,8 +144,8 @@ level-0 start, and a review sheet at 4 / 6 / 8 / 9. The catalogue test now asser
   (mini-dumper seat, steam-roller far wheel).
 - Forklift and skid-steer ROPS canopies are baked as well as drawn, because cutting them
   left floating posts at levels 0–1.
-- The tractor keeps one wheel part for both tyres, as its art draws them at different
-  sizes with a slot scale.
+- The tractor keeps one wheel part for both tyres, placed at each axle's own anchor
+  (the art draws both tyres at r36).
 - On a few machines the cab glass is drawn as part of the body mask, so the windscreen
   piece is a duplicate crop rather than a hole; level 0 looks more complete than intended
   but the piece still places and snaps.
@@ -159,7 +159,8 @@ level-0 start, and a review sheet at 4 / 6 / 8 / 9. The catalogue test now asser
 - Fixed: the monster truck's far tyres were painted by no piece; they are now a
   `Far wheels` piece drawn behind the body (z = -1).
 - Fixed: the armoured van's cue moved from the plain door to the roof hatch.
-- Checked and rejected: the tractor's rear wheel is drawn at the same radius as the front
-  (both `r36`), and the old five-piece entry had no scale either.
+- Fixed: the tractor's rear wheel shared the front anchor and its body mask carried the
+  front hole twice, so the rear tyre was never drawn. The rear hole and anchor are now at
+  x500, and both tyres appear at every level.
 - Known gap: 53 pieces are under the 24 px guideline on their short axis (thin boards,
   hatches, bumpers). They stay tappable through the 44-unit hit pad, but are small to read.

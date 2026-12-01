@@ -127,7 +127,7 @@ export const VEHICLES: Vehicle[] = [
 			{ id: 'rear-bumper', part: 'realTractorRearLinkage', x: 590, y: 244, z: 3 },
 			{ id: 'front-lights', part: 'realTractorFrontLights', x: 53, y: 188, z: 4 },
 			{ id: 'wheel-l', part: 'realTractorWheel', x: 150, y: 236, z: 4 },
-			{ id: 'wheel-r', part: 'realTractorWheel', x: 150, y: 236, z: 4, flip: true }
+			{ id: 'wheel-r', part: 'realTractorWheel', x: 500, y: 236, z: 4, flip: true }
 		]
 	},
 	{
